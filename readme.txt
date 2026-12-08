@@ -3,7 +3,7 @@
 Contributors: ptibogxiv, audrasjb
 Tags: erp, crm, dolibarr, connector
 Requires at least: 6.5
-Tested up to: 7.2
+Tested up to: 7.3
 Stable tag: 10.8.0
 Requires PHP: 8.1
 License: GPL v3 or later
