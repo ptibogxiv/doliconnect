@@ -11,6 +11,18 @@
     margin: 0!important;
 }
 
+.dialog-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dialog-form > .dialog-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
 //.card-header {
 //  padding-bottom: 0;
 //}

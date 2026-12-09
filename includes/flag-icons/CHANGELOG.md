@@ -1,3 +1,43 @@
+# 7.8.0
+
+- Restore the darker blue and red of the French flag and the 9 territories that use it (#1544)
+
+# 7.7.1
+
+- Fix the continents of 21 entries in country.json (#1542)
+- Show a random ISO flag from each continent in the demo page header (#1539, #1540, #1541)
+- Fix the colours of 10 flags of the Americas (#1533)
+- Fix the colours of 19 African flags (#1532)
+- Fix the square Saint Barthélemy, Réunion and Mauritius flags to match the 4x3 colours (#1530)
+- Fix the blue and red colours of the Australia, Bermuda, Cayman Islands, Cook Islands, Heard Island, New Zealand, Pitcairn, Ascension, Saint Helena, South Georgia and British Virgin Islands flags (#1529)
+- Fix the colours of the United Arab Emirates, Christmas Island, Jordan, Kuwait, Papua New Guinea and Solomon Islands flags (#1534)
+- Fix the colours of the Germany, Estonia, Hungary, Ireland and Romania flags (#1535)
+- Remove leftover editor attributes from 11 flags (#1537)
+- Update the Czechia, European Union, Ukraine and Tokelau names and capitals (#1536)
+- Fix the colours of the Moldova, Singapore, Pakistan, Liberia, Comoros, Marshall Islands, Guam and Northern Mariana Islands flags (#1538)
+- Document the release process in CLAUDE.md (#1528)
+- Fix the npm publish workflow (#1527)
+
+# 7.7.0
+
+- Add the NATO and African Union flags (#1525)
+- Add the Bonaire and Sint Eustatius flags (#1524)
+- Add the Azores and Madeira flags (#1523)
+- Add the Kurdistan Region flag (#1522)
+- Add a contributing guide (#1521)
+- Update the Norway, Svalbard, Bouvet Island, South Sudan, Vatican City, Honduras and North Korea flags (#1520)
+- Document the Angular esbuild duplicate file workaround (#1518)
+- Update svgo to 4.1.0 and re-optimize all flags with multipass (#1516)
+- Fix the Union Jack in all flags that use it to match the new United Kingdom flag (#1519)
+- Update the Belize flag to the 2019 standardized design (#1515)
+- Fix the United Kingdom flag geometry (#1514)
+- Update the British Indian Ocean Territory and Diego Garcia flags to the Tudor Crown (#1512)
+- Fix the Nepal, Turkey and Tristan da Cunha flags (#1511, #1510, #1513)
+- Redesign the demo page with inline usage docs, dark mode and better search (#1509)
+- Add CLAUDE.md (#1507)
+- Update the README (#1506)
+- Update dependencies except svgo (#1508)
+
 # 7.6.0
 
 - Fix color bleed in Chrome (#1397)

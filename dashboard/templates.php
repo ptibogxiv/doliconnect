@@ -931,7 +931,14 @@ if ( !doliCheckModules('commande') ) {
 } else {
   if ( current_user_can('administrator') && !empty(get_option('doliconnectbeta')) ) {
     if ( isset($_GET['checkout']) && wp_verify_nonce( $_GET['checkout'], 'dolicart-'.$object->id.'-'.$current_user->ID) && ((isset($object->lines) && $object->lines != null && $object->statut == 0 && !isset($_GET['module']) ) || ( ($_GET['module'] == 'orders' && $object->billed != 1 ) || ($_GET['module'] == 'invoices' && $object->paye != 1) )) && $object->socid == $thirdparty->id ) {
-    $content .=  'finish checkout';
+    $content .= '<div class="contains-inline w-100">
+  <ol class="stepper sm:stepper-horizontal">
+    <li class="stepper-item active">Create account</li>
+    <li class="stepper-item active">Confirm email</li>
+    <li class="stepper-item">Update profile</li>
+    <li class="stepper-item">Finish</li>
+  </ol>
+</div>';
     } else {
     $content .=  doliOffcanvasCart($current_user);
     }

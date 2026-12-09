@@ -9,6 +9,13 @@
     "name": "Afghanistan"
   },
   {
+    "code": "afu",
+    "flag_1x1": "flags/1x1/afu.svg",
+    "flag_4x3": "flags/4x3/afu.svg",
+    "iso": false,
+    "name": "African Union"
+  },
+  {
     "capital": "Mariehamn",
     "code": "ax",
     "continent": "Europe",
@@ -73,6 +80,7 @@
   },
   {
     "code": "aq",
+    "continent": "Antarctica",
     "flag_1x1": "flags/1x1/aq.svg",
     "flag_4x3": "flags/4x3/aq.svg",
     "iso": true,
@@ -108,7 +116,7 @@
   {
     "capital": "Oranjestad",
     "code": "aw",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/aw.svg",
     "flag_4x3": "flags/4x3/aw.svg",
     "iso": true,
@@ -158,6 +166,15 @@
     "name": "Azerbaijan"
   },
   {
+    "capital": "Ponta Delgada",
+    "code": "pt-20",
+    "continent": "Europe",
+    "flag_1x1": "flags/1x1/pt-20.svg",
+    "flag_4x3": "flags/4x3/pt-20.svg",
+    "iso": false,
+    "name": "Azores"
+  },
+  {
     "capital": "Nassau",
     "code": "bs",
     "continent": "North America",
@@ -195,6 +212,7 @@
   },
   {
     "code": "es-pv",
+    "continent": "Europe",
     "flag_1x1": "flags/1x1/es-pv.svg",
     "flag_4x3": "flags/4x3/es-pv.svg",
     "iso": false,
@@ -265,8 +283,17 @@
   },
   {
     "capital": "Kralendijk",
+    "code": "bq-bo",
+    "continent": "North America",
+    "flag_1x1": "flags/1x1/bq-bo.svg",
+    "flag_4x3": "flags/4x3/bq-bo.svg",
+    "iso": false,
+    "name": "Bonaire"
+  },
+  {
+    "capital": "Kralendijk",
     "code": "bq",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/bq.svg",
     "flag_4x3": "flags/4x3/bq.svg",
     "iso": true,
@@ -292,6 +319,7 @@
   },
   {
     "code": "bv",
+    "continent": "South America",
     "flag_1x1": "flags/1x1/bv.svg",
     "flag_4x3": "flags/4x3/bv.svg",
     "iso": true,
@@ -309,7 +337,7 @@
   {
     "capital": "Diego Garcia",
     "code": "io",
-    "continent": "Asia",
+    "continent": "Africa",
     "flag_1x1": "flags/1x1/io.svg",
     "flag_4x3": "flags/4x3/io.svg",
     "iso": true,
@@ -389,6 +417,7 @@
   },
   {
     "code": "ic",
+    "continent": "Africa",
     "flag_1x1": "flags/1x1/ic.svg",
     "flag_4x3": "flags/4x3/ic.svg",
     "iso": false,
@@ -396,6 +425,7 @@
   },
   {
     "code": "es-ct",
+    "continent": "Europe",
     "flag_1x1": "flags/1x1/es-ct.svg",
     "flag_4x3": "flags/4x3/es-ct.svg",
     "iso": false,
@@ -456,7 +486,7 @@
   {
     "capital": "Flying Fish Cove",
     "code": "cx",
-    "continent": "Asia",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/cx.svg",
     "flag_4x3": "flags/4x3/cx.svg",
     "iso": true,
@@ -464,6 +494,7 @@
   },
   {
     "code": "cp",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/cp.svg",
     "flag_4x3": "flags/4x3/cp.svg",
     "iso": false,
@@ -472,7 +503,7 @@
   {
     "capital": "West Island",
     "code": "cc",
-    "continent": "Asia",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/cc.svg",
     "flag_4x3": "flags/4x3/cc.svg",
     "iso": true,
@@ -535,7 +566,7 @@
   {
     "capital": "Willemstad",
     "code": "cw",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/cw.svg",
     "flag_4x3": "flags/4x3/cw.svg",
     "iso": true,
@@ -544,7 +575,7 @@
   {
     "capital": "Nicosia",
     "code": "cy",
-    "continent": "Europe",
+    "continent": "Asia",
     "flag_1x1": "flags/1x1/cy.svg",
     "flag_4x3": "flags/4x3/cy.svg",
     "iso": true,
@@ -557,7 +588,7 @@
     "flag_1x1": "flags/1x1/cz.svg",
     "flag_4x3": "flags/4x3/cz.svg",
     "iso": true,
-    "name": "Czech Republic"
+    "name": "Czechia"
   },
   {
     "capital": "Yamoussoukro",
@@ -588,6 +619,7 @@
   },
   {
     "code": "dg",
+    "continent": "Africa",
     "flag_1x1": "flags/1x1/dg.svg",
     "flag_4x3": "flags/4x3/dg.svg",
     "iso": false,
@@ -713,7 +745,7 @@
     "flag_1x1": "flags/1x1/eu.svg",
     "flag_4x3": "flags/4x3/eu.svg",
     "iso": false,
-    "name": "Europe"
+    "name": "European Union"
   },
   {
     "capital": "Stanley",
@@ -807,6 +839,7 @@
   },
   {
     "code": "es-ga",
+    "continent": "Europe",
     "flag_1x1": "flags/1x1/es-ga.svg",
     "flag_4x3": "flags/4x3/es-ga.svg",
     "iso": false,
@@ -958,6 +991,7 @@
   },
   {
     "code": "hm",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/hm.svg",
     "flag_4x3": "flags/4x3/hm.svg",
     "iso": true,
@@ -1153,6 +1187,15 @@
     "name": "Kosovo"
   },
   {
+    "capital": "Erbil",
+    "code": "iq-kr",
+    "continent": "Asia",
+    "flag_1x1": "flags/1x1/iq-kr.svg",
+    "flag_4x3": "flags/4x3/iq-kr.svg",
+    "iso": false,
+    "name": "Kurdistan Region"
+  },
+  {
     "capital": "Kuwait City",
     "code": "kw",
     "continent": "Asia",
@@ -1275,6 +1318,15 @@
     "flag_4x3": "flags/4x3/mg.svg",
     "iso": true,
     "name": "Madagascar"
+  },
+  {
+    "capital": "Funchal",
+    "code": "pt-30",
+    "continent": "Europe",
+    "flag_1x1": "flags/1x1/pt-30.svg",
+    "flag_4x3": "flags/4x3/pt-30.svg",
+    "iso": false,
+    "name": "Madeira"
   },
   {
     "capital": "Lilongwe",
@@ -1545,6 +1597,13 @@
     "flag_4x3": "flags/4x3/nf.svg",
     "iso": true,
     "name": "Norfolk Island"
+  },
+  {
+    "code": "nato",
+    "flag_1x1": "flags/1x1/nato.svg",
+    "flag_4x3": "flags/4x3/nato.svg",
+    "iso": false,
+    "name": "North Atlantic Treaty Organization"
   },
   {
     "capital": "Pyongyang",
@@ -1923,6 +1982,15 @@
     "name": "Singapore"
   },
   {
+    "capital": "Oranjestad",
+    "code": "bq-se",
+    "continent": "North America",
+    "flag_1x1": "flags/1x1/bq-se.svg",
+    "flag_4x3": "flags/4x3/bq-se.svg",
+    "iso": false,
+    "name": "Sint Eustatius"
+  },
+  {
     "capital": "Philipsburg",
     "code": "sx",
     "continent": "North America",
@@ -1979,7 +2047,7 @@
   {
     "capital": "King Edward Point",
     "code": "gs",
-    "continent": "Antarctica",
+    "continent": "South America",
     "flag_1x1": "flags/1x1/gs.svg",
     "flag_4x3": "flags/4x3/gs.svg",
     "iso": true,
@@ -2139,7 +2207,7 @@
     "name": "Togo"
   },
   {
-    "capital": "Nukunonu, Atafu,Tokelau",
+    "capital": "Atafu, Fakaofo, Nukunonu",
     "code": "tk",
     "continent": "Oceania",
     "flag_1x1": "flags/1x1/tk.svg",
@@ -2159,7 +2227,7 @@
   {
     "capital": "Port of Spain",
     "code": "tt",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/tt.svg",
     "flag_4x3": "flags/4x3/tt.svg",
     "iso": true,
@@ -2229,7 +2297,7 @@
     "name": "Uganda"
   },
   {
-    "capital": "Kiev",
+    "capital": "Kyiv",
     "code": "ua",
     "continent": "Europe",
     "flag_1x1": "flags/1x1/ua.svg",
@@ -2265,7 +2333,7 @@
   {
     "capital": "Washington, D.C.",
     "code": "um",
-    "continent": "North America",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/um.svg",
     "flag_4x3": "flags/4x3/um.svg",
     "iso": true,
