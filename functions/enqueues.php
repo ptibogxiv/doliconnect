@@ -13,7 +13,7 @@ function enqueue_scripts_doli_gdrf_public() {
 
 add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolimodal' );
 function enqueue_scripts_dolimodal() {
-	wp_register_script( 'dolimodal', plugins_url( 'doliconnect/includes/custom/js/dolimodal.js'), array( 'jquery' ), '', true );
+	wp_register_script( 'dolimodal', plugins_url( 'doliconnect/includes/custom/js/dolidialog.js'), array( 'jquery' ), '', true );
 	$translations = array(
 		'dolimodal_ajax_url' => esc_url( admin_url( 'admin-ajax.php' ) ),
 		'dolimodal_nonce' => wp_create_nonce( 'dolimodal-nonce'),
@@ -32,23 +32,10 @@ function enqueue_scripts_dolicart() {
 }
 
 function doliconnect_enqueues() { 
-	if ( empty(get_theme_mod( 'ptibogxivtheme_css')) || get_theme_mod( 'ptibogxivtheme_css') == 'css' ) {
-		$css = 'bootstrap/css';
-		$versionbase = '5.3.8'; 
-		$version = $versionbase; 
-	} else {
-		$css = 'bootswatch/'.get_theme_mod( 'ptibogxivtheme_css');
-		$version = '5.3.8'; 
-		$versionbase = $version;
-	}
-	if (!empty(get_theme_mod( 'ptibogxivtheme_css')) && $version != $versionbase && empty(get_option('doliconnectbeta'))) {
-		$css = 'bootstrap/css';
-		$version = $versionbase;
-	}
-	wp_register_style( 'bootstrap.min', plugins_url( 'doliconnect/includes/'.$css.'/bootstrap.min.css' ), array(), $version );
+	$version = '6.0.0-alpha.2';
+	wp_register_style( 'bootstrap.min', plugins_url( 'doliconnect/includes/bootstrap/css/bootstrap.min.css' ), array(), $version );
 	wp_enqueue_style( 'bootstrap.min');
-	wp_register_script( 'bootstrap.bundle.min', plugins_url( 'doliconnect/includes/bootstrap/js/bootstrap.bundle.min.js' ), array( 'jquery' ), $version, true );
-  	wp_enqueue_script( 'bootstrap.bundle.min');
+	wp_enqueue_script_module( 'bootstrap', plugins_url( 'doliconnect/includes/bootstrap/js/bootstrap.bundle.min.js' ), array(), $version );
 	wp_enqueue_script( 'jquery-masonry');
 	if (!wp_script_is('font-awesome', 'enqueued')){
   		wp_register_script( 'font-awesome', '//use.fontawesome.com/releases/v7.3.1/js/all.js', array(), '7.3.1', true );
@@ -56,7 +43,7 @@ function doliconnect_enqueues() {
 	}
   	wp_register_style( 'bootstrap-social', plugins_url( 'doliconnect/includes/custom/css/bootstrap-social.css' ), array(), $version );
 	wp_enqueue_style( 'bootstrap-social');
-  	wp_register_style( 'flag-icons', plugins_url( 'doliconnect/includes/flag-icons/css/flag-icons.css' ), array(), '7.5.0' ); 
+  	wp_register_style( 'flag-icons', plugins_url( 'doliconnect/includes/flag-icons/css/flag-icons.css' ), array(), '7.8.0' ); 
 	wp_enqueue_style( 'flag-icons');
 }
 
