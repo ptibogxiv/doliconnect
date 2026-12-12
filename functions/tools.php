@@ -808,15 +808,14 @@ function doliSelectForm($name, $request, $selectlang = '- Select -', $valuelang 
   } else {
     $value = explode(",", $value);
       $doliSelect = '<div class="row g-3"><div class="lg:col">';
-      $doliSelect = '<div class="form-floating" id="town"><label for="'.$idobject.'[town]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Town', 'doliconnect').'</label>';
+      $doliSelect .= '<div class="form-floating" id="town"><label for="'.$idobject.'[town]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Town', 'doliconnect').'</label>';
       $doliSelect .= '<input type="text" class="form-control" id="'.$idobject.'[town]" name="'.$idobject.'[town]" placeholder="'.__( 'Town', 'doliconnect').'" value="'.(isset($value[1]) ? $value[1] : null).'" ';
       if ($rights) {
         $doliSelect .= 'required';
       } else {
         $doliSelect .= 'disabled';
       }
-      $doliSelect .= '></div></div>';  
-      $doliSelect .= '<div class="lg:col">';   
+      $doliSelect .= '></div></div><div class="lg:col">';   
       $doliSelect .= '<div class="form-floating"><label for="'.$idobject.'[zip]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Zipcode', 'doliconnect').'</label><input type="text" class="form-control" id="'.$idobject.'[zip]" name="'.$idobject.'[zip]" placeholder="'.__( 'Zipcode', 'doliconnect').'" value="'.(isset($value[0]) ? $value[0] : null).'" ';
       if ($rights) {
         $doliSelect .= 'required';
