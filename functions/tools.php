@@ -1195,7 +1195,8 @@ $civility = callDoliApi("GET", "/setup/dictionary/civilities?sortfield=code&sort
 } else {
 $civility = callDoliApi("GET", "/setup/dictionary/civility?sortfield=code&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, $delay);
 }
-$doliuser .= '<div class="md:col-12 lg:col-3 xl:col-2"><div class="form-floating"><select class="form-control" id="'.$idobject.'[civility_code]"  name="'.$idobject.'[civility_code]" aria-label="'.__( 'Civility', 'doliconnect').'" ';
+$doliuser .= '<div class="md:col-12 lg:col-3 xl:col-2"><div class="form-floating"><label for="'.$idobject.'[civility_code]"><i class="fas fa-user fa-fw"></i> '.__( 'Civility', 'doliconnect').'</label>';
+$doliuser .= '<select class="form-control" id="'.$idobject.'[civility_code]"  name="'.$idobject.'[civility_code]" aria-label="'.__( 'Civility', 'doliconnect').'" ';
 if ($rights) {
   $doliuser .= ' required';
 } else {
@@ -1224,23 +1225,25 @@ if ( $current_user->civility_code == 'MR' && $object->civility_code != null) {
 $doliuser .= "selected ";}
 $doliuser .= ">".__( 'Mister', 'doliconnect')."</option>";
 }
-$doliuser .= '</select><label for="'.$idobject.'[civility_code]"><i class="fas fa-user fa-fw"></i> '.__( 'Civility', 'doliconnect').'</label></div></div>';
+$doliuser .= '</select></div></div>';
                                                                                                                                                             
-$doliuser .= '<div class="md:col-6 lg:col-4 xl:col-5"><div class="form-floating"><input type="text" class="form-control" id="'.$idobject.'[firstname]" name="'.$idobject.'[firstname]" placeholder="'.__( 'Firstname', 'doliconnect').'" value="'.(isset($object->firstname) ? $object->firstname : stripslashes(htmlspecialchars($current_user->user_firstname, ENT_QUOTES))).'"';
+$doliuser .= '<div class="md:col-6 lg:col-4 xl:col-5"><div class="form-floating"><label for="'.$idobject.'[firstname]"><i class="fas fa-user fa-fw"></i> '.__( 'Firstname', 'doliconnect').'</label>';
+$doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[firstname]" name="'.$idobject.'[firstname]" placeholder="'.__( 'Firstname', 'doliconnect').'" value="'.(isset($object->firstname) ? $object->firstname : stripslashes(htmlspecialchars($current_user->user_firstname, ENT_QUOTES))).'"';
 if ($rights) {
   $doliuser .= ' required';
 } else {
   $doliuser .= ' disabled';
 }
-$doliuser .= '><label for="'.$idobject.'[firstname]"><i class="fas fa-user fa-fw"></i> '.__( 'Firstname', 'doliconnect').'</label></div></div>';
+$doliuser .= '></div></div>';
 
-$doliuser .= '<div class="md:col-6 lg:col-5 xl:col-5"><div class="form-floating"><input type="text" class="form-control" id="'.$idobject.'[lastname]" name="'.$idobject.'[lastname]" placeholder="'.__( 'Lastname', 'doliconnect').'" value="'.(isset($object->lastname) ? $object->lastname : stripslashes(htmlspecialchars($current_user->user_lastname, ENT_QUOTES))).'"';
+$doliuser .= '<div class="md:col-6 lg:col-5 xl:col-5"><div class="form-floating"><label for="'.$idobject.'[lastname]"><i class="fas fa-user fa-fw"></i> '.__( 'Lastname', 'doliconnect').'</label>';
+$doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[lastname]" name="'.$idobject.'[lastname]" placeholder="'.__( 'Lastname', 'doliconnect').'" value="'.(isset($object->lastname) ? $object->lastname : stripslashes(htmlspecialchars($current_user->user_lastname, ENT_QUOTES))).'"';
 if ($rights) {
   $doliuser .= ' required';
 } else {
   $doliuser .= ' disabled';
 }
-$doliuser .= '><label for="'.$idobject.'[lastname]"><i class="fas fa-user fa-fw"></i> '.__( 'Lastname', 'doliconnect').'</label></div></div>';   
+$doliuser .= '></div></div>';   
 
 $doliuser .= '</div>';
 
