@@ -786,44 +786,45 @@ function doliSelectForm($name, $request, $selectlang = '- Select -', $valuelang 
     $doliSelect .= '>';
   if (!empty($object)) { $doliSelect .= $selectlang; } else { $doliSelect .= __( 'Not available for this country', 'doliconnect'); }
     $doliSelect .= '</option>';
-  foreach ( $object as $postv ) { 
-    if (isset($postv->rowid) && $id == 'id') $postv->$id = $postv->rowid;
-    if (!isset($postv->label) && isset($postv->zip) && isset($postv->town)) {
-      $postv->$id = $postv->zip.','.$postv->town;
+    foreach ( $object as $postv ) { 
+      if (isset($postv->rowid) && $id == 'id') $postv->$id = $postv->rowid;
+      if (!isset($postv->label) && isset($postv->zip) && isset($postv->town)) {
+        $postv->$id = $postv->zip.','.$postv->town;
+      }
+      $doliSelect .= "<option value='".$postv->$id."' ";
+      if ( isset($value) && !empty($value) && $value == $postv->$id && $postv->$id != '0' ) {
+        $doliSelect .= "selected ";
+      } elseif ( $postv->$id == '0' ) { 
+        $doliSelect .= "disabled ";
+      }
+      if (!isset($postv->label) && isset($postv->libelle)) { 
+        $postv->label = $postv->libelle;
+      } elseif (!isset($postv->label) && isset($postv->zip) && isset($postv->town)) {
+        $postv->label = $postv->zip.' - '.$postv->town;
+      } 
+      $doliSelect .= ">".(isset($postv->label)?$postv->label:$postv->name)."</option>";
     }
-    $doliSelect .= "<option value='".$postv->$id."' ";
-    if ( isset($value) && !empty($value) && $value == $postv->$id && $postv->$id != '0' ) {
-      $doliSelect .= "selected ";
-    } elseif ( $postv->$id == '0' ) { 
-      $doliSelect .= "disabled ";
-    }
-    if (!isset($postv->label) && isset($postv->libelle)) { 
-      $postv->label = $postv->libelle;
-    } elseif (!isset($postv->label) && isset($postv->zip) && isset($postv->town)) {
-      $postv->label = $postv->zip.' - '.$postv->town;
-    } 
-    $doliSelect .= ">".(isset($postv->label)?$postv->label:$postv->name)."</option>";
-  }
     $doliSelect .= '</select>';
   } else {
     $value = explode(",", $value);
-      $doliSelect =  '<div class="row g-3"><div class="lg:col"><div class="form-floating" id="town">';
-      $doliSelect .=  '<input type="text" class="form-control" id="'.$idobject.'[town]" name="'.$idobject.'[town]" placeholder="'.__( 'Town', 'doliconnect').'" value="'.(isset($value[1]) ? $value[1] : null).'" ';
+      $doliSelect = '<div class="row g-3"><div class="lg:col">';
+      $doliSelect = '<div class="form-floating" id="town"><label for="'.$idobject.'[town]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Town', 'doliconnect').'</label>';
+      $doliSelect .= '<input type="text" class="form-control" id="'.$idobject.'[town]" name="'.$idobject.'[town]" placeholder="'.__( 'Town', 'doliconnect').'" value="'.(isset($value[1]) ? $value[1] : null).'" ';
       if ($rights) {
-        $doliSelect .=  'required';
+        $doliSelect .= 'required';
       } else {
-        $doliSelect .=  'disabled';
+        $doliSelect .= 'disabled';
       }
-      $doliSelect .=  '><label for="'.$idobject.'[town]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Town', 'doliconnect').'</label></div>';  
-      $doliSelect .=  '</div><div class="lg:col">';   
-      $doliSelect .= '<div class="form-floating"><input type="text" class="form-control" id="'.$idobject.'[zip]" name="'.$idobject.'[zip]" placeholder="'.__( 'Zipcode', 'doliconnect').'" value="'.(isset($value[0]) ? $value[0] : null).'" ';
+      $doliSelect .= '></div></div>';  
+      $doliSelect .= '<div class="lg:col">';   
+      $doliSelect .= '<div class="form-floating"><label for="'.$idobject.'[zip]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Zipcode', 'doliconnect').'</label><input type="text" class="form-control" id="'.$idobject.'[zip]" name="'.$idobject.'[zip]" placeholder="'.__( 'Zipcode', 'doliconnect').'" value="'.(isset($value[0]) ? $value[0] : null).'" ';
       if ($rights) {
-        $doliSelect .=  'required';
+        $doliSelect .= 'required';
       } else {
-        $doliSelect .=  'disabled';
+        $doliSelect .= 'disabled';
       }
-      $doliSelect .=  '><label for="'.$idobject.'[zip]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Zipcode', 'doliconnect').'</label></div>';  
-      $doliSelect .=  '</div></div>';
+      $doliSelect .= '></div>';  
+      $doliSelect .= '</div></div>';
   }
 return $doliSelect;
 }
