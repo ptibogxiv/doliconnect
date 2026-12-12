@@ -3,7 +3,7 @@
  * Plugin Name: Doliconnect
  * Plugin URI: https://ptibogxiv.eu
  * Description: Connect your Dolibarr (ERP/CRM) to Wordpress. 
- * Version: 10.8.0
+ * Version: 11.0.0
  * Author: ptibogxiv
  * Author URI: https://ptibogxiv.eu
  * Network: true
@@ -14,7 +14,7 @@
  * Donate link: https://ptibogxiv.eu
  *   
  * @author ptibogxiv.eu <support@ptibogxiv.eu>
- * @copyright Copyright (c) 2017-2026, ptibogxiv.eu
+ * @copyright Copyright (c) 2017-2027, ptibogxiv.eu
 **/
 
 // Exit if accessed directly.

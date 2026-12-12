@@ -4,8 +4,8 @@ Contributors: ptibogxiv, audrasjb
 Tags: erp, crm, dolibarr, connector
 Requires at least: 6.5
 Tested up to: 7.3
-Stable tag: 10.8.0
-Requires PHP: 8.1
+Stable tag: 11.0.0
+Requires PHP: 8.2
 License: GPL v3 or later
 Donate link: https://ptibogxiv.eu
 
