@@ -1146,12 +1146,13 @@ if ( doliversion('15.0.0') ) {
   $doliuser .= doliProfId((isset($object->idprof1)?$object->idprof1:''), (isset($object->idprof2)?$object->idprof2:''), (isset($object->idprof3)?$object->idprof3:''), (isset($object->idprof4)?$object->idprof4:''), (isset($object->country_code)?$object->country_code:$company->country_code), $idobject, $rights);
 }
 
-$doliuser .= '</div><div class="row g-3"><div class="md:col-6 lg:col-4"><div class="form-floating"><input type="text" class="form-control" id="'.$idobject.'[tva_intra]" name="'.$idobject.'[tva_intra]" placeholder="tva" value="'.(isset($object->tva_intra) ? $object->tva_intra : null).'"';
+$doliuser .= '</div><div class="row g-3"><div class="md:col-6 lg:col-4">';
+$doliuser .= '<div class="form-floating"><label for="'.$idobject.'[tva_intra]"><i class="fas fa-building fa-fw"></i> '.__( 'VAT number', 'doliconnect').'</label>';
+$doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[tva_intra]" name="'.$idobject.'[tva_intra]" placeholder="tva" value="'.(isset($object->tva_intra) ? $object->tva_intra : null).'"';
 if ((isset($object->tva_intra) && !empty($object->tva_intra)) || !$rights) {  
   $doliuser .= ' disabled'; 
 } 
-$doliuser .= ' autocomplete="off">
-<label for="'.$idobject.'[tva_intra]"><i class="fas fa-building fa-fw"></i> '.__( 'VAT number', 'doliconnect').'</label></div></div>';
+$doliuser .= ' autocomplete="off"></div></div>';
 
 if ( doliversion('15.0.0') ) {
   $doliuser .= '<div class="md:col-6 lg:col-4"><div class="form-floating" id="forme_juridique_code_form">';
@@ -1162,7 +1163,8 @@ if ( doliversion('15.0.0') ) {
 if ( doliversion('15.0.0') ) {
   $staff = callDoliApi("GET", "/setup/dictionary/staff?sortfield=id&sortorder=ASC&limit=100&active=1", null, $delay);
   if ( isset($staff) ) { 
-  $doliuser .= '<div class="md:col-6 lg:col-4"><div class="form-floating"><select class="form-control" id="'.$idobject.'[effectif_id]" name="'.$idobject.'[effectif_id]" aria-label="'.__( 'Staff', 'doliconnect').'"';
+  $doliuser .= '<div class="md:col-6 lg:col-4"><div class="form-floating"><label for="'.$idobject.'[effectif_id]"><i class="fas fa-building fa-fw"></i> '.__( 'Staff', 'doliconnect').'</label>';
+  $doliuser .= '<select class="form-control" id="'.$idobject.'[effectif_id]" name="'.$idobject.'[effectif_id]" aria-label="'.__( 'Staff', 'doliconnect').'"';
 if ($rights) {
   $doliuser .= ' required';
 } else {
@@ -1181,7 +1183,7 @@ if ($rights) {
     } elseif ( $postv->code == '0' ) { $doliuser .= "disabled "; }
     $doliuser .= ">".$postv->libelle."</option>";
   }
-  $doliuser .= '</select><label for="'.$idobject.'[effectif_id]"><i class="fas fa-building fa-fw"></i> '.__( 'Staff', 'doliconnect').'</label></div></div>';
+  $doliuser .= '</select></div></div>';
   }
 }
 $doliuser .= '</div>';
