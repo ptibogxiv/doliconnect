@@ -1272,14 +1272,14 @@ $doliuser .= 'required';
 $doliuser .= '></div>';  
 } else {
 $doliuser .= '<div class="form-floating"><label for="'.$idobject.'[poste]"><i class="fas fa-user-secret fa-fw"></i> '.__( 'Title / Job', 'doliconnect').'</label>';
+$doliuser .= '<label for="'.$idobject.'[poste]"><i class="fas fa-user-secret fa-fw"></i> '.__( 'Title / Job', 'doliconnect').'</label>';
 $doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[poste]" name="'.$idobject.'[poste]" placeholder="Director" value="'.stripslashes(htmlspecialchars(isset($object->poste) ? $object->poste : '', ENT_QUOTES)).'" autocomplete="off" ';
 if ($rights) {
   $doliuser .= 'required';
 } else {
   $doliuser .= ' disabled';
 }
-$doliuser .= '>
-<label for="'.$idobject.'[poste]"><i class="fas fa-user-secret fa-fw"></i> '.__( 'Title / Job', 'doliconnect').'</label></div>';  
+$doliuser .= '></div>';  
 }
 $doliuser .= '</div>';
 $doliuser .= '</div>';
@@ -1465,7 +1465,7 @@ $doliuser .= '</div></div>';
 $currencies = callDoliApi("GET", "/setup/dictionary/currencies?multicurrency=1&sortfield=code_iso&sortorder=ASC&limit=100&active=1", null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
 
 if ( !in_array($mode, array('contact', 'member')) ) {
-$doliuser .= '<div class="col-12 md:col"><div class="form-floating">';
+$doliuser .= '<div class="col-12 md:col"><div class="form-floating"><label for="'.$idobject.'[multicurrency_code]">'.__( 'Default currency', 'doliconnect').'</label>';
 $monnaie = doliconst("MAIN_MONNAIE", esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null));
 $testvalue='1.99';
 $cur = (!empty($object->multicurrency_code) ? $object->multicurrency_code : $monnaie );
@@ -1476,9 +1476,9 @@ if ( !doliCheckModules('multicurrency', esc_attr(isset($_GET["refresh"]) ? $_GET
   } else {
     $doliuser .= ' readonly'; 
   }
-  $doliuser .= '><label for="'.$idobject.'[multicurrency_code]">'.__( 'Default currency', 'doliconnect').'</label>';
+  $doliuser .= '>';
 } else {  
-  $doliuser .= '<select class="form-control" id="'.$idobject.'[multicurrency_code]" name="'.$idobject.'[multicurrency_code]" aria-label="'.__( 'Default currency', 'doliconnect').'">';
+  $doliuser .= '<label for="'.$idobject.'[multicurrency_code]">'.__( 'Default currency', 'doliconnect').'</label><select class="form-control" id="'.$idobject.'[multicurrency_code]" name="'.$idobject.'[multicurrency_code]" aria-label="'.__( 'Default currency', 'doliconnect').'">';
   if ( !isset( $currencies->error ) && $currencies != null && doliCheckModules('multicurrency', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)) && doliversion('11.0.0')) {
     foreach ( $currencies as $currency ) { 
       $doliuser .= "<option value='".$currency->code_iso."' ";
@@ -1488,91 +1488,69 @@ if ( !doliCheckModules('multicurrency', esc_attr(isset($_GET["refresh"]) ? $_GET
   } else {
     $doliuser .= "<option value='".$cur."' selected>".$cur." / ".doliprice($testvalue, null, $cur)."</option>";
   }
-  $doliuser .= '</select><label for="'.$idobject.'[multicurrency_code]">'.__( 'Default currency', 'doliconnect').'</label>';
+  $doliuser .= '</select>';
 }
 $doliuser .= '</div></div>';
 }
 $doliuser .= '</div></li>';
 
-if( !in_array($mode, array('donation')) ) {
-  $doliuser .= doliExtrafields($object, $mode, $rights, esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null));
-}
-
-if ( in_array($mode, array('contact')) && doliversion('12.0.0') ) {
-  $contact_types = callDoliApi("GET", "/setup/dictionary/contact_types?sortfield=code&sortorder=ASC&limit=100&active=1&lang=".doliUserLang($current_user)."&sqlfilters=(t.source:=:'external')and(t.element:=:'commande')", null, $delay);//%20OR%20(t.element:=:'propal')
-  $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'>";
-  if ( !isset($contact_types->error ) && $contact_types != null ) {
-  $typecontact = array();
-  if ( isset($object->roles) && $object->roles != null ) {
-    foreach ( $object->roles as $role ) {
-      $typecontact[] = $role->id; 
+  if( !in_array($mode, array('donation')) ) {
+    $doliuser .= doliExtrafields($object, $mode, $rights, esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null));
+  }
+  if ( in_array($mode, array('contact')) && doliversion('12.0.0') ) {
+    $contact_types = callDoliApi("GET", "/setup/dictionary/contact_types?sortfield=code&sortorder=ASC&limit=100&active=1&lang=".doliUserLang($current_user)."&sqlfilters=(t.source:=:'external')and(t.element:=:'commande')", null, $delay);//%20OR%20(t.element:=:'propal')
+    $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'>";
+    if ( !isset($contact_types->error ) && $contact_types != null ) {
+      $typecontact = array();
+      if ( isset($object->roles) && $object->roles != null ) {
+        foreach ( $object->roles as $role ) {
+          $typecontact[] = $role->id; 
+        }
+      }
+      foreach ( $contact_types as $contacttype ) {                                                          
+        $doliuser .= "<div class='form-field'><input type='checkbox' class='check' id='".$idobject."[roles][".$contacttype->rowid."]' name='".$idobject."[roles][]' value='".$contacttype->rowid."' ";
+        if ( isset($object->roles) && $object->roles != null && in_array($contacttype->rowid, $typecontact)) { $doliuser .= ' checked'; }
+        if (!$rights) {
+          $doliuser .= ' disabled';
+        }
+        $doliuser .= "><label for='".$idobject."[roles][".$contacttype->rowid."]'>".$contacttype->label.'</label></div>';
+      }
     }
   }
-  foreach ( $contact_types as $contacttype ) {                                                          
-    $doliuser .= "<div class='form-field'><input type='checkbox' class='check' id='".$idobject."[roles][".$contacttype->rowid."]' name='".$idobject."[roles][]' value='".$contacttype->rowid."' ";
-    if ( isset($object->roles) && $object->roles != null && in_array($contacttype->rowid, $typecontact)) { $doliuser .= ' checked'; }
-    if (!$rights) {
-      $doliuser .= ' disabled';
-    }
-    $doliuser .= "><label for='".$idobject."[roles][".$contacttype->rowid."]'>".$contacttype->label.'</label></div>';
-  }
-  }
-}
-
-if ( !in_array($mode, array('donation', 'member', 'linkthirdparty')) ) {
-  $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'>";
-  if ( !in_array($mode, array('member', 'contact', 'linkthirdparty')) ) {
-    $doliuser .= '<div class="form-floating mb-5"><input type="url" class="form-control" id="'.$idobject.'[url]" name="'.$idobject.'[url]" placeholder="www.example.com" value="'.(isset($object->url) ? stripslashes(htmlspecialchars($object->url, ENT_QUOTES)) : null).'" ';
-    if (!$rights) {
-      $doliuser .= ' disabled';
-    }
-    $doliuser .= '><label for="'.$idobject.'[url]">'.__( 'Website', 'doliconnect').'</label></div>';
-  }
-  if ( !in_array($mode, array('member', 'linkthirdparty')) ) {
-    $doliuser .= '<div class="form-floating"><textarea class="form-control" placeholder="Leave a comment here"  name="'.$idobject.'[note_public]" id="note_public" style="height: 100px" ';
-    if (!$rights) {
-      $doliuser .= ' disabled';
-    }
-    $doliuser .= '>'.stripslashes(htmlspecialchars(isset($object->note_public)?$object->note_public:$current_user->description, ENT_QUOTES)).'</textarea>
-    <label for="note_public">'.__( 'About Yourself', 'doliconnect').'</label></div>';
-  }
-  $doliuser .= "</li>";
-}
-
-if (doliCheckModules('socialnetworks') && doliversion('11.0.0') ) { 
-  $socialnetworks = callDoliApi("GET", "/setup/dictionary/socialnetworks?sortfield=rowid&sortorder=ASC&limit=100&active=1", null, $delay);
-  if ( !isset($socialnetworks->error) && $socialnetworks != null ) { 
-    $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'><div class='row g-3'>";
-    foreach ( $socialnetworks as $social ) { 
-      $code = $social->code;
-      $doliuser .= '<div class="col-12 sm:col-6 lg:col-4"><div class="form-floating"><input type="text" class="form-control form-control-sm" id="'.$idobject.'[socialnetworks]['.$social->code.']" name="'.$idobject.'[socialnetworks]['.$social->code.']" placeholder="'.$social->label.'" value="'.(isset($object->socialnetworks->$code) ? stripslashes(htmlspecialchars( $object->socialnetworks->$code, ENT_QUOTES)) : null).'" ';
+  if ( !in_array($mode, array('donation', 'member', 'linkthirdparty')) ) {
+    $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'>";
+    if ( !in_array($mode, array('member', 'contact', 'linkthirdparty')) ) {
+      $doliuser .= '<div class="form-floating mb-5"><input type="url" class="form-control" id="'.$idobject.'[url]" name="'.$idobject.'[url]" placeholder="www.example.com" value="'.(isset($object->url) ? stripslashes(htmlspecialchars($object->url, ENT_QUOTES)) : null).'" ';
       if (!$rights) {
         $doliuser .= ' disabled';
       }
-      $doliuser .= '><label for="'.$idobject.'[socialnetworks]['.$social->code.']"><i class="fab fa-'.$social->code.' fa-fw"></i> '.$social->label.'</label></div></div>';
+      $doliuser .= '><label for="'.$idobject.'[url]">'.__( 'Website', 'doliconnect').'</label></div>';
     }
-    $doliuser .= "</div></li>";
+    if ( !in_array($mode, array('member', 'linkthirdparty')) ) {
+      $doliuser .= '<div class="form-floating"><label for="note_public">'.__( 'About Yourself', 'doliconnect').'</label>';
+      $doliuser .= '<textarea class="form-control" placeholder="Leave a comment here"  name="'.$idobject.'[note_public]" id="note_public" style="height: 100px" ';
+      if (!$rights) {
+        $doliuser .= ' disabled';
+      }
+      $doliuser .= '>'.stripslashes(htmlspecialchars(isset($object->note_public)?$object->note_public:$current_user->description, ENT_QUOTES)).'</textarea></div>';
+    }
+    $doliuser .= "</li>";
   }
-} elseif ( !doliversion('11.0.0') ) { 
-  $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'><div class='row'>";
-  if ( !empty(doliconst("SOCIALNETWORKS_FACEBOOK", esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null))) ) {
-    $doliuser .= "<div class='col-12 md:col'><label for='inlineFormInputGroup'><small><i class='fab fa-facebook fa-fw'></i> Facebook</small></label>
-    <input type='text' name='".$idobject."[facebook]' class='form-control form-control-sm' id='inlineFormInputGroup' placeholder='".__( 'Username', 'doliconnect')."' value='".stripslashes(htmlspecialchars((isset($object->facebook) ? $object->facebook : null), ENT_QUOTES))."'></div>";
+  if (doliCheckModules('socialnetworks') && doliversion('11.0.0') ) { 
+    $socialnetworks = callDoliApi("GET", "/setup/dictionary/socialnetworks?sortfield=rowid&sortorder=ASC&limit=100&active=1", null, $delay);
+    if ( !isset($socialnetworks->error) && $socialnetworks != null ) { 
+      $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'><div class='row g-3'>";
+      foreach ( $socialnetworks as $social ) { 
+        $code = $social->code;
+        $doliuser .= '<div class="col-12 sm:col-6 lg:col-4"><div class="form-floating"><input type="text" class="form-control form-control-sm" id="'.$idobject.'[socialnetworks]['.$social->code.']" name="'.$idobject.'[socialnetworks]['.$social->code.']" placeholder="'.$social->label.'" value="'.(isset($object->socialnetworks->$code) ? stripslashes(htmlspecialchars( $object->socialnetworks->$code, ENT_QUOTES)) : null).'" ';
+        if (!$rights) {
+          $doliuser .= ' disabled';
+        }
+        $doliuser .= '><label for="'.$idobject.'[socialnetworks]['.$social->code.']"><i class="fab fa-'.$social->code.' fa-fw"></i> '.$social->label.'</label></div></div>';
+      }
+      $doliuser .= "</div></li>";
+    }
   }
-  if ( !empty(doliconst("SOCIALNETWORKS_TWITTER",esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null))) ) {
-    $doliuser .= "<div class='col-12 md:col'><label for='inlineFormInputGroup'><small><i class='fab fa-twitter fa-fw'></i> Twitter</small></label>
-    <input type='text' name='".$idobject."[twitter]' class='form-control form-control-sm' id='inlineFormInputGroup' placeholder='".__( 'Username', 'doliconnect')."' value='".stripslashes(htmlspecialchars((isset($object->twitter) ? $object->twitter : null), ENT_QUOTES))."'></div>";
-  }
-  if ( !empty(doliconst("SOCIALNETWORKS_SKYPE", esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null))) ) {
-    $doliuser .= "<div class='col-12 md:col'><label for='inlineFormInputGroup'><small><i class='fab fa-skype fa-fw'></i> Skype</small></label>
-    <input type='text' name='".$idobject."[skype]' class='form-control form-control-sm' id='inlineFormInputGroup' placeholder='".__( 'Username', 'doliconnect')."' value='".stripslashes(htmlspecialchars((isset($object->skype) ? $object->skype : null), ENT_QUOTES))."'></div>";
-  }
-  if ( !empty(doliconst("SOCIALNETWORKS_LINKEDIN", esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null))) ) {
-    $doliuser .= "<div class='col-12 md:col'><label for='inlineFormInputGroup'><small><i class='fab fa-linkedin-in fa-fw'></i> Linkedin</small></label>
-    <input type='text' name='".$idobject."[linkedin]' class='form-control form-control-sm' id='inlineFormInputGroup' placeholder='".__( 'Username', 'doliconnect')."' value='".stripslashes(htmlspecialchars((isset($object->linkedin) ? $object->linkedin : null), ENT_QUOTES))."'></div>";
-  }
-  $doliuser .= "</div></li>";
-}
 }
 
 if ( in_array($mode, array('thirdparty','contact')) && doliversion('17.0.0') && doliCheckModules('mailing') ) {
