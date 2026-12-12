@@ -1251,26 +1251,28 @@ if ( !in_array($mode, array('donation')) ) {
 $doliuser .= '<div class="row g-3 mb-5">';
 
 if ( !empty($object->birth) ) { $birth = wp_date('Y-m-d', $object->birth); }
-$doliuser .= '<div class="md:col-6"><div class="form-floating"><input type="date" class="form-control" id="'.$idobject.'[birth]" name="'.$idobject.'[birth]" placeholder="yyyy-mm-dd" value="'.(isset($birth) ? $birth : $current_user->billing_birth).'"';
+$doliuser .= '<div class="md:col-6"><div class="form-floating"><label for="'.$idobject.'[birth]"><i class="fas fa-user fa-fw"></i> '.__( 'Birthday', 'doliconnect').'</label>';
+$doliuser .= '<input type="date" class="form-control" id="'.$idobject.'[birth]" name="'.$idobject.'[birth]" placeholder="yyyy-mm-dd" value="'.(isset($birth) ? $birth : $current_user->billing_birth).'"';
 if (($mode != 'contact' && $rights) || $rights) {
 $doliuser .= ' required';
 } else {
   $doliuser .= ' disabled';
 }
-$doliuser .= '><label for="'.$idobject.'[birth]"><i class="fas fa-user fa-fw"></i> '.__( 'Birthday', 'doliconnect').'</label></div></div>';   
+$doliuser .= '></div></div>';   
 
 $doliuser .= '<div class="md:col-6">';
 if ( $mode != 'contact' ) {
-$doliuser .= '<div class="form-floating"><input type="text" class="form-control" id="user_nicename" name="user_nicename" placeholder="DirectExample" value="'.stripslashes(htmlspecialchars($current_user->nickname, ENT_QUOTES)).'" autocomplete="off" ';
+$doliuser .= '<div class="form-floating"><label for="user_nicename"><i class="fas fa-user-secret fa-fw"></i> '.__( 'Display name', 'doliconnect').'</label>';
+$doliuser .= '<input type="text" class="form-control" id="user_nicename" name="user_nicename" placeholder="DirectExample" value="'.stripslashes(htmlspecialchars($current_user->nickname, ENT_QUOTES)).'" autocomplete="off" ';
 if ($rights) {
 $doliuser .= 'required';
 } else {
   $doliuser .= ' disabled';
 }
-$doliuser .= '>
-<label for="user_nicename"><i class="fas fa-user-secret fa-fw"></i> '.__( 'Display name', 'doliconnect').'</label></div>';  
+$doliuser .= '></div>';  
 } else {
-$doliuser .= '<div class="form-floating"><input type="text" class="form-control" id="'.$idobject.'[poste]" name="'.$idobject.'[poste]" placeholder="Director" value="'.stripslashes(htmlspecialchars(isset($object->poste) ? $object->poste : '', ENT_QUOTES)).'" autocomplete="off" ';
+$doliuser .= '<div class="form-floating"><label for="'.$idobject.'[poste]"><i class="fas fa-user-secret fa-fw"></i> '.__( 'Title / Job', 'doliconnect').'</label>';
+$doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[poste]" name="'.$idobject.'[poste]" placeholder="Director" value="'.stripslashes(htmlspecialchars(isset($object->poste) ? $object->poste : '', ENT_QUOTES)).'" autocomplete="off" ';
 if ($rights) {
   $doliuser .= 'required';
 } else {
