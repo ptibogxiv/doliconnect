@@ -3528,11 +3528,6 @@ function doliConnectFooter() {
     print doliOffcanvasCart( wp_get_current_user() );
     print '</dialog>';
   }
-  //print '<dialog id="DoliconnectLoadingModal" class="dialog dialog-fullscreen" aria-labelledby="myLargeModalLabel" data-bs-backdrop="static" data-bs-keyboard="false">
-  //<div class="dialog-body text-center fg-body w-100">
-  //<div class="spinner-border" role="status"></div>
-  //<h4>'.__( 'Processing', 'doliconnect').'</h4>
-  //</div></dialog>';
 }
 add_action( 'wp_footer', 'doliConnectFooter' );
 /*
