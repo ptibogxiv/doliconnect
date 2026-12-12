@@ -1436,7 +1436,7 @@ $doliuser .= "</div></li>";
 
 $doliuser .= '<li class="list-group-item bg-1 list-group-item-action"><div class="row g-3"><div class="col"><div class="form-floating">';
 if ( !empty(doliListLang(array( 'raw' => 1 ))) ) {
-  $doliuser .= '<select class="form-control" id="'.$idobject.'[default_lang]" name="'.$idobject.'[default_lang]" aria-label="'.__( 'Default language', 'doliconnect').'"';
+  $doliuser .= '<label for="'.$idobject.'[default_lang]">'.__( 'Default language', 'doliconnect').'</label><select class="form-control" id="'.$idobject.'[default_lang]" name="'.$idobject.'[default_lang]" aria-label="'.__( 'Default language', 'doliconnect').'"';
   if ($rights) {
     $doliuser .= ' ';
   } else {
@@ -1450,7 +1450,7 @@ if ( !empty(doliListLang(array( 'raw' => 1 ))) ) {
     if  ( (isset($object->default_lang) && $object->default_lang == str_replace("-","_",$value['locale'])) || ( isset($object->default_lang) && empty($object->default_lang) && $current_user->locale == str_replace("-","_",$value['locale'])) ) {$doliuser .= " selected";}
     $doliuser .= ">".$value['name']."</option>";
   }
-  $doliuser .= '</select><label for="'.$idobject.'[default_lang]">'.__( 'Default language', 'doliconnect').'</label>';
+  $doliuser .= '</select>';
 } else {
   $doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[default_lang]" value="'.__( 'Default / Browser language', 'doliconnect').'" ';
   if ($rights) {
