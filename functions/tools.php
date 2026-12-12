@@ -772,7 +772,7 @@ global $current_user;
 function doliSelectForm($name, $request, $selectlang = '- Select -', $valuelang = 'Value', $value = null, $idobject = 0, $rights = 1, $delay = null, $id = 'id') {
   $object = callDoliApi("GET", $request, null, $delay);
   if ( isset($object) && (($name=='ziptown' && !empty($object) && !empty(get_option('doliconnectbeta')) && doliconst("MAIN_USE_ZIPTOWN_DICTIONNARY")) || $name!='ziptown') ) {
-    $doliSelect = '<select class="form-control" id="'.$name.'" name="'.$idobject.'['.$name.']" aria-label="'.$valuelang.'" ';
+    $doliSelect = '<label for="'.$name.'"><i class="fas fa-map-marked fa-fw"></i> '.$valuelang.'</label><select class="form-control" id="'.$name.'" name="'.$idobject.'['.$name.']" aria-label="'.$valuelang.'" ';
   if ($rights && !empty($object)) {
     $doliSelect .= 'required';
   } else {
@@ -804,7 +804,7 @@ function doliSelectForm($name, $request, $selectlang = '- Select -', $valuelang 
     } 
     $doliSelect .= ">".(isset($postv->label)?$postv->label:$postv->name)."</option>";
   }
-    $doliSelect .= '</select><label for="'.$name.'"><i class="fas fa-map-marked fa-fw"></i> '.$valuelang.'</label>';
+    $doliSelect .= '</select>';
   } else {
     $value = explode(",", $value);
       $doliSelect =  '<div class="row g-3"><div class="lg:col"><div class="form-floating" id="town">';
@@ -1321,14 +1321,14 @@ $doliuser .= "</div></li>";
 if ( ( !is_user_logged_in() && ((isset($_GET["morphy"])&& $_GET["morphy"] == "mor" && get_option('doliconnect_disablepro') != 'phy') || get_option('doliconnect_disablepro') == 'mor' || (function_exists('dolikiosk') && ! empty(dolikiosk())) ) && in_array($mode, array('thirdparty'))) || (is_user_logged_in() && in_array($mode, array('thirdparty','contact','member','donation'))) ) {       
 $doliuser .= "<li class='list-group-item bg-1 list-group-item-action'>";
 
-$doliuser .= '<div class="form-floating mb-5"><textarea class="form-control" placeholder="'.__( 'Address', 'doliconnect').'"  name="'.$idobject.'[address]" id="'.$idobject.'[address]" style="height: 100px" ';
+$doliuser .= '<div class="form-floating mb-5"><label for="'.$idobject.'[address]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Address', 'doliconnect').'</label>';
+$doliuser .= '<textarea class="form-control" placeholder="'.__( 'Address', 'doliconnect').'"  name="'.$idobject.'[address]" id="'.$idobject.'[address]" style="height: 100px" ';
 if ($rights) {
   $doliuser .= 'required';
 } else {
   $doliuser .= ' disabled';
 }
-$doliuser .= '>'.(isset($object->address) ? stripslashes(htmlspecialchars($object->address, ENT_QUOTES)) : null).'</textarea>
-<label for="'.$idobject.'[address]"><i class="fas fa-map-marked fa-fw"></i> '.__( 'Address', 'doliconnect').'</label></div>';
+$doliuser .= '>'.(isset($object->address) ? stripslashes(htmlspecialchars($object->address, ENT_QUOTES)) : null).'</textarea></div>';
 
 $doliuser .= '<div class="row mb-5 g-3"><div class="col"><div class="form-floating">';
 $doliuser .= doliSelectForm("country_id", "/setup/dictionary/countries?sortfield=favorite%2Clabel&sortorder=DESC%2CASC&limit=500&lang=".doliUserLang($current_user), __( '- Select your country -', 'doliconnect'), __( 'Country', 'doliconnect'), (isset($object->country_id) ? $object->country_id : $company->country_id), $idobject, $rights);
