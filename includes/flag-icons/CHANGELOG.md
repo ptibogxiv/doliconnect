@@ -1,3 +1,16 @@
+# 7.10.0
+
+- Publish to npm and create the GitHub release automatically when a version bump lands on main (#1565)
+- Give the emblems of 40 flags their official size, update the flags of North Korea and Eritrea, and close thin gaps between the bands of 57 flags (#1563)
+- Fix the proportions of 149 flags so that stripes, crosses, diagonals and emblems follow the official construction and match in 4x3 and 1x1 (#1562)
+- Update the flag count on the social sharing image to 270+ (#1561)
+- Improve the README with a class table and notes on size and accessibility (#1560)
+- Add a new favicon and improve the search, flag names, usage section and footer of the demo page (#1559)
+- Add a light, system and dark theme switch to the demo page (#1558)
+- Remove Dependabot (#1557)
+- Update sass to 2.2.0 (#1556)
+- Update prettier to 3.10.3 (#1554)
+
 # 7.9.0
 
 - Link the author name in the demo page footer to lipis.dev and GitHub (#1546)
