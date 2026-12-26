@@ -1937,18 +1937,8 @@ if ( doliCheckModules('ticket') ) {
             //if ( doliCheckRights('expensereport', 'creer') ) {
                 //$content .= '<a href="'.esc_url( add_query_arg( 'action', 'create', $url) ).'" class="list-group-item lh-sm list-group-item-action theme-primary" disabled><center><i class="fa-solid fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center></a>';  
             //}
-            if ( !isset($listticket->error) && $listticket != null ) {
-                foreach ($listticket as $postticket) {                                                                                 
-                    $arr_params = array( 'id' => $postticket->id, 'ref' => $postticket->ref);  
-                    $return = esc_url( add_query_arg( $arr_params, $url) );
+            $content .= doliContactList($thirdparty, $limit, $page, false);
 
-                    $content .= "<a href='$return' class='list-group-item d-flex justify-content-between lh-sm bg-1 list-group-item-action'><div><i class='fa-solid fa-question-circle fa-3x fa-fw'></i></div><div><h6 class='my-0'>$postticket->subject</h6><small class='fg-secondary'>".wp_date('d/m/Y', $postticket->datec)."</small></div><span class='text-center'>".__($postticket->type_label, 'doliconnect')."<br/>".__($postticket->category_label, 'doliconnect')."</span><span>";
-                    $content .= doliObjectStatus($postticket, 'ticket', 2);
-                    $content .= "</span></a>";
-                }
-            } else {
-                $content .= "<li class='list-group-item bg-1'><center>".__( 'No ticket', 'doliconnect')."</center></li>";
-            }
             $content .= "</ul><div class='card-footer'>";
             $content .= doliPagination($object, $url, $page);
             $content .= "</div>";
