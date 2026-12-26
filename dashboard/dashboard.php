@@ -1924,20 +1924,16 @@ if ( doliCheckModules('ticket') ) {
 
     $content .= '</div></form>';
         } else {
+            $content = "<div id='doliticket-alert'></div>";
             $limit=12;
-            $page = doliPG(isset($_GET['pg'])?$_GET['pg']:null);
+            if ( isset($_GET['pg']) && is_numeric(esc_attr($_GET['pg'])) && esc_attr($_GET['pg']) > 0 ) { $page = esc_attr($_GET['pg']); }  else { $page = 0; }
+            $content .= '<div class="card shadow-sm"><div class="card-header">'.__( 'My support tickets', 'doliconnect').'</div><ul class="list-group list-group-flush" id="dolicontact-list">';
+       
             $request = "/tickets?socid=".$thirdparty->id."&sortfield=t.rowid&sortorder=DESC&limit=".$limit."&page=".$page."&pagination_data=true";
             $object= callDoliApi("GET", $request, null, dolidelay('ticket', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
             if ( doliversion('21.0.0') && isset($object->data) ) { $listticket = $object->data; } else { $listticket = $object; }
 
-            $content = '<div class="card shadow-sm"><div class="card-header">'.__( 'My support tickets', 'doliconnect').' ('.(isset($object->pagination->total)?$object->pagination->total:'x').')</div><ul class="list-group list-group-flush">';  
-            //if ( doliCheckRights('societe', 'contact', 'creer') ) {
-                $content .= doliModalButton('ticket', 'addticket', '<center><i class="fas fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center>', 'button', 'list-group-item lh-sm list-group-item-action theme-primary');
-            //}
-            //if ( doliCheckRights('expensereport', 'creer') ) {
-                //$content .= '<a href="'.esc_url( add_query_arg( 'action', 'create', $url) ).'" class="list-group-item lh-sm list-group-item-action theme-primary" disabled><center><i class="fa-solid fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center></a>';  
-            //}
-            $content .= doliContactList($thirdparty, $limit, $page, false);
+            $content .= doliTicketList($thirdparty, $limit, $page, false);
 
             $content .= "</ul><div class='card-footer'>";
             $content .= doliPagination($object, $url, $page);
