@@ -865,13 +865,14 @@ function doliTicketList($thirdparty, $limit, $page, $refresh = false) {
   if ( doliCheckRights('societe', 'contact', 'creer') ) {
     $content .= doliModalButton('contact', 'addcontact', '<center><i class="fas fa-plus-circle"></i> '.__( 'Create a contact', 'doliconnect').'</center>', 'button', 'list-group-item lh-sm list-group-item-action theme-primary');
     }
-  if ( !isset($listcontact->error) && $listcontact != null ) {
-    foreach ($listcontact  as $postcontact) { 
-       $content .= doliModalButton('contact', 'editcontact'.$postcontact->id, '<div class="d-flex w-100 justify-content-between">
-        <h5 class="mb-1">'.($postcontact->civility ? $postcontact->civility : $postcontact->civility_code).' '.$postcontact->firstname.' '.$postcontact->lastname.'</h5>
-        <small class="fg-2">'.$postcontact->poste.'</small></div>
-        <p class="mb-1">'.$postcontact->address.', '.$postcontact->zip.' '.$postcontact->town.'</p>
-        <small class="fg-2">'.$postcontact->email.'</small>', 'button', 'list-group-item lh-sm list-group-item-action', $postcontact->id);                                                                           
+  if ( !isset($listticket->error) && $listticket != null ) {
+    foreach ($listticket as $postticket) {                                                                                 
+      $arr_params = array( 'id' => $postticket->id, 'ref' => $postticket->ref);  
+      $return = esc_url( add_query_arg( $arr_params, $url) );
+
+      $content .= "<a href='$return' class='list-group-item d-flex justify-content-between lh-sm bg-1 list-group-item-action'><div><i class='fa-solid fa-question-circle fa-3x fa-fw'></i></div><div><h6 class='my-0'>$postticket->subject</h6><small class='fg-secondary'>".wp_date('d/m/Y', $postticket->datec)."</small></div><span class='text-center'>".__($postticket->type_label, 'doliconnect')."<br/>".__($postticket->category_label, 'doliconnect')."</span><span>";
+      $content .= doliObjectStatus($postticket, 'ticket', 2);
+      $content .= "</span></a>";
     }
   } else {
     $content .= "<li class='list-group-item'><center>".__( 'No ticket', 'doliconnect')."</center></li>";
