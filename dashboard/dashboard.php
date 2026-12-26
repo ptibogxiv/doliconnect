@@ -1809,7 +1809,7 @@ if ( doliCheckModules('ticket') ) {
 
     $type = callDoliApi("GET", "/setup/dictionary/ticket_types?sortfield=pos&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
     if ( isset($type) ) { 
-    $content .=  '<div class="form-floating"><select class="form-control" id="ticket_type"  name="ticket_type" aria-label="'.__( 'Type', 'doliconnect').'" required>';
+    $content .=  '<div class="form-floating"><label for="ticket_type">'.__( 'Type', 'doliconnect').'</label><select class="form-control" id="ticket_type"  name="ticket_type" aria-label="'.__( 'Type', 'doliconnect').'" required>';
     if ( count($type) > 1 ) {
     $content .= "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
     }
@@ -1821,14 +1821,14 @@ if ( doliCheckModules('ticket') ) {
     $content .=  "selected ";}
     $content .=  ">".$postv->label."</option>";
     }
-    $content .= '</select><label for="ticket_type">'.__( 'Type', 'doliconnect').'</label></div>';
+    $content .= '</select></div>';
     }
 
     $content .= '</div><div class="md:col">';
 
     $cat = callDoliApi("GET", "/setup/dictionary/ticket_categories?sortfield=pos&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
     if ( isset($cat) ) { 
-    $content .= '<div class="form-floating"><select class="form-control" id="ticket_category"  name="ticket_category" aria-label="'.__( 'Category', 'doliconnect').'" required>';
+    $content .= '<div class="form-floating"><label for="ticket_category">'.__( 'Category', 'doliconnect').'</label><select class="form-control" id="ticket_category"  name="ticket_category" aria-label="'.__( 'Category', 'doliconnect').'" required>';
     if ( count($cat) > 1 ) {
     $content .= "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
     }
@@ -1841,14 +1841,14 @@ if ( doliCheckModules('ticket') ) {
         }
         $content .= ">".$postv->label."</option>";
     }   
-    $content .= '</select><label for="ticket_category">'.__( 'Category', 'doliconnect').'</label></div>';
+    $content .= '</select></div>';
     } 
 
     $content .= '</div><div class="md:col">';
 
     $severity = callDoliApi("GET", "/setup/dictionary/ticket_severities?sortfield=pos&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
     if ( isset($severity) ) { 
-    $content .= '<div class="form-floating"><select class="form-control" id="ticket_severity"  name="ticket_severity" aria-label="'.__( 'Severity', 'doliconnect').'" required>';
+    $content .= '<div class="form-floating"><label for="ticket_severity">'.__( 'Severity', 'doliconnect').'</label><select class="form-control" id="ticket_severity"  name="ticket_severity" aria-label="'.__( 'Severity', 'doliconnect').'" required>';
     if ( count($severity) > 1 ) {
     $content .= "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
     }
@@ -1858,7 +1858,7 @@ if ( doliCheckModules('ticket') ) {
     $content .= "selected ";}
     $content .= ">".$postv->label."</option>";
     }
-    $content .= '</select><label for="ticket_severity">'.__( 'Severity', 'doliconnect').'</label></div>';
+    $content .= '</select></div>';
     }
 
     $content .= '</div></div>';
@@ -1866,7 +1866,7 @@ if ( doliCheckModules('ticket') ) {
     if ( doliversion('11.0.0') ) {
     $representatives = callDoliApi("GET", "/thirdparties/".$thirdparty->id."/representatives?mode=0", null, dolidelay('thirdparty', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));  
     if ( !isset($representatives->error) && $representatives != null ) {
-    $content .= '<div class="form-floating"><select class="form-control" id="fk_user_assign"  name="fk_user_assign" aria-label="'.__( 'Sales representative', 'doliconnect').'" required>';
+    $content .= '<div class="form-floating"><label for="fk_user_assign">'.__( 'Sales representative', 'doliconnect').'</label><select class="form-control" id="fk_user_assign"  name="fk_user_assign" aria-label="'.__( 'Sales representative', 'doliconnect').'" required>';
     if ( count($representatives) > 1 ) {
     $content .= "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
     }
@@ -1875,7 +1875,7 @@ if ( doliCheckModules('ticket') ) {
     if (!empty($postv->job)) $content .= ", ".$postv->job;
     $content .= "</option>";
     }
-    $content .= '</select><label for="fk_user_assign">'.__( 'Sales representative', 'doliconnect').'</label></div>';
+    $content .= '</select></div>';
     }
     }
 
