@@ -862,9 +862,7 @@ function doliTicketList($thirdparty, $limit, $page, $refresh = false) {
   $object= callDoliApi("GET", $request, null, dolidelay('ticket', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
   if ( doliversion('21.0.0') && isset($object->data) ) { $listticket = $object->data; } else { $listticket = $object; }
   $content = '';
-  if ( doliCheckRights('societe', 'contact', 'creer') ) {
-    $content .= doliModalButton('contact', 'addcontact', '<center><i class="fas fa-plus-circle"></i> '.__( 'Create a contact', 'doliconnect').'</center>', 'button', 'list-group-item lh-sm list-group-item-action theme-primary');
-    }
+  $content = doliModalButton('ticket', 'addticket', '<center><i class="fas fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center>', 'button', 'list-group-item lh-sm list-group-item-action theme-primary');
   if ( !isset($listticket->error) && $listticket != null ) {
     foreach ($listticket as $postticket) {                                                                                 
       $arr_params = array( 'id' => $postticket->id, 'ref' => $postticket->ref);  
