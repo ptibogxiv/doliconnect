@@ -1931,8 +1931,11 @@ if ( doliCheckModules('ticket') ) {
             if ( doliversion('21.0.0') && isset($object->data) ) { $listticket = $object->data; } else { $listticket = $object; }
 
             $content = '<div class="card shadow-sm"><div class="card-header">'.__( 'My support tickets', 'doliconnect').' ('.(isset($object->pagination->total)?$object->pagination->total:'x').')</div><ul class="list-group list-group-flush">';  
+            //if ( doliCheckRights('societe', 'contact', 'creer') ) {
+                $content .= doliModalButton('ticket', 'addticket', '<center><i class="fas fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center>', 'button', 'list-group-item lh-sm list-group-item-action theme-primary');
+            //}
             //if ( doliCheckRights('expensereport', 'creer') ) {
-                $content .= '<a href="'.esc_url( add_query_arg( 'action', 'create', $url) ).'" class="list-group-item lh-sm list-group-item-action theme-primary" disabled><center><i class="fa-solid fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center></a>';  
+                //$content .= '<a href="'.esc_url( add_query_arg( 'action', 'create', $url) ).'" class="list-group-item lh-sm list-group-item-action theme-primary" disabled><center><i class="fa-solid fa-plus-circle"></i> '.__( 'Create a ticket', 'doliconnect').'</center></a>';  
             //}
             if ( !isset($listticket->error) && $listticket != null ) {
                 foreach ($listticket as $postticket) {                                                                                 
