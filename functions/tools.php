@@ -874,7 +874,7 @@ function doliTicketList($thirdparty, $limit, $page, $refresh = false) {
         <small class="fg-2">'.$postcontact->email.'</small>', 'button', 'list-group-item lh-sm list-group-item-action', $postcontact->id);                                                                           
     }
   } else {
-    $content .= "<li class='list-group-item'><center>".__( 'No contact', 'doliconnect')."</center></li>";
+    $content .= "<li class='list-group-item'><center>".__( 'No ticket', 'doliconnect')."</center></li>";
   }
 return $content;
 }
