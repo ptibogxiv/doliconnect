@@ -1780,8 +1780,8 @@ if ( doliCheckModules('ticket') ) {
         $return = esc_url( add_query_arg( $arr_params, $url) );
         $content .= '<div id="doliticket-alert"></div><form id="doliticket-form" method="post" data-bs-validate action="'.admin_url('admin-ajax.php').'">';
         $content .= doliAjax('doliticket', $return, 'newMessage');
-        $content .= '<div class="form-floating mb-5"><textarea class="form-control" name="ticket_newmessage" id="ticket_newmessage" placeholder="Leave a comment here" style="height: 200px" required></textarea>
-        <label for="ticket_newmessage"><i class="fa-solid fa-comment"></i> '.__( 'Message', 'doliconnect').'</label></div>';
+        $content .= '<div class="form-floating mb-5"><label for="ticket_newmessage"><i class="fa-solid fa-comment"></i> '.__( 'Message', 'doliconnect').'</label>
+        <textarea class="form-control" name="ticket_newmessage" id="ticket_newmessage" placeholder="Leave a comment here" style="height: 200px" required></textarea></div>';
         $content .= '<div class="d-grid gap-3"><input type="hidden" name="id" value="'.$ticketfo->id.'"><input type="hidden" name="track_id" value="'.$ticketfo->track_id.'"><button class="btn-outline theme-secondary" type="submit">'.__( 'Answer', 'doliconnect').'</button></form></div>';
     }
     $content .= '</li>';
@@ -1910,10 +1910,10 @@ if ( doliCheckModules('ticket') ) {
 
     $content .= '</li><li class="list-group-item list-group-item-action">';
 
-    $content .= '<div class="form-floating mb-5"><input type="text" class="form-control" id="ticket_subject" name="ticket_subject" value="" placeholder="subject" required>
-    <label for="ticket_subject"><i class="fa-solid fa-envelope-open-text"></i> '.__( 'Subject', 'doliconnect').'</label></div>';
-    $content .= '<div class="form-floating"><textarea class="form-control" name="ticket_message" id="ticket_message" placeholder="Leave a comment here" style="height: 200px" required></textarea>
-    <label for="ticket_message"><i class="fa-solid fa-comment"></i> '.__( 'Message', 'doliconnect').'</label></div>';
+    $content .= '<div class="form-floating mb-5"><label for="ticket_subject"><i class="fa-solid fa-envelope-open-text"></i> '.__( 'Subject', 'doliconnect').'</label>
+    <input type="text" class="form-control" id="ticket_subject" name="ticket_subject" value="" placeholder="subject" required></div>';
+    $content .= '<div class="form-floating"><label for="ticket_newmessage"><i class="fa-solid fa-comment"></i> '.__( 'Message', 'doliconnect').'</label>
+    <textarea class="form-control" name="ticket_message" id="ticket_message" placeholder="Leave a comment here" style="height: 200px" required></textarea></div>';
 
     $content .= '</li><li class="list-group-item list-group-item-action">';
 
