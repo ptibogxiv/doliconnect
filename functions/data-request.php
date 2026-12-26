@@ -1273,7 +1273,44 @@ global $current_user;
 		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
 			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'delete\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Delete', 'doliconnect').'</button><button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'update\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Update', 'doliconnect').'</button>';
 		} else {
-			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'create\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Create', 'doliconnect').'</button>';
+			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'create\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Submit', 'doliconnect').'</button>';
+		}
+		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
+		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
+		wp_send_json_success($response);
+		die();
+	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "ticket" ) {
+		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
+			$modal['header'] = __( 'Edit contact', 'doliconnect');
+			$object = callDoliApi("GET", "/contacts/".trim($_POST['value1'])."?includecount=1&includeroles=1", null, dolidelay('ticket', true));
+			$contactid = $object->id;
+			if (isset($object->error)) {
+				$response = [
+					'message' => dolialert('danger', __( 'An error occured:', 'doliconnect').' '.$object->error->message),
+				];
+				wp_send_json_error( $response ); 
+				die();
+			} elseif (isset($object->socid) && $object->socid != doliConnect('thirdparty', $current_user)->id) {
+				$response = [
+					'message' => dolialert('danger', __( 'You are not allowed to edit this contact.', 'doliconnect')),
+				];
+				wp_send_json_error( $response ); 
+				die();
+			}
+		} else {
+			$modal['header'] = __( "Create a ticket", 'doliconnect');
+			$object = null;
+			$contactid = doliConnect('thirdparty', $current_user)->id;
+		}
+		$modal['body'] = '<input type="hidden" name="action" value="dolicontactinfos_request">';
+		$modal['body'] .= '<input type="hidden" name="dolicontactinfos-nonce" value="'.wp_create_nonce( 'dolicontactinfos').'">';
+		$modal['body'] .= '<input type="hidden" name="contactid" value="'.$contactid.'">';
+		$modal['body'] .= '<input type="hidden" name="modalid" value="'.trim($_POST['id']).'">';
+		//$modal['body'] .= doliuserform( $object, dolidelay('constante', true, true), 'contact', doliCheckRights('societe', 'contact', 'creer'));
+		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
+			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'delete\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Delete', 'doliconnect').'</button><button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'update\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Update', 'doliconnect').'</button>';
+		} else {
+			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'create\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Submit', 'doliconnect').'</button>';
 		}
 		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
