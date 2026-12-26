@@ -1927,7 +1927,7 @@ if ( doliCheckModules('ticket') ) {
             $content = "<div id='doliticket-alert'></div>";
             $limit=12;
             if ( isset($_GET['pg']) && is_numeric(esc_attr($_GET['pg'])) && esc_attr($_GET['pg']) > 0 ) { $page = esc_attr($_GET['pg']); }  else { $page = 0; }
-            $content .= '<div class="card shadow-sm"><div class="card-header">'.__( 'My support tickets', 'doliconnect').'</div><ul class="list-group list-group-flush" id="dolicontact-list">';
+            $content .= '<div class="card shadow-sm"><div class="card-header">'.__( 'My support tickets', 'doliconnect').'</div><ul class="list-group list-group-flush" id="doliticket-list">';
        
             $request = "/tickets?socid=".$thirdparty->id."&sortfield=t.rowid&sortorder=DESC&limit=".$limit."&page=".$page."&pagination_data=true";
             $object= callDoliApi("GET", $request, null, dolidelay('ticket', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
