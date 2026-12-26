@@ -483,7 +483,7 @@ global $current_user;
     $content .= '></div>';
     $type = callDoliApi("GET", "/setup/dictionary/ticket_types?sortfield=pos&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
     if ( isset($type) ) { 
-    $content .= '<div class="form-floating mb-2"><select class="form-select" id="ticket_type"  name="ticket_type" aria-label="'.__( 'Type', 'doliconnect').'" required>';
+    $content .= '<div class="form-field form-floating mb-2"><label for="ticket_type" class="form-label">'.__( 'Type', 'doliconnect').'</label><select class="form-select" id="ticket_type"  name="ticket_type" aria-label="'.__( 'Type', 'doliconnect').'" required>';
     if ( count($type) > 1 ) {
       $content .= "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
     }
@@ -496,7 +496,7 @@ global $current_user;
       }
       $content .= ">".$postv->label."</option>";
       }
-      $content .= '</select><label for="ticket_type">'.__( 'Type', 'doliconnect').'</label></div>';
+      $content .= '</select></div>';
     }
     $content .= '<div class="form-floating mb-2"><label for="commentsText">'.__( 'Message', 'doliconnect').'</label>
     <textarea class="form-control" placeholder="Leave a comment here" name="comments" id="commentsText" style="height: 200px" required></textarea>
