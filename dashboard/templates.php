@@ -449,70 +449,65 @@ global $current_user;
 
   if ( in_the_loop() && is_main_query() && is_page(doliconnectid('dolicontact')) && !empty(doliconnectid('dolicontact')) ) {
     doliconnect_enqueues();
-    $content =  "<div class='row mw-100'><div class='col-md-4'><h4>".__( 'Address', 'doliconnect')."</h4>";
+    $content = "<div class='row mw-100'><div class='md:col-4'><h4>".__( 'Address', 'doliconnect')."</h4>";
     $company = callDoliApi("GET", "/setup/company", null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
-    $content .=  doliCompanyCard($company);
-    $content .=  "<br><h4>".__( 'Opening hours', 'doliconnect')."</h4>";
-    $content .=  __( 'Monday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_MONDAY').'<br>';
-    $content .=  __( 'Tuesday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_TUESDAY').'<br>';
-    $content .=  __( 'Wednesday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_WEDNESDAY').'<br>';
-    $content .=  __( 'Thursday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_THURSDAY').'<br>';
-    $content .=  __( 'Friday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_FRIDAY').'<br>';
-    $content .=  __( 'Saturday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_SATURDAY').'<br>';
-    $content .=  __( 'Sunday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_SUNDAY');
+    $content .= doliCompanyCard($company);
+    $content .= "<br><h4>".__( 'Opening hours', 'doliconnect')."</h4>";
+    $content .= __( 'Monday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_MONDAY').'<br>';
+    $content .= __( 'Tuesday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_TUESDAY').'<br>';
+    $content .= __( 'Wednesday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_WEDNESDAY').'<br>';
+    $content .= __( 'Thursday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_THURSDAY').'<br>';
+    $content .= __( 'Friday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_FRIDAY').'<br>';
+    $content .= __( 'Saturday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_SATURDAY').'<br>';
+    $content .= __( 'Sunday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_SUNDAY');
 
-    $content .=  "</div><div class='col-md-8'><div id='content'>";
-    $content .=  "<div id='dolicontact-alert'></div><form id='dolicontact-form' method='post' class='was-validated' action='".admin_url('admin-ajax.php')."'>";
+    $content .= "</div><div class='md:col-8'><div id='content'>";
+    $content .= "<div id='dolicontact-alert'></div><form id='dolicontact-form' method='post' class='was-validated' action='".admin_url('admin-ajax.php')."'>";
 
-    $content .=  doliAjax('dolicontact');
+    $content .= doliAjax('dolicontact');
 
-    $content .=  "<div class='card shadow-sm'><ul class='list-group list-group-flush'>
+    $content .= "<div class='card shadow-sm'><ul class='list-group list-group-flush'>
     <li class='list-group-item'>";
     if (is_user_logged_in()) {
     $fullname = $current_user->user_firstname." ".$current_user->user_lastname;
     } else {
     $fullname = '';
     }
-    $content .=  '<div class="form-floating mb-2">
+    $content .= '<div class="form-floating mb-2"><label for="contactName"><i class="fas fa-user fa-fw"></i> '.__( 'Complete name', 'doliconnect').'</label>
     <input type="text" class="form-control" name="contactName" autocomplete="off" id="contactName" placeholder="Name" value="'.$fullname.'"';
     if ( is_user_logged_in() ) { $content .=  " readonly"; } else { $content .=  " required"; }
-    $content .=  '>
-    <label for="contactName"><i class="fas fa-user fa-fw"></i> '.__( 'Complete name', 'doliconnect').'</label>
-    </div>';
-    $content .=  '<div class="form-floating mb-2">
+    $content .= '></div>';
+    $content .= '<div class="form-floating mb-2"> <label for="email"><i class="fas fa-at fa-fw"></i> '.__( 'Email', 'doliconnect').'</label>
     <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" value="'.$current_user->user_email.'" autocomplete="off" ';
     if ( is_user_logged_in() ) { $content .=  " readonly"; } else { $content .=  " required"; }
-    $content .=  '>
-    <label for="email"><i class="fas fa-at fa-fw"></i> '.__( 'Email', 'doliconnect').'</label>
-    </div>';
+    $content .= '></div>';
     $type = callDoliApi("GET", "/setup/dictionary/ticket_types?sortfield=pos&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
     if ( isset($type) ) { 
-    $content .=  '<div class="form-floating mb-2"><select class="form-select" id="ticket_type"  name="ticket_type" aria-label="'.__( 'Type', 'doliconnect').'" required>';
+    $content .= '<div class="form-floating mb-2"><select class="form-select" id="ticket_type"  name="ticket_type" aria-label="'.__( 'Type', 'doliconnect').'" required>';
     if ( count($type) > 1 ) {
-      $content .=  "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
+      $content .= "<option value='' disabled selected >".__( '- Select -', 'doliconnect')."</option>";
     }
     foreach ($type as $postv) {
-      $content .=  "<option value='".$postv->code."' ";
+      $content .= "<option value='".$postv->code."' ";
       if ( isset($_GET['type']) && $_GET['type'] == $postv->code ) {
-        $content .=  "selected ";
+        $content .= "selected ";
       } elseif ( $postv->use_default == 1 ) {
-        $content .=  "selected ";
+        $content .= "selected ";
       }
-      $content .=  ">".$postv->label."</option>";
+      $content .= ">".$postv->label."</option>";
       }
-      $content .=  '</select><label for="ticket_type">'.__( 'Type', 'doliconnect').'</label></div>';
+      $content .= '</select><label for="ticket_type">'.__( 'Type', 'doliconnect').'</label></div>';
     }
-    $content .=  '<div class="form-floating mb-2">
+    $content .= '<div class="form-floating mb-2"><label for="commentsText">'.__( 'Message', 'doliconnect').'</label>
     <textarea class="form-control" placeholder="Leave a comment here" name="comments" id="commentsText" style="height: 200px" required></textarea>
-    <label for="commentsText">'.__( 'Message', 'doliconnect').'</label>
     </div>';
     $content .=  dolicaptcha('dolicontact');
     if ( !is_user_logged_in() ) {
       $content .=  '</li><li class="list-group-item"><div class="form-check"><input id="rgpdinfo" class="form-check-input form-check-sm" type="checkbox" name="rgpdinfo" value="ok"><label class="form-check-label w-100" for="rgpdinfo"><small class="form-text text-muted"> '.__( 'I agree to save my personnal informations in order to contact me', 'doliconnect').'</small></label></div>';  
     }
-    $content .=  "</li></ul>";
-    $content .=  "<div class='card-body'><div class='d-grid gap-2'><button id='dolicontact-button' class='btn btn-outline-secondary' type='submit'>".__( 'Send', 'doliconnect')."</button></div></div></div></div></div></form>";
-    $content .=  "</div>";
+    $content .= "</li></ul>";
+    $content .= "<div class='card-body'><div class='d-grid gap-2'><button id='dolicontact-button' class='btn btn-outline-secondary' type='submit'>".__( 'Send', 'doliconnect')."</button></div></div></div></div></div></form>";
+    $content .= "</div>";
     return $content;
   } else {
     return $content;
