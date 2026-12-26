@@ -289,7 +289,7 @@ function dolicaptcha($id = null) {
   $randIndex = array_rand($arrX, 5);
   $controle = array_rand($randIndex, 1); 
 
-	  $captcha = '<div id="'.$id.'-captcha"><input type="hidden" name="ctrldolicaptcha" value="'.wp_create_nonce( 'ctrldolicaptcha-'.$arrX[$randIndex[$controle]]['icon']).'"><label class="form-label">'.__( 'Please select the correct icon: ', 'doliconnect').''.$arrX[$randIndex[$controle]]['label'].'</label><div class="d-flex gap-2" role="group">';
+	  $captcha = '<div id="'.$id.'-captcha"><input type="hidden" name="ctrldolicaptcha" value="'.wp_create_nonce( 'ctrldolicaptcha-'.$arrX[$randIndex[$controle]]['icon']).'"><label class="form-label">'.__( 'Please select the correct icon: ', 'doliconnect').''.$arrX[$randIndex[$controle]]['label'].'</label><div class="btn-group d-flex" role="group">';
 	  foreach ( $randIndex as $captcha_index ) {
 		  $captcha_icon = $arrX[$captcha_index]['icon'];
 		  $captcha_label = $arrX[$captcha_index]['label'];

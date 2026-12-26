@@ -1885,26 +1885,26 @@ if ( doliCheckModules('ticket') ) {
         $content .= '<script type="text/javascript">';
         $content .= '(function ($) {
         $(document).ready(function () {
-        $("#ticket_category").on("change",function(){
-            var ticket_categoryId = $(this).val();
-            $.ajax({
-            url :"'.admin_url('admin-ajax.php').'",
-            type:"POST",
-            cache:false,
-            data: {
-                "action": "doliselectform_request",
-                "case": "update",
-                "ticket_categoryId": ticket_categoryId,
-            },
-            }).done(function(response) {
-            console.log (response);
-            if ( document.getElementById("state_form") ) { 
-                document.getElementById("state_form").innerHTML = response.data.state_id;
-            }
+            $("#ticket_category").on("change",function(){
+                var ticket_categoryId = $(this).val();
+                $.ajax({
+                    url :"'.admin_url('admin-ajax.php').'",
+                    type:"POST",
+                    cache:false,
+                    data: {
+                        "action": "doliselectform_request",
+                        "case": "update",
+                        "ticket_categoryId": ticket_categoryId,
+                    },
+                }).done(function(response) {
+                    console.log (response);
+                    if ( document.getElementById("state_form") ) { 
+                        document.getElementById("state_form").innerHTML = response.data.state_id;
+                    }
+                });
             });
         });
-        });
-    })(jQuery);';
+        })(jQuery);';
         $content .=  '</script>';
     }
 
