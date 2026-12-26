@@ -1193,9 +1193,9 @@ $doliuser .= "</li><li class='list-group-item bg-1 list-group-item-action'>";
 $doliuser .= '<div class="row g-3 mb-5">';
 
 if ( doliversion('10.0.0') ) {
-$civility = callDoliApi("GET", "/setup/dictionary/civilities?sortfield=code&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, $delay);
+  $civility = callDoliApi("GET", "/setup/dictionary/civilities?sortfield=code&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, $delay);
 } else {
-$civility = callDoliApi("GET", "/setup/dictionary/civility?sortfield=code&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, $delay);
+  $civility = callDoliApi("GET", "/setup/dictionary/civility?sortfield=code&sortorder=ASC&limit=100&lang=".doliUserLang($current_user), null, $delay);
 }
 $doliuser .= '<div class="md:col-12 lg:col-3 xl:col-2"><div class="form-floating"><label for="'.$idobject.'[civility_code]"><i class="fas fa-user fa-fw"></i> '.__( 'Civility', 'doliconnect').'</label>';
 $doliuser .= '<select class="form-control" id="'.$idobject.'[civility_code]"  name="'.$idobject.'[civility_code]" aria-label="'.__( 'Civility', 'doliconnect').'" ';
@@ -1210,22 +1210,23 @@ if ( empty($object->civility_code) ) {
 $doliuser .= "selected ";}
 $doliuser .= ">".__( '- Select -', 'doliconnect')."</option>";
 if ( !isset($civility->error ) && $civility != null ) { 
-foreach ( $civility as $postv ) {
-
-$doliuser .= "<option value='".$postv->code."' ";
-if ( (isset($object->civility_code) ? $object->civility_code : $current_user->civility_code) == $postv->code && (isset($object->civility_code) ? $object->civility_code : $current_user->civility_code) != null) {
-$doliuser .= "selected "; }
-$doliuser .= ">".$postv->label."</option>";
-
-}} else {
-$doliuser .= "<option value='MME' ";
-if ( $current_user->civility_code == 'MME' && $object->civility_code != null) {
-$doliuser .= "selected ";}
-$doliuser .= ">".__( 'Miss', 'doliconnect')."</option>";
-$doliuser .= "<option value='MR' ";
-if ( $current_user->civility_code == 'MR' && $object->civility_code != null) {
-$doliuser .= "selected ";}
-$doliuser .= ">".__( 'Mister', 'doliconnect')."</option>";
+  foreach ( $civility as $postv ) {
+    $doliuser .= "<option value='".$postv->code."' ";
+    if ( (isset($object->civility_code) ? $object->civility_code : $current_user->civility_code) == $postv->code && (isset($object->civility_code) ? $object->civility_code : $current_user->civility_code) != null) {
+    $doliuser .= "selected "; }
+    $doliuser .= ">".$postv->label."</option>";
+  }
+} else {
+  $doliuser .= "<option value='MME' ";
+  if ( $current_user->civility_code == 'MME' && $object->civility_code != null) {
+    $doliuser .= "selected ";
+  }
+  $doliuser .= ">".__( 'Miss', 'doliconnect')."</option>";
+  $doliuser .= "<option value='MR' ";
+  if ( $current_user->civility_code == 'MR' && $object->civility_code != null) {
+    $doliuser .= "selected ";
+  }
+  $doliuser .= ">".__( 'Mister', 'doliconnect')."</option>";
 }
 $doliuser .= '</select></div></div>';
                                                                                                                                                             
@@ -1454,13 +1455,13 @@ if ( !empty(doliListLang(array( 'raw' => 1 ))) ) {
   }
   $doliuser .= '</select>';
 } else {
-  $doliuser .= '<input type="text" class="form-control" id="'.$idobject.'[default_lang]" value="'.__( 'Default / Browser language', 'doliconnect').'" ';
+  $doliuser .= '<label for="'.$idobject.'[default_lang]">'.__( 'Default / Browser language', 'doliconnect').'</label><input type="text" class="form-control" id="'.$idobject.'[default_lang]" value="'.__( 'Default / Browser language', 'doliconnect').'" ';
   if ($rights) {
     $doliuser .= ' readonly';
   } else {
     $doliuser .= ' disabled';
   } 
-  $doliuser .= '><label for="'.$idobject.'[default_lang]">'.__( 'Default / Browser language', 'doliconnect').'</label>';
+  $doliuser .= '>';
 }
 $doliuser .= '</div></div>';
 
