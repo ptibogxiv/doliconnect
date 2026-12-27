@@ -10,11 +10,11 @@ function doliModalAction(form, action, url) {
 				if ($firstInvalid.length) { $firstInvalid.focus(); }
 				return;
 			}
-			$("#DoliconnectLoadingModal").modal("show");
+			//$("#DoliconnectLoadingModal").modal("show");
 			$form.append('<input type="hidden" name="case" value="' + action + '">');
 			var modalId = $form.find('input[name="modalid"]').val();
 			if (modalId) {
-				$("#doliModal" + modalId).modal("hide");
+				//$("#doliModal" + modalId).modal("hide");
 			}
 			$("#DoliconnectLoadingModal").one("shown.bs.modal", function (e) { 
 				$.ajax({
@@ -35,7 +35,7 @@ function doliModalAction(form, action, url) {
 							document.getElementById("dolicontactinfos-alert").innerHTML = response.data.message;      
 						}
 					}
-					$("#DoliconnectLoadingModal").modal("hide");
+					//$("#DoliconnectLoadingModal").modal("hide");
 				});
 			});	
 		})
