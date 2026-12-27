@@ -1925,6 +1925,8 @@ function dolikiosk() {
 }
 
 function dolialert($type, $msg) {
+  $allowed_types = array('success', 'warning', 'info', 'danger', 'error');
+  $type = in_array($type, $allowed_types, true) ? $type : 'danger';
   $alert = '<div class="alert alert-'.$type.' alert-dismissible fade show" role="alert">';
   if ($type == 'success') {
     $alert .= '<strong>'.__( 'Congratulations!', 'doliconnect').'</strong>';
@@ -1939,7 +1941,7 @@ function dolialert($type, $msg) {
     $alert .= '<strong>'.__( 'Oops', 'doliconnect').'</strong>';
     $dismissible = false;
   }
-  $alert .= ' '.$msg;
+  $alert .= ' '.wp_kses_post((string) $msg);
   if ($dismissible) $alert .= '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
   $alert .= '</div>';
   return $alert;
@@ -3506,6 +3508,12 @@ return $ajax;
 }
 
 function doliModalTemplate($id, $header, $body, $footer, $size = null, $headercss = null, $bodycss = null, $footercss = null, $formurl = null, $formname = null) {
+  $id = sanitize_key($id);
+  $header = wp_kses_post((string) $header);
+  $size = sanitize_html_class((string) $size);
+  $headercss = sanitize_html_class((string) $headercss);
+  $bodycss = sanitize_html_class((string) $bodycss);
+  $footercss = sanitize_html_class((string) $footercss);
 
   $modal = '<dialog id="doliModal'.$id.'" class="dialog '.$size;
   if (!str_contains($id, 'login')) $modal .= ' md-down:dialog-fullscreen';
