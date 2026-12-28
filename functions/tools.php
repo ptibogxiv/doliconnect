@@ -3546,8 +3546,8 @@ function doliModalButton($case, $id, $title, $type = 'button', $class = 'btn-sol
   } else {
     $redirect_to=get_permalink();
   }
-  wp_enqueue_script( 'dolimodal');
-  $button = "<".$type." id='".$id."' class='".$class."' type='button' onclick='doliModalButton(\"".$case."\", \"".$id."\", \"".$value1."\", \"".$value2."\", \"".$redirect_to."\");'>";
+  wp_enqueue_script( 'dolidialog');
+  $button = "<".$type." id='".$id."' class='".$class."' type='button' onclick='doliDialogButton(\"".$case."\", \"".$id."\", \"".$value1."\", \"".$value2."\", \"".$redirect_to."\");'>";
   $button .= $title."</".$type.">";
   return $button;
 }       

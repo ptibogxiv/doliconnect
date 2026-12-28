@@ -1114,7 +1114,7 @@ global $current_user;
 
 	$response = array();
 	$modal = array();	
-	if ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "legacy" ) {
+	if ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "legacy" ) {
 		$modal['header'] = __('Legal notice', 'doliconnect');
 		$company = callDoliApi("GET", "/setup/company", null, dolidelay('constante'));
 		$modal['body'] = '<p><strong>'.__('Editor', 'doliconnect').'</strong><br>';
@@ -1140,7 +1140,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer']);
 		wp_send_json_success($response);	
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "login" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "login" ) {
 		$modal['header'] = __( 'Welcome', 'doliconnect');
 		$modal['body'] = null;
 		if (!empty(get_option('doliaccountinfo'))) $modal['body'] .= '<b>'.esc_html(get_option('doliaccountinfo')).'</b>';
@@ -1193,7 +1193,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], null, null, null, 'flex-nowrap p-0', $login_url);
 		wp_send_json_success($response);	
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "editmembership" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "editmembership" ) {
 		$adherent = doliConnect('member', $current_user);
 		if (isset($adherent->id) && $adherent->id > 0) { 
 			$member_id = "&member_id=".$adherent->id;
@@ -1213,7 +1213,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate(sanitize_text_field($_POST['id']), $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "resiliatemembership" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "resiliatemembership" ) {
 		$modal['header'] = __( 'Resiliate', 'doliconnect');
 		$modal['body'] = null;	
 		$modal['footer'] = "<form id='subscription-form' action='".esc_url( add_query_arg( 'module', 'members', doliconnecturl('doliaccount')) )."' method='post'><input type='hidden' name='update_membership' value='2'><div class='d-grid gap-2'><button class='btn btn-danger' type='submit'>".__( 'Resiliate', 'doliconnect')."</button></div></form>";
@@ -1221,7 +1221,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate(sanitize_text_field($_POST['id']), $modal['header'], $modal['body'], $modal['footer']);
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "thirdparty" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "thirdparty" ) {
 		$modal['header'] = __( 'Edit my informations', 'doliconnect');
 		$object = doliConnect('thirdparty', $current_user, false, true);
 		$contactid = $object->id;
@@ -1242,7 +1242,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "gateway" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "gateway" ) {
 		$modal['header'] = __( 'Edit my payment method', 'doliconnect');
 		$object = doliConnect('thirdparty', $current_user, false, true);
 		$contactid = $object->id;
@@ -1268,7 +1268,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "contact" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "contact" ) {
 		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
 			$modal['header'] = __( 'Edit contact', 'doliconnect');
 			$object = callDoliApi("GET", "/contacts/".trim($_POST['value1'])."?includecount=1&includeroles=1", null, dolidelay('contact', true));
@@ -1305,7 +1305,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "ticket" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "ticket" ) {
 		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
 			$modal['header'] = __( 'Edit contact', 'doliconnect');
 			$object = callDoliApi("GET", "/contacts/".trim($_POST['value1'])."?includecount=1&includeroles=1", null, dolidelay('ticket', true));
@@ -1342,7 +1342,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "linkedmember" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "linkedmember" ) {
 		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
 			$modal['header'] = __( 'Edit member', 'doliconnect');
 			$object = callDoliApi("GET", "/members/".trim($_POST['value1']), null, dolidelay('member'));
@@ -1358,7 +1358,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'linkedmember');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "doliDownload" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "doliDownload" ) {
 		$pdfbase64 = is_string($_POST['value2']) ? preg_replace('/\s+/', '', $_POST['value2']) : '';
 		if ($pdfbase64 === '' || preg_match('/^[A-Za-z0-9+\/]*={0,2}$/', $pdfbase64) !== 1 || strlen($pdfbase64) % 4 !== 0) {
 			wp_send_json_error( __( 'A security error occured', 'doliconnect'));
@@ -1385,7 +1385,7 @@ global $current_user;
 		$response['modal'] = doliModalTemplate(sanitize_text_field($_POST['id']), $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0');
 		wp_send_json_success($response);
 		die();
-	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "doliSelectlang" ) {
+	} elseif ( check_ajax_referer('dolidialog-nonce', 'dolidialog-nonce') && isset($_POST['case']) && $_POST['case'] == "doliSelectlang" ) {
 		$modal['header'] = __('Choose your language', 'doliconnect');
 		$modal['body'] = '<div class="card" id="doliSelectlang-form"><ul class="list-group list-group-flush">';
 		$translations = doliListLang( array( 'post_id' => $_POST['value1'], 'raw' => 1 ) );

@@ -1,14 +1,14 @@
-function doliModalButton(acase, id, value1, value2, redirect_to) {
+function doliDialogButton(acase, id, value1, value2, redirect_to) {
     (function ($) {
         $(document).ready(function () {
-			console.log("dolimodal " + acase + " - " + id );
+			console.log("dolidialog " + acase + " - " + id );
 			$.ajax({
-				url: dolimodal_localize.dolimodal_ajax_url,
+				url: dolidialog_localize.dolidialog_ajax_url,
 				type: "POST",
 				cache: false,
 				data: {
 					"action": "dolimodal_request",
-					"dolimodal-nonce": dolimodal_localize.dolimodal_nonce,
+					"dolidialog-nonce": dolidialog_localize.dolidialog_nonce,
 					"case": acase,
 					"id": id,
 					"value1": value1,

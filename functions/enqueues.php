@@ -11,14 +11,24 @@ function enqueue_scripts_doli_gdrf_public() {
 	wp_localize_script( 'gdrf-public-scripts', 'gdrf_localize', $translations );
 }
 
-add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolimodal' );
-function enqueue_scripts_dolimodal() {
-	wp_register_script( 'dolimodal', plugins_url( 'doliconnect/includes/custom/js/dolidialog.js'), array( 'jquery' ), '', true );
+add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolidialog' );
+function enqueue_scripts_dolidialog() {
+	wp_register_script( 'dolidialog', plugins_url( 'doliconnect/includes/custom/js/dolidialog.js'), array( 'jquery' ), '', true );
 	$translations = array(
-		'dolimodal_ajax_url' => esc_url( admin_url( 'admin-ajax.php' ) ),
-		'dolimodal_nonce' => wp_create_nonce( 'dolimodal-nonce'),
+		'dolidialog_ajax_url' => esc_url( admin_url( 'admin-ajax.php' ) ),
+		'dolidialog_nonce' => wp_create_nonce( 'dolidialog-nonce'),
 	);
-	wp_localize_script( 'dolimodal', 'dolimodal_localize', $translations );
+	wp_localize_script( 'dolidialog', 'dolidialog_localize', $translations );
+}
+
+add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolidialogaction' );
+function enqueue_scripts_dolidialogaction() {
+	wp_register_script( 'dolidialogaction', plugins_url( 'doliconnect/includes/custom/js/dolidialogaction.js'), array( 'jquery' ), '', true );
+	$translations = array(
+		'dolidialogaction_ajax_url' => esc_url( admin_url( 'admin-ajax.php' ) ),
+		'dolidialogaction_nonce' => wp_create_nonce( 'dolidialogaction-nonce'),
+	);
+	wp_localize_script( 'dolidialogaction', 'dolidialogaction_localize', $translations );
 }
 
 add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolicart' );
