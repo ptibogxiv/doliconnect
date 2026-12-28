@@ -84,7 +84,7 @@ function doliuserinfos_request(){
 	if ( isset($_POST['doliuserinfos-nonce']) && wp_verify_nonce( trim($_POST['doliuserinfos-nonce']), 'doliuserinfos') && isset($_POST['case']) && $_POST['case'] == "updateThirdparty" ) {
 
 		$thirdparty = $_POST['thirdparty'][''.doliConnect('thirdparty', $current_user)->id.''];
-		$thirdparty = dolisanitize($thirdparty);
+		$thirdparty = doliSanitize($thirdparty);
 		if (empty($thirdparty['no_email'])) {
 			$thirdparty['no_email'] = true;
 		} else {
@@ -115,7 +115,7 @@ function doliuserinfos_request(){
 	} elseif ( isset($_POST['doliuserinfos-nonce']) && wp_verify_nonce( trim($_POST['doliuserinfos-nonce']), 'doliuserinfos') && isset($_POST['case']) && $_POST['case'] == "create" ) {
 
 		$thirdparty = $_POST['thirdparty'][''.doliConnect('thirdparty', $current_user)->id.''];
-		$thirdparty = dolisanitize($thirdparty);
+		$thirdparty = doliSanitize($thirdparty);
 		if (empty($thirdparty['no_email'])) {
 			$thirdparty['no_email'] = true;
 		} else {
@@ -276,7 +276,7 @@ function dolicontactinfos_request(){
 			die();
 		}
 		$contact = $_POST['contact'][''.$contactid.''];
-		$contact = dolisanitize($contact);
+		$contact = doliSanitize($contact);
 		if (empty($contact['no_email'])) {
 			$contact['no_email'] = true;
 		} else {
@@ -299,7 +299,7 @@ function dolicontactinfos_request(){
 		die();
 	} elseif ( check_ajax_referer('dolicontactinfos', 'dolicontactinfos-nonce') && isset($_POST['case']) && $_POST['case'] == "create" ) {
 		$contact = $_POST['contact'][''.$thirdparty->id.''];
-		$contact = dolisanitize($contact);
+		$contact = doliSanitize($contact);
 		$contact['socid'] = $thirdparty->id;
 		if (empty($contact['no_email'])) {
 			$contact['no_email'] = true;
@@ -333,7 +333,7 @@ function dolicontactinfos_request(){
 			die();
 		}
 		$contact = $_POST['contact'][''.$thirdparty->id.''];
-		$contact = dolisanitize($contact);
+		$contact = doliSanitize($contact);
 
 		$object = callDoliApi("DELETE", "/contacts/".$contactid, $contact, 0);
 		
@@ -1084,7 +1084,7 @@ if ( isset($_POST['dolimember-nonce']) && wp_verify_nonce( trim($_POST['dolimemb
 			die();
 		}
 		$member=$_POST['member'][''.$memberid.''];
-		$member = dolisanitize($member);
+		$member = doliSanitize($member);
 		if (empty($member['no_email'])) {
 			$member['no_email'] = true;
 		} else {

@@ -299,7 +299,7 @@ function dolicaptcha($id = null) {
   return $captcha;
 }
 
-function dolisanitize($object) {
+function doliSanitize($object) {
   if (isset($object['firstname'])) $object['firstname'] = ucfirst(strtolower(stripslashes(sanitize_text_field($object['firstname']))));
   if (isset($object['lastname'])) $object['lastname'] = strtoupper(stripslashes(sanitize_text_field($object['lastname'])));
   if (isset($object['name'])) { 
@@ -314,6 +314,9 @@ function dolisanitize($object) {
   if (isset($object['ziptown'])) {
     $object['zip'] = explode(',', $object['ziptown'])[0];
     $object['town'] = explode(',', $object['ziptown'])[1];
+  }
+  if (isset($object['birthday'])) {
+    $object['birth'] = $object['birthday'] ;
   } 
   if (isset($object['zip'])) $object['zip'] = strtoupper(stripslashes(sanitize_text_field($object['zip'])));
   if (isset($object['town'])) $object['town'] = strtoupper(stripslashes(sanitize_text_field($object['town'])));
