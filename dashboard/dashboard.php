@@ -348,58 +348,54 @@ add_filter( 'user_doliconnect_menu', 'paymentmethods_menu', 50, 2);
 
 function paymentmethods_module( $content, $url ) {
 global $current_user;
-    //if (current_user_can('administrator') && !empty(get_option('doliconnectbeta')) ) { 
-        $content = '<div class="card shadow-sm"><div class="card-header">'.__( 'Manage payment methods', 'doliconnect').'</div><ul class="list-group list-group-flush">';
-        $thirdparty = doliConnect('thirdparty', $current_user);
-        $credit = $thirdparty->absolute_discount + $thirdparty->absolute_creditnote;
-        $content .= doliModalButton('gateway', 'discount', '<div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1">'.__( 'Available credit', 'doliconnect').' : '.doliprice($credit).'</h5>
-                    <small class="fg-2"></small></div>
-                    <p class="mb-1">x</p>
-                    <small class="fg-2">x</small>', 'button', 'list-group-item lh-sm list-group-item-action bg-1');
-        if ( doliCheckModules('doliconnector') ) {
-            $request = "/doliconnector/".$thirdparty->id."/paymentmethods";
-            $listpaymentmethods = callDoliApi("GET", $request, null, dolidelay('paymentmethods'));
-            if ( isset($listpaymentmethods->payment_methods) && $listpaymentmethods->payment_methods != null ) {
-                foreach ( $listpaymentmethods->payment_methods as $method ) { 
-                    if ( $method->type == 'sepa_debit' || $method->type == 'PRE' || $method->type == 'VIR' ) {
-                        $name = __( 'Account', 'doliconnect')." ".$method->reference;
-                    } else {
-                        $name = __( 'Card', 'doliconnect').' '.$method->reference;
-                        if (isset($method->country)) {
-                            $name .= ' - <span class="fi fi-'.strtolower($method->country).'"></span>';
-                        }
+    $content = '<div class="card shadow-sm"><div class="card-header">'.__( 'Manage payment methods', 'doliconnect').'</div><ul class="list-group list-group-flush">';
+    $thirdparty = doliConnect('thirdparty', $current_user);
+    $credit = $thirdparty->absolute_discount + $thirdparty->absolute_creditnote;
+    $content .= doliModalButton('gateway', 'discount', '<div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">'.__( 'Available credit', 'doliconnect').' : '.doliprice($credit).'</h5>
+                <small class="fg-2"></small></div>
+                <p class="mb-1">x</p>
+                <small class="fg-2">x</small>', 'button', 'list-group-item lh-sm list-group-item-action bg-1');
+    if ( doliCheckModules('doliconnector') ) {
+        $request = "/doliconnector/".$thirdparty->id."/paymentmethods";
+        $listpaymentmethods = callDoliApi("GET", $request, null, dolidelay('paymentmethods'));
+        if ( isset($listpaymentmethods->payment_methods) && $listpaymentmethods->payment_methods != null ) {
+            foreach ( $listpaymentmethods->payment_methods as $method ) { 
+                if ( $method->type == 'sepa_debit' || $method->type == 'PRE' || $method->type == 'VIR' ) {
+                    $name = __( 'Account', 'doliconnect')." ".$method->reference;
+                 } else {
+                    $name = __( 'Card', 'doliconnect').' '.$method->reference;
+                    if (isset($method->country)) {
+                        $name .= ' - <span class="fi fi-'.strtolower($method->country).'"></span>';
                     }
-                    if (isset($method->expiration) && !empty($method->expiration)) {
-                        $expiration = __( 'Expiration:', 'doliconnect');
-                        $expdate =  explode("/", $method->expiration);
-                        $timestamp = mktime(0, 0, 0, (int) $expdate['1'], 0, (int) $expdate['0']);
-                        $expiration .= " ".wp_date( 'F Y', $timestamp, false); 
-                    } else {
-                        $expiration = null;
-                    }
-                    if ( $method->default_source && empty($thirdparty->mode_reglement_id) && !in_array($method->type, array('PRE','VIR')) || (!empty($method->default_source) && !empty($thirdparty->mode_reglement_id) && $thirdparty->mode_reglement_id == $mode_reglement_code[0]->id ) ) { 
-                        $default = " <i class='fas fa-star fa-fw' style='color:Gold'></i>";
-                    } else {
-                        $default = null;
-                    }
-                    $content .= doliModalButton('gateway', 'stripe', '<div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1">'.$name.'</h5>
-                    <small class="fg-2">'.$default.'</small></div>
-                    <p class="mb-1">'.$method->holder.'</p>
-                    <small class="fg-2">'.$expiration.'</small>', 'button', 'list-group-item lh-sm list-group-item-action bg-1', $method->id);
                 }
+                if (isset($method->expiration) && !empty($method->expiration)) {
+                     $expiration = __( 'Expiration:', 'doliconnect');
+                    $expdate =  explode("/", $method->expiration);
+                    $timestamp = mktime(0, 0, 0, (int) $expdate['1'], 0, (int) $expdate['0']);
+                    $expiration .= " ".wp_date( 'F Y', $timestamp, false); 
+                } else {
+                    $expiration = null;
+                }
+                if ( $method->default_source && empty($thirdparty->mode_reglement_id) && !in_array($method->type, array('PRE','VIR')) || (!empty($method->default_source) && !empty($thirdparty->mode_reglement_id) && $thirdparty->mode_reglement_id == $mode_reglement_code[0]->id ) ) { 
+                    $default = " <i class='fas fa-star fa-fw' style='color:Gold'></i>";
+                } else {
+                    $default = null;
+                }
+                $content .= doliModalButton('gateway', 'stripe', '<div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">'.$name.'</h5>
+                <small class="fg-2">'.$default.'</small></div>
+                <p class="mb-1">'.$method->holder.'</p>
+                <small class="fg-2">'.$expiration.'</small>', 'button', 'list-group-item lh-sm list-group-item-action bg-1', $method->id);
             }
         }
-        $content .= "</ul><div class='card-body'>";
-        //$content .= doliPagination($object, $url, $page);
-        $content .= "</div>";
-        //$content .= doliCardFooter($object, 'proposal');
-        $content .= "</div>";
-        return $content;
-    //} else {
-    //    return doliconnect_paymentmethods(null, null, $url, esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null));
-    //}
+    }
+    $content .= "</ul><div class='card-body'>";
+     //$content .= doliPagination($object, $url, $page);
+    $content .= "</div>";
+    //$content .= doliCardFooter($object, 'proposal');
+     $content .= "</div>";
+    return $content;
 }
 add_filter( 'user_doliconnect_paymentmethods', 'paymentmethods_module', 10, 2);
 
