@@ -348,7 +348,7 @@ add_filter( 'user_doliconnect_menu', 'paymentmethods_menu', 50, 2);
 
 function paymentmethods_module( $content, $url ) {
 global $current_user;
-    if (current_user_can('administrator') && !empty(get_option('doliconnectbeta')) ) { 
+    //if (current_user_can('administrator') && !empty(get_option('doliconnectbeta')) ) { 
         $content = '<div class="card shadow-sm"><div class="card-header">'.__( 'Manage payment methods', 'doliconnect').'</div><ul class="list-group list-group-flush">';
         $thirdparty = doliConnect('thirdparty', $current_user);
         $credit = $thirdparty->absolute_discount + $thirdparty->absolute_creditnote;
@@ -397,9 +397,9 @@ global $current_user;
         //$content .= doliCardFooter($object, 'proposal');
         $content .= "</div>";
         return $content;
-    } else {
-        return doliconnect_paymentmethods(null, null, $url, esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null));
-    }
+    //} else {
+    //    return doliconnect_paymentmethods(null, null, $url, esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null));
+    //}
 }
 add_filter( 'user_doliconnect_paymentmethods', 'paymentmethods_module', 10, 2);
 
