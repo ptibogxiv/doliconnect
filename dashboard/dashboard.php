@@ -263,7 +263,7 @@ if ( empty(doliconst('MAIN_DISABLE_CONTACTS_TAB')) && doliCheckRights('societe',
 
         $thirdparty = doliConnect('thirdparty', $current_user);
 
-        $content = "<div id='dolicontactinfos-alert'></div>";
+        $content = "<div id='dolicontact-alert'></div>";
 
         $limit=12;
         if ( isset($_GET['pg']) && is_numeric(esc_attr($_GET['pg'])) && esc_attr($_GET['pg']) > 0 ) { $page = esc_attr($_GET['pg']); }  else { $page = 0; }
