@@ -4,8 +4,7 @@
 	const allowedActions = new Set([
 		'create',
 		'update',
-		'delete',
-		'deleteGateway'
+		'delete'
 	]);
 
 	function safeEndpoint(endpoint) {
