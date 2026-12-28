@@ -5,7 +5,6 @@
 		'create',
 		'update',
 		'delete',
-		'updateThirdparty',
 		'deleteGateway'
 	]);
 

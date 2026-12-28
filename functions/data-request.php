@@ -81,7 +81,7 @@ function doliuserinfos_request(){
 	global $current_user;
 	$ID = $current_user->ID;
 	
-	if ( isset($_POST['doliuserinfos-nonce']) && wp_verify_nonce( trim($_POST['doliuserinfos-nonce']), 'doliuserinfos') && isset($_POST['case']) && $_POST['case'] == "updateThirdparty" ) {
+	if ( isset($_POST['doliuserinfos-nonce']) && wp_verify_nonce( trim($_POST['doliuserinfos-nonce']), 'doliuserinfos') && isset($_POST['case']) && $_POST['case'] == "update" ) {
 
 		$thirdparty = $_POST['thirdparty'][''.doliConnect('thirdparty', $current_user)->id.''];
 		$thirdparty = doliSanitize($thirdparty);
