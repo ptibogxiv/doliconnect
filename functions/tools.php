@@ -956,7 +956,13 @@ function doliPasswordForm($user, $url, $return = null){
     $doliPassword .= '<div>
   <label for="password3" class="form-label">Password</label>
   <input type="password" class="form-control" id="password3" placeholder="Enter password">
-  <div class="strength-bar" data-bs-strength></div>
+    <div class="strength">
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+    <div class="strength-segment"></div>
+  </div>
+  <span class="strength-text"></span>
 </div>';
   $doliPassword .= '<div class="form-floating"><input type="password" class="form-control" id="pwd1" name="pwd1" placeholder="Password" ';
   if ( defined("DOLICONNECT_DEMO") && ''.constant("DOLICONNECT_DEMO").'' == $user->ID ) {
