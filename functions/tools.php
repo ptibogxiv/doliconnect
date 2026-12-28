@@ -1273,9 +1273,9 @@ $doliuser .= '</div>';
 if ( !in_array($mode, array('donation')) ) {
 $doliuser .= '<div class="row g-3 mb-5">';
 
-if ( !empty($object->birth) ) { $birth = wp_date('Y-m-d', $object->birth); }
-$doliuser .= '<div class="md:col-6"><div class="form-floating"><label for="'.$idobject.'[birth]"><i class="fas fa-user fa-fw"></i> '.__( 'Birthday', 'doliconnect').'</label>';
-$doliuser .= '<input type="date" class="form-control" id="'.$idobject.'[birth]" name="'.$idobject.'[birth]" placeholder="yyyy-mm-dd" value="'.(isset($birth) ? $birth : $current_user->billing_birth).'"';
+if ( !empty($object->birthday) ) { $birth = wp_date('Y-m-d', $object->birthday); }
+$doliuser .= '<div class="md:col-6"><div class="form-floating"><label for="'.$idobject.'[birthday]"><i class="fas fa-user fa-fw"></i> '.__( 'Birthday', 'doliconnect').'</label>';
+$doliuser .= '<input type="date" class="form-control" id="'.$idobject.'[birthday]" name="'.$idobject.'[birthday]" placeholder="yyyy-mm-dd" value="'.(isset($birth) ? $birth : $current_user->billing_birth).'"';
 if (($mode != 'contact' && $rights) || $rights) {
 $doliuser .= ' required';
 } else {
@@ -1740,7 +1740,6 @@ function doliCardFooter($object, $delay, $request = null) {
     $url = $_SERVER['REQUEST_SCHEME'] . '://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
     $footer .= '<script type="text/javascript">';
     $footer .='function refreshloader(){
-    doliconnectShowDialog("DoliconnectLoadingModal");
     jQuery(window).scrollTop(0); 
     this.form.submit();
     }';
@@ -1927,7 +1926,8 @@ function dolikiosk() {
 function dolialert($type, $msg) {
   $allowed_types = array('success', 'warning', 'info', 'danger', 'error');
   $type = in_array($type, $allowed_types, true) ? $type : 'danger';
-  $alert = '<div class="alert alert-'.$type.' alert-dismissible fade show" role="alert">';
+  $alert = '<div class="alert theme-'.$type.' alert-dismissible fade show" role="alert">';
+  $alert .= '<div class="pe-3"><h5 class="alert-heading mb-2">';
   if ($type == 'success') {
     $alert .= '<strong>'.__( 'Congratulations!', 'doliconnect').'</strong>';
     $dismissible = true;
@@ -1941,8 +1941,8 @@ function dolialert($type, $msg) {
     $alert .= '<strong>'.__( 'Oops', 'doliconnect').'</strong>';
     $dismissible = false;
   }
-  $alert .= ' '.wp_kses_post((string) $msg);
-  if ($dismissible) $alert .= '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+  $alert .= '</h5><p class="fs-sm mb-0">'.wp_kses_post((string) $msg).'</p></div>';
+  if ($dismissible) $alert .= '<button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>';
   $alert .= '</div>';
   return $alert;
 }
@@ -3475,7 +3475,7 @@ function doliAjax($id, $url = null, $case = null){
         if (document.getElementById("'.$id.'-button")) {
           document.getElementById("'.$id.'-button").disabled = true;
         }
-        doliconnectShowDialog("DoliconnectLoadingModal");
+        //doliconnectShowDialog("DoliconnectLoadingModal");
         var $form = $(this);
         var url = "'.$url.'";
         document.getElementById("DoliconnectLoadingModal").addEventListener("shown.bs.dialog", function (e) {
@@ -3494,7 +3494,7 @@ function doliAjax($id, $url = null, $case = null){
             if (document.getElementById("'.$id.'-captcha") && response.data.hasOwnProperty("captcha")) {
               document.getElementById("'.$id.'-captcha").innerHTML = response.data.captcha;      
             }
-            doliconnectHideDialog("DoliconnectLoadingModal");
+            //doliconnectHideDialog("DoliconnectLoadingModal");
             if (document.getElementById("'.$id.'-button")) {
               document.getElementById("'.$id.'-button").disabled = false;
             }
