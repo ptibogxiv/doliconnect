@@ -265,14 +265,24 @@ function dolicontactinfos_request(){
 	global $current_user;
 	$thirdparty = doliConnect('thirdparty', $current_user);
 	if ( check_ajax_referer('dolicontactinfos', 'dolicontactinfos-nonce') && isset($_POST['case']) && $_POST['case'] == "update" ) {
-		$contact = $_POST['contact'][''.$_POST['contactid'].''];
+		$contactid = absint($_POST['contactid']);
+		$existing = callDoliApi("GET", "/contacts/".$contactid."?includecount=1&includeroles=1", null, 0);
+		if (isset($existing->error) || !isset($existing->socid) || absint($existing->socid) !== absint($thirdparty->id)) {
+			$response = [
+				'message' => dolialert('danger', __( 'You are not allowed to edit this contact.', 'doliconnect')),
+				'list' => doliContactList($thirdparty, 12, 1, true),
+			];
+			wp_send_json_error($response);
+			die();
+		}
+		$contact = $_POST['contact'][''.$contactid.''];
 		$contact = dolisanitize($contact);
 		if (empty($contact['no_email'])) {
 			$contact['no_email'] = true;
 		} else {
 			$contact['no_email'] = false;
 		}
-		$object = callDoliApi("PUT", "/contacts/".$_POST["contactid"]."?includecount=1&includeroles=1", $contact, 0);
+		$object = callDoliApi("PUT", "/contacts/".$contactid."?includecount=1&includeroles=1", $contact, 0);
 		if (!isset($object->error)) { 
 			$response = [
 				'message' => dolialert('success', __( 'Your informations have been updated.', 'doliconnect')),
@@ -312,10 +322,20 @@ function dolicontactinfos_request(){
 		}
 		die();
 	} elseif ( check_ajax_referer('dolicontactinfos', 'dolicontactinfos-nonce') && isset($_POST['case']) && $_POST['case'] == "delete" ) {
+		$contactid = absint($_POST['contactid']);
+		$existing = callDoliApi("GET", "/contacts/".$contactid."?includecount=1&includeroles=1", null, 0);
+		if (isset($existing->error) || !isset($existing->socid) || absint($existing->socid) !== absint($thirdparty->id)) {
+			$response = [
+				'message' => dolialert('danger', __( 'You are not allowed to edit this contact.', 'doliconnect')),
+				'list' => doliContactList($thirdparty, 12, 1, true),
+			];
+			wp_send_json_error($response);
+			die();
+		}
 		$contact = $_POST['contact'][''.$thirdparty->id.''];
 		$contact = dolisanitize($contact);
 
-		$object = callDoliApi("DELETE", "/contacts/".$_POST["contactid"], $contact, 0);
+		$object = callDoliApi("DELETE", "/contacts/".$contactid, $contact, 0);
 		
 		if (!isset($object->error)) { 
 			$response = [
@@ -371,7 +391,7 @@ global $current_user;
 				die();
 			} else {
 				$response = [
-					'message' => __( 'An error occured:', 'doliconnect').' '.$result->error->message,
+					'message' => __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($result->error->message)),
 					'captcha' => dolicaptcha('doliticket'),
 				];
 				wp_send_json_error( $response );
@@ -393,7 +413,7 @@ global $current_user;
 				die();
 			} else {
 				$response = [
-					'message' => __( 'An error occured:', 'doliconnect').' '.$result->error->message,
+					'message' => __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($result->error->message)),
 					'captcha' => dolicaptcha('doliticket'),
 				];
 				wp_send_json_error( $response );
@@ -742,7 +762,7 @@ global $current_user;
 			wp_send_json_success( dolialert('success', __( 'You changed your default payment method', 'doliconnect')));
 			die();
 		} else {
-			wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+			wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 			die();
 		}
 	} elseif ( wp_verify_nonce( trim($_POST['dolipaymentmethod-nonce']), 'dolipaymentmethod-nonce') && isset($_POST['case']) && $_POST['case'] == "delete" ) {
@@ -752,7 +772,7 @@ global $current_user;
 			wp_send_json_success( dolialert('success', __( 'You deleted a payment method', 'doliconnect')));
 			die();
 		} else {
-			wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+			wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 			die();
 		}
 	} elseif ( wp_verify_nonce( trim($_POST['dolipaymentmethod-nonce']), 'dolipaymentmethod-nonce') && isset($_POST['case']) && $_POST['case'] == "create" ) {
@@ -770,7 +790,7 @@ global $current_user;
 			wp_send_json_success( dolialert('success', __( 'You added a new payment method', 'doliconnect')));
 			die();
 		} else {
-			wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+			wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 			die();
 		}
 	} else {
@@ -912,10 +932,10 @@ global $current_user;
 						wp_send_json_success($response);
 						die();
 					} else {
-						wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+						wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 					}	
 				} else {
-					wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+					wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 				}	
 			}
 		} elseif ( isset($_POST['case']) && $_POST['case'] == "purge_cart" && isset($_POST['module']) && isset($_POST['id']) && false === get_transient( $link ) ) {
@@ -933,10 +953,10 @@ global $current_user;
 					wp_send_json_success($response);
 					die();
 				} else {
-					wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+					wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 				}	
 			} else {
-				wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+				wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 			}
 		} elseif ( isset($_POST['case']) && $_POST['case'] == "validate_cart" && isset($_POST['module']) && isset($_POST['id']) && false === get_transient( $link ) ) {
 			$data = [
@@ -952,7 +972,7 @@ global $current_user;
 				wp_send_json_success($response);
 				die();
 			} else {
-				wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message);
+				wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message)));
 				die(); 
 			}
 		} elseif ( isset($_POST['case']) && $_POST['case'] == "info_cart" && isset($_POST['module']) && isset($_POST['id']) && false === get_transient( $link ) ) {
@@ -984,7 +1004,7 @@ $response = [
         ];
 wp_send_json_success($response);
 } else {
-wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$object->error->message); 
+wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($object->error->message))); 
 }
 } elseif ( isset($_POST['case']) && $_POST['case'] == "pay_cart" && isset($_POST['module']) && isset($_POST['id']) && false === get_transient( $link ) ) {
 
@@ -1001,8 +1021,8 @@ if (!isset($payinfo->error)) {
 $object = callDoliApi("GET", "/".trim($_POST['module'])."/".trim($_POST['id'])."?contact_list=0", null, dolidelay('cart', true));
 $mode_reglement = callDoliApi("GET", "/setup/dictionary/payment_types?sortfield=code&sortorder=ASC&limit=100&active=1&sqlfilters=(t.code:=:'".$payinfo->mode_reglement_code."')", null, dolidelay('constante'));
 $message = '<div class="card"><div class="card-body"><center><i class="fas fa-check-circle fa-9x fa-fw text-success"></i>
-<p class="card-text"><h2>'.__( 'Your order has been registered', 'doliconnect').'</h2>'.__( 'Reference', 'doliconnect').': '.$payinfo->ref.'<br>'.__( 'Payment method', 'doliconnect').': '.$mode_reglement[0]->label.'</p>';
-$message .= '<p class="card-text">'.__( 'Payment status', 'doliconnect').': '.$payinfo->charge_status.'<br>'.__( 'Payment ID', 'doliconnect').': '.$payinfo->charge.'</p>';
+<p class="card-text"><h2>'.__( 'Your order has been registered', 'doliconnect').'</h2>'.__( 'Reference', 'doliconnect').': '.esc_html(wp_strip_all_tags($payinfo->ref)).'<br>'.__( 'Payment method', 'doliconnect').': '.esc_html(wp_strip_all_tags($mode_reglement[0]->label)).'</p>';
+$message .= '<p class="card-text">'.__( 'Payment status', 'doliconnect').': '.esc_html(wp_strip_all_tags($payinfo->charge_status)).'<br>'.__( 'Payment ID', 'doliconnect').': '.esc_html(wp_strip_all_tags($payinfo->charge)).'</p>';
 $nonce = wp_create_nonce( 'doli-'.trim($_POST['module']).'-'. trim($_POST['id']).'-'.$payinfo->ref);
 $arr_params = array('module' => trim($_POST['module']), 'id' => trim($_POST['id']), 'ref' => $payinfo->ref, 'security' => $nonce);  
 $return = esc_url( add_query_arg( $arr_params, doliconnecturl('doliaccount')) );
@@ -1010,7 +1030,7 @@ $message .= "<br><a href='".$return."' class='btn btn-primary'>".__( 'View my re
 $message .= '</center></div></div>';
 wp_send_json_success( $message ); 
 			} else {
-				wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.$payinfo->error->message); 
+				wp_send_json_error( __( 'An error occured:', 'doliconnect').' '.esc_html(wp_strip_all_tags($payinfo->error->message))); 
 			}	
 		} else {
 			wp_send_json_error( __( 'An error occured', 'doliconnect')); 
@@ -1034,7 +1054,7 @@ global $current_user;
 		} else {
 			$order = callDoliApi("GET", "/orders/ref/".trim($_POST['reference'])."?contact_list=1", null, 0);
 			$invoice = callDoliApi("GET", "/invoices?sortfield=t.ref&sortorder=ASC&limit=1&thirdparty_ids=".$doliuser[0]->id."&sqlfilters=(t.ref:like:'".trim($_POST['reference'])."')and(t.multicurrency_total_ttc:like:'".number_format(trim($_POST['amount']), 0, '.', '')."%25')", null, 0);
-			if (!isset($invoice->error->message) || (!isset($order->error->message) && $order->socid == $doliuser[0]->id && preg_match('/'.number_format(trim($_POST['amount']).'/i', 0, '.', '').'/', $order->multicurrency_total_ttc))) {
+			if (!isset($invoice->error->message) || (!isset($order->error->message) && $order->socid == $doliuser[0]->id && preg_match('/'.preg_quote(number_format((float) trim($_POST['amount']), 0, '.', ''), '/').'/', (string) $order->multicurrency_total_ttc))) {
  				wp_send_json_success( 'success'); 
 			 	die(); 
 			} else {
@@ -1057,15 +1077,21 @@ function dolimember_request(){
 global $current_user;
 
 if ( isset($_POST['dolimember-nonce']) && wp_verify_nonce( trim($_POST['dolimember-nonce']), 'dolimember-nonce') && isset($_POST['case']) && $_POST['case'] == "update" ) {
-		$member=$_POST['member'][''.trim($_POST['memberid']).''];
+		$memberid = absint($_POST['memberid']);
+		$linkedmember = doliConnect('member', $current_user);
+		if ($memberid <= 0 || !isset($linkedmember->id) || absint($linkedmember->id) !== $memberid) {
+			wp_send_json_error( __( 'A security error occured', 'doliconnect'));
+			die();
+		}
+		$member=$_POST['member'][''.$memberid.''];
 		$member = dolisanitize($member);
 		if (empty($member['no_email'])) {
 			$member['no_email'] = true;
 		} else {
 			$member['no_email'] = false;
 		}
-		if (isset($_POST['memberid']) && trim($_POST['memberid']) > 0) { 
-			$object = callDoliApi("PUT", "/members/".trim($_POST['memberid']), $member, 0);
+		if ($memberid > 0) {
+			$object = callDoliApi("PUT", "/members/".$memberid, $member, 0);
 		}
 		$response = [
 			'message' => 'success',
@@ -1093,8 +1119,8 @@ global $current_user;
 		$company = callDoliApi("GET", "/setup/company", null, dolidelay('constante'));
 		$modal['body'] = '<p><strong>'.__('Editor', 'doliconnect').'</strong><br>';
 		$modal['body'] .= doliCompanyCard($company);
-		if (!empty($company->note_private)) { $modal['body'] .= '<br>'.$company->note_private; }
-		if (!empty($company->managers)) $modal['body'] .= '</p><p><strong>'.__('Responsible for publishing', 'doliconnect').'</strong><br>'.$company->managers;
+		if (!empty($company->note_private)) { $modal['body'] .= '<br>'.wp_kses_post($company->note_private); }
+		if (!empty($company->managers)) { $modal['body'] .= '</p><p><strong>'.__('Responsible for publishing', 'doliconnect').'</strong><br>'.wp_kses_post($company->managers); }
 		if ( defined('PTIBOGXIV_NET') ) {
 			$modal['body'] .= '</p><p><strong>'.__('Design & conception', 'doliconnect').'</strong><br>EI FOUCART THIBAULT<br>
 			790 Boulevard Carnot<br>
@@ -1117,7 +1143,7 @@ global $current_user;
 	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "login" ) {
 		$modal['header'] = __( 'Welcome', 'doliconnect');
 		$modal['body'] = null;
-		if (!empty(get_option('doliaccountinfo'))) $modal['body'] .= '<b>'.get_option('doliaccountinfo').'</b>';
+		if (!empty(get_option('doliaccountinfo'))) $modal['body'] .= '<b>'.esc_html(get_option('doliaccountinfo')).'</b>';
 		if ( ! function_exists('dolikiosk') || ( function_exists('dolikiosk') && empty(dolikiosk())) ) {
 			$modal['body'] .= socialconnect ( get_permalink() );
 		}
@@ -1132,13 +1158,13 @@ global $current_user;
 		} 
 		$modal['body'] .= '<div class="form-floating mb-3"><input type="email" class="form-control" id="user_login" name="log" placeholder="name@example.com" value="';
 		if ( defined("DOLICONNECT_DEMO") && defined("DOLICONNECT_DEMO_EMAIL") && !empty(constant("DOLICONNECT_DEMO_EMAIL")) ) {
-			$modal['body'] .= constant("DOLICONNECT_DEMO_EMAIL");
+			$modal['body'] .= esc_attr(constant("DOLICONNECT_DEMO_EMAIL"));
 		}
 		$modal['body'] .= '" required autofocus><label for="user_login"><i class="fas fa-at fa-fw"></i> '.__( 'Email', 'doliconnect').'</label></div>';
 		
 		$modal['body'] .= '<div class="form-floating mb-3"><input type="password" class="form-control" id="user_pass" name="pwd" placeholder="Password" value="';
 		if ( defined("DOLICONNECT_DEMO") && defined("DOLICONNECT_DEMO_PASSWORD") && !empty(constant("DOLICONNECT_DEMO_PASSWORD")) ) {
-			$modal['body'] .= constant("DOLICONNECT_DEMO_PASSWORD");
+			$modal['body'] .= esc_attr(constant("DOLICONNECT_DEMO_PASSWORD"));
 		}
 		$modal['body'] .= '" required><label for="user_pass"><i class="fas fa-key fa-fw"></i> '.__( 'Password', 'doliconnect').'</label></div>';
 		
@@ -1151,7 +1177,7 @@ global $current_user;
 		
 		$modal['body'] .= "<a class='float-end' href='".wp_lostpassword_url(get_permalink())."' role='button' title='".__( 'Forgot password?', 'doliconnect')."'><small>".__( 'Forgot password?', 'doliconnect')."</small></a>"; 
 		
-		$modal['body'] .= "<input type='hidden' value='".sanitize_text_field($_POST['redirect_to'])."' name='redirect_to'>";
+		$modal['body'] .= "<input type='hidden' value='".esc_attr(esc_url_raw($_POST['redirect_to']))."' name='redirect_to'>";
 		if ( get_site_option('doliconnect_mode') == 'one' && function_exists('switch_to_blog') ) {
 			switch_to_blog(1);
 		}
@@ -1209,10 +1235,10 @@ global $current_user;
 		$modal['body'] = '<input type="hidden" name="action" value="doliuserinfos_request">';
 		$modal['body'] .= '<input type="hidden" name="doliuserinfos-nonce" value="'.wp_create_nonce( 'doliuserinfos').'">';
 		$modal['body'] .= '<input type="hidden" name="contactid" value="'.$contactid.'">';
-		$modal['body'] .= '<input type="hidden" name="modalid" value="'.trim($_POST['id']).'">';
+		$modal['body'] .= '<input type="hidden" name="modalid" value="'.esc_attr(sanitize_text_field($_POST['id'])).'">';
 		$modal['body'] .= doliuserform( $object, dolidelay('constante', true, true), 'thirdparty', doliCheckRights('societe', 'creer'));
 		$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'updateThirdparty\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Update', 'doliconnect').'</button>';
-		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
+		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolidialogaction.js');
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
@@ -1230,15 +1256,15 @@ global $current_user;
 		$modal['body'] = '<input type="hidden" name="action" value="doliuserinfos_request">';
 		$modal['body'] .= '<input type="hidden" name="doliuserinfos-nonce" value="'.wp_create_nonce( 'doliuserinfos').'">';
 		$modal['body'] .= '<input type="hidden" name="contactid" value="'.$contactid.'">';
-		$modal['body'] .= '<input type="hidden" name="modalid" value="'.trim($_POST['id']).'">';
-		$modal['body'] .= trim($_POST['id']);
+		$modal['body'] .= '<input type="hidden" name="modalid" value="'.esc_attr(sanitize_text_field($_POST['id'])).'">';
+		$modal['body'] .= esc_html(sanitize_text_field($_POST['id']));
 		if (trim($_POST['id']) == 'stripe') {
 			$request = "/doliconnector/".$object->id."/paymentmethods";
 			$object2 = callDoliApi("GET", $request."/".trim($_POST['value1']), null, dolidelay('thirdparty', true));
-			$modal['body'] .= trim($_POST['value1']).$object2->type;
+			$modal['body'] .= esc_html(sanitize_text_field($_POST['value1'])).esc_html(wp_strip_all_tags($object2->type));
 		}
 		$modal['footer'] = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'deleteGateway\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Delete', 'doliconnect').'</button>';
-		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
+		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolidialogaction.js');
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
@@ -1268,14 +1294,14 @@ global $current_user;
 		$modal['body'] = '<input type="hidden" name="action" value="dolicontactinfos_request">';
 		$modal['body'] .= '<input type="hidden" name="dolicontactinfos-nonce" value="'.wp_create_nonce( 'dolicontactinfos').'">';
 		$modal['body'] .= '<input type="hidden" name="contactid" value="'.$contactid.'">';
-		$modal['body'] .= '<input type="hidden" name="modalid" value="'.trim($_POST['id']).'">';
+		$modal['body'] .= '<input type="hidden" name="modalid" value="'.esc_attr(sanitize_text_field($_POST['id'])).'">';
 		$modal['body'] .= doliuserform( $object, dolidelay('constante', true, true), 'contact', doliCheckRights('societe', 'contact', 'creer'));
 		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
 			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'delete\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Delete', 'doliconnect').'</button><button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'update\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Update', 'doliconnect').'</button>';
 		} else {
 			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'create\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Submit', 'doliconnect').'</button>';
 		}
-		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
+		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolidialogaction.js');
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
@@ -1305,14 +1331,14 @@ global $current_user;
 		$modal['body'] = '<input type="hidden" name="action" value="dolicontactinfos_request">';
 		$modal['body'] .= '<input type="hidden" name="dolicontactinfos-nonce" value="'.wp_create_nonce( 'dolicontactinfos').'">';
 		$modal['body'] .= '<input type="hidden" name="contactid" value="'.$contactid.'">';
-		$modal['body'] .= '<input type="hidden" name="modalid" value="'.trim($_POST['id']).'">';
+		$modal['body'] .= '<input type="hidden" name="modalid" value="'.esc_attr(sanitize_text_field($_POST['id'])).'">';
 		//$modal['body'] .= doliuserform( $object, dolidelay('constante', true, true), 'contact', doliCheckRights('societe', 'contact', 'creer'));
 		if (isset($_POST['value1']) && !empty($_POST['value1'])) {
 			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'delete\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Delete', 'doliconnect').'</button><button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'update\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Update', 'doliconnect').'</button>';
 		} else {
 			$modal['footer'] = '<button name="case" class="btn btn-outline-secondary" type="button" onclick="doliModalAction(this.form, \'create\', \''.admin_url('admin-ajax.php').'\')">'.__( 'Submit', 'doliconnect').'</button>';
 		}
-		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
+		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolidialogaction.js');
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'dolicontactinfos');
 		wp_send_json_success($response);
 		die();
@@ -1325,18 +1351,23 @@ global $current_user;
 			$object = null;
 		}
 		$modal['body'] = '<input type="hidden" name="action" value="dolimember_request"><input type="hidden" name="case" value="update">';
-		$modal['body'] .= '<input type="hidden" name="memberid" value="'.trim($_POST['value1']).'"><input type="hidden" name="dolimember-nonce" value="'.wp_create_nonce( 'dolimember').'">';
+		$modal['body'] .= '<input type="hidden" name="memberid" value="'.absint($_POST['value1']).'"><input type="hidden" name="dolimember-nonce" value="'.wp_create_nonce( 'dolimember').'">';
 		$modal['body'] .= doliuserform( $object, dolidelay('constante', true, true), 'member', doliCheckRights('adherent', 'creer'));	
 		$modal['footer'] = '<button class="btn btn-outline-secondary" type="submit">'.__( 'Submit', 'doliconnect').'</button>';
-		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolimodalaction.js');
+		$response['js'] = plugins_url( 'doliconnect/includes/custom/js/dolidialogaction.js');
 		$response['modal'] = doliModalTemplate($_POST['id'], $modal['header'], $modal['body'], $modal['footer'], 'dialog-lg', null, 'p-0', null, admin_url('admin-ajax.php'), 'linkedmember');
 		wp_send_json_success($response);
 		die();
 	} elseif ( check_ajax_referer('dolimodal-nonce', 'dolimodal-nonce') && isset($_POST['case']) && $_POST['case'] == "doliDownload" ) {
-		$data = "data:application/pdf;base64,".$_POST['value2'];
+		$pdfbase64 = is_string($_POST['value2']) ? preg_replace('/\s+/', '', $_POST['value2']) : '';
+		if ($pdfbase64 === '' || preg_match('/^[A-Za-z0-9+\/]*={0,2}$/', $pdfbase64) !== 1 || strlen($pdfbase64) % 4 !== 0) {
+			wp_send_json_error( __( 'A security error occured', 'doliconnect'));
+			die();
+		}
+		$data = "data:application/pdf;base64,".$pdfbase64;
 		$modal['header'] = __( 'Download', 'doliconnect');
 		$modal['body'] = '<div id="pdf-viewer" style="width: 100%; height: 500px;"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
-			pdfjsLib.getDocument("'.$data.'").promise.then(pdf => {
+			pdfjsLib.getDocument("'.esc_js($data).'").promise.then(pdf => {
 				pdf.getPage(1).then(page => {
 					const canvas = document.createElement("canvas");
 					const viewport = page.getViewport({ scale: 1.5 });
@@ -1362,9 +1393,10 @@ global $current_user;
 			if ($value['no_translation']) {
 				$url = home_url();
 			} else {
-				$url = $value['url']."?".$_POST['value2'];
+				$query = is_string($_POST['value2']) ? ltrim($_POST['value2'], '?') : '';
+				$url = add_query_arg(wp_parse_args($query), $value['url']);
 			}
-			$modal['body'] .= "<a href='".$url."' onclick='loadingDoliSelectlangModal()' class='list-group-item list-group-item-light list-group-item-action";
+			$modal['body'] .= "<a href='".esc_url($url)."' onclick='loadingDoliSelectlangModal()' class='list-group-item list-group-item-light list-group-item-action";
 			if ( $value['current_lang'] == true ) { $modal['body'] .= ' active'; }
 			$modal['body'] .= "'><span class='fi fi-".strtolower(substr($value['slug'], -2))."'></span> ".$value['name'];
 			if ( $value['current_lang'] == true ) { $modal['body'] .= ' <i class="fas fa-language fa-fw"></i>'; }
