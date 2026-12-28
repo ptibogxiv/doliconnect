@@ -70,7 +70,7 @@ return $type;
 function dolimembertypelist($typeadhesion, $adherent = null) {
   if ( doliversion('23.0.0') && isset($typeadhesion->data) ) { $typeadhesion = $typeadhesion->data; } else { $typeadhesion = $typeadhesion; }
   $list = '<ul class="list-group list-group-flush">';
-  if ( !isset($typeadhesion->error) ) {
+  if ( !isset($typeadhesion->error) && !empty($typeadhesion) ) {
     foreach ($typeadhesion as $postadh) {
       if ( !doliversion('14.0.0') || (!isset($postadh->amount)) ) {
         $postadh->amount = $postadh->price;
