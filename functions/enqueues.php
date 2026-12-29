@@ -41,6 +41,22 @@ function enqueue_scripts_dolicart() {
 	wp_localize_script( 'dolicart', 'dolicart_localize', $translations );
 }
 
+add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolipassword' );
+function enqueue_scripts_dolipassword() {
+	$version = '6.0.0-alpha.2';
+	wp_register_script( 'dolipassword', plugins_url( 'doliconnect/includes/custom/js/dolipassword.js'), array(), $version, true );
+	$translations = array(
+		'bootstrap_url' => esc_url( add_query_arg( 'ver', $version, plugins_url( 'doliconnect/includes/bootstrap/js/bootstrap.bundle.min.js' ) ) ),
+		'strength_messages' => array(
+			'weak' => __( 'Too weak', 'doliconnect'),
+			'fair' => __( 'Could be better', 'doliconnect'),
+			'good' => __( 'Good password', 'doliconnect'),
+			'strong' => __( 'Excellent!', 'doliconnect'),
+		),
+	);
+	wp_localize_script( 'dolipassword', 'dolipassword_localize', $translations );
+}
+
 function doliconnect_enqueues() { 
 	$version = '6.0.0-alpha.2';
 	wp_register_style( 'bootstrap.min', plugins_url( 'doliconnect/includes/bootstrap/css/bootstrap.min.css' ), array(), $version );
