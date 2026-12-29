@@ -904,6 +904,7 @@ global $current_user;
 }
 
 function doliPasswordForm($user, $url, $return = null){
+  wp_enqueue_script( 'dolipassword');
   if ( isset(doliConnect('user', $user)->id) && doliConnect('user', $user)->id > 0 ) $request = "/users/".doliConnect('user', $user)->id;
   $doliPassword = "<div id='dolirpw-alert'></div><form id='dolirpw-form' method='post' data-bs-validate action='".admin_url('admin-ajax.php')."'>";
   if (isset($_GET["key"]) && isset($_GET["login"])) {
@@ -953,36 +954,25 @@ function doliPasswordForm($user, $url, $return = null){
     } elseif ( $dolipwd == 'standard' ) $doliPassword .= __( 'Your new password must be between 12 and 40 characters, including at least 1 uppercase, 1 lowercase and 1 digit.', 'doliconnect');
   $doliPassword .= '</li><li class="list-group-item bg-1 list-group-item-action">';
   $doliPassword .= '<div class="row g-3"><div class="md:col">';
-    $doliPassword .= '<div>
-  <label for="password3" class="form-label">Password</label>
-  <input type="password" class="form-control" id="password3" placeholder="Enter password">
-    <div class="strength">
-    <div class="strength-segment"></div>
-    <div class="strength-segment"></div>
-    <div class="strength-segment"></div>
-    <div class="strength-segment"></div>
-  </div>
-  <span class="strength-text"></span>
-</div>';
-  $doliPassword .= '<div class="form-floating"><input type="password" class="form-control" id="pwd1" name="pwd1" placeholder="Password" ';
+    $doliPassword .= '<div class="form-floating"><input type="password" class="form-control" id="pwd1" name="pwd1" placeholder="'.__( 'Enter new password', 'doliconnect').'" autocomplete="new-password" ';
   if ( defined("DOLICONNECT_DEMO") && ''.constant("DOLICONNECT_DEMO").'' == $user->ID ) {
     $doliPassword .= ' readonly';
   } else {
     $doliPassword .= ' required';
   }
-  $doliPassword .= '><label for="pwd1">'.__( 'New password', 'doliconnect').'</label></div>';
+    $doliPassword .= '><label for="pwd1">'.__( 'New password', 'doliconnect').'</label><div class="strength-bar"></div><span class="strength-text"></span></div>';
   $doliPassword .= '</div><div class="md:col">';
-  $doliPassword .= '<div class="form-floating"><input type="password" class="form-control" id="pwd2" name="pwd2" placeholder="Password" ';
+    $doliPassword .= '<div class="form-floating"><input type="password" class="form-control" id="pwd2" name="pwd2" placeholder="Password" autocomplete="new-password" ';
   if ( defined("DOLICONNECT_DEMO") && ''.constant("DOLICONNECT_DEMO").'' == $user->ID ) {
     $doliPassword .= ' readonly';
   } else {
     $doliPassword .= ' required';
   }
-  $doliPassword .= '><label for="pwd2">'.__( 'Confirm the password', 'doliconnect').'</label></div>';
+    $doliPassword .= '><label for="pwd2">'.__( 'Confirm the password', 'doliconnect').'</label></div>';
   $doliPassword .= '</div></div>';
   $doliPassword .= '</li>';
   $doliPassword .= "</ul><div class='card-body'>";
-  $doliPassword .= '<div class="d-grid gap-3"><button id="dolirpw-button" class="btn-outline theme-secondary" id="pwd-submit-button" type="submit"';
+  $doliPassword .= '<div class="d-grid gap-3"><button id="dolirpw-button" class="btn-outline theme-secondary" type="submit"';
   if ( defined("DOLICONNECT_DEMO") && ''.constant("DOLICONNECT_DEMO").'' == $user->ID ) {
     $doliPassword .= ' disabled';
   }
