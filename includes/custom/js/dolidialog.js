@@ -35,7 +35,7 @@ function doliDialogButton(acase, id, value1, value2, redirect_to) {
 								modalContainer.innerHTML = "";
 							}, { once: true });
 							dialog.showModal();
-							console.log( "ok loading dialog" + " - case: " + acase );
+							console.log( "success opening dialog" + " - case: " + acase );
 						} else {
 							console.error( "error opening dialog" + " - case: " + acase );
 						}
