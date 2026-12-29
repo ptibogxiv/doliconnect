@@ -29,7 +29,8 @@ function doliDialogButton(acase, id, value1, value2, redirect_to) {
 						console.log( "success loading dialog" + " - case: " + acase );
 						const modalContainer = document.getElementById("doliModalDiv");
 						modalContainer.innerHTML = response.data.modal;
-						const dialog = document.getElementById("doliModal" + id);
+						const dialogId = "doliModal" + String(id).toLowerCase().replace(/[^a-z0-9_-]/g, "");
+						const dialog = document.getElementById(dialogId);
 						if (dialog && typeof dialog.showModal === "function") {
 							dialog.addEventListener("close", function () {
 								modalContainer.innerHTML = "";
