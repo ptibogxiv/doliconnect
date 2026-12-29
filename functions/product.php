@@ -923,8 +923,9 @@ function doliOffcanvasCart( $current_user, $object = null) {
   if (empty($object)) {
     $object = doliConnect('order', $current_user, false);
   }
+  $item_count = doliconnect_countitems($object);
   $offcanvas = '<div class="drawer-header">
-    <h5 class="drawer-title" id="drawerExampleLabel">'.sprintf(__( 'My cart (%s items)', 'doliconnect'), doliconnect_countitems($object)).'</h5>
+    <h5 class="drawer-title" id="drawerExampleLabel">'.sprintf(_n( 'My cart (%s item)', 'My cart (%s items)', $item_count, 'doliconnect'), $item_count).'</h5>
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="' . __( 'Close', 'doliconnect' ) . '"></button>
   </div>';
   $offcanvas .= '<div class="drawer-body"><ul class="list-group list-group-flush">';

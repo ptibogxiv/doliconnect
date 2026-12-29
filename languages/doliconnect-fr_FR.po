@@ -2186,8 +2186,10 @@ msgstr "Vendu par %s"
 
 #: functions/product.php:927
 #, php-format
-msgid "My cart (%s items)"
-msgstr "Mon panier (%s articles)"
+msgid "My cart (%s item)"
+msgid_plural "My cart (%s items)"
+msgstr[0] "Mon panier (%s article)"
+msgstr[1] "Mon panier (%s articles)"
 
 #: functions/product.php:939
 #, php-format
