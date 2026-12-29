@@ -26,7 +26,7 @@ function doliDialogButton(acase, id, value1, value2, redirect_to) {
 						});
 					}
 					if (document.getElementById("doliModalDiv") && response.data.hasOwnProperty("modal")) {
-						console.log( "success loading modal" + " - case: " + acase );
+						console.log( "success loading dialog" + " - case: " + acase );
 						const modalContainer = document.getElementById("doliModalDiv");
 						modalContainer.innerHTML = response.data.modal;
 						const dialog = document.getElementById("doliModal" + id);
@@ -41,7 +41,7 @@ function doliDialogButton(acase, id, value1, value2, redirect_to) {
 						}
 					}
 				} else {
-					console.log( "error loading modal" + " - case: " + acase + " - error: " + response.data);
+					console.log( "error loading dialog" + " - case: " + acase + " - error: " + response.data);
 					const modalContainer = document.getElementById("doliModalDiv");
 					if (modalContainer) modalContainer.innerHTML = "";
 				}
