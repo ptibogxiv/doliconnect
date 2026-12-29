@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Doliconnect\n"
-"POT-Creation-Date: 2026-12-29 21:50+0100\n"
-"PO-Revision-Date: 2026-12-29 21:51+0100\n"
+"POT-Creation-Date: 2026-12-29 22:57+0100\n"
+"PO-Revision-Date: 2026-12-29 22:58+0100\n"
 "Last-Translator: \n"
 "Language-Team: www.ptibogxiv.net\n"
 "Language: fr_FR\n"
@@ -594,7 +594,7 @@ msgstr "Proposition %s"
 #: dashboard/dashboard.php:1800 dashboard/templates.php:220
 #: dashboard/templates.php:732 dashboard/templates.php:736
 #: dashboard/templates.php:740 dashboard/templates.php:1447
-#: functions/product.php:1246
+#: functions/product.php:1247
 msgid "Back"
 msgstr "Retour"
 
@@ -1060,7 +1060,7 @@ msgstr "Activé"
 msgid "Primary"
 msgstr "Principal"
 
-#: dashboard/dashboard.php:1993 functions/product.php:1294
+#: dashboard/dashboard.php:1993 functions/product.php:1295
 msgid "Description"
 msgstr "Description"
 
@@ -1069,7 +1069,7 @@ msgid "Privacy"
 msgstr "Confidentialité"
 
 #: dashboard/templates.php:26 dashboard/templates.php:782
-#: functions/product.php:1348
+#: functions/product.php:1349
 msgid "Return"
 msgstr "Retour"
 
@@ -1367,7 +1367,7 @@ msgstr ""
 msgid "Continue shopping"
 msgstr "Continuer vos achats"
 
-#: dashboard/templates.php:1118 functions/product.php:936
+#: dashboard/templates.php:1118 functions/product.php:937
 #: functions/tools.php:2024
 msgid "Empty the basket"
 msgstr "Vider le panier"
@@ -1745,7 +1745,7 @@ msgid "Related products"
 msgstr "Produits associés"
 
 #: functions/data-request.php:886 functions/data-request.php:914
-#: functions/product.php:928
+#: functions/product.php:929
 msgid "Close"
 msgstr "Fermer"
 
@@ -1861,10 +1861,6 @@ msgstr "Téléchargement"
 #: functions/data-request.php:1389
 msgid "Choose your language"
 msgstr "Choisir votre langue"
-
-#: functions/data-request.php:1405 functions/tools.php:1622
-msgid "Loading"
-msgstr "Chargement"
 
 #: functions/enqueues.php:8
 msgid ""
@@ -2143,7 +2139,7 @@ msgstr "Les quantités ont été modifiées"
 msgid "Qty :"
 msgstr "Qté :"
 
-#: functions/product.php:856 functions/product.php:1322
+#: functions/product.php:856 functions/product.php:1323
 msgid "Item not in sale"
 msgstr "Article non en vente"
 
@@ -2184,81 +2180,81 @@ msgstr "Souscrire"
 msgid "Sold by %s"
 msgstr "Vendu par %s"
 
-#: functions/product.php:927
+#: functions/product.php:928
 #, php-format
 msgid "My cart (%s item)"
 msgid_plural "My cart (%s items)"
 msgstr[0] "Mon panier (%s article)"
 msgstr[1] "Mon panier (%s articles)"
 
-#: functions/product.php:939
+#: functions/product.php:940
 #, php-format
 msgid " Order - %s"
 msgstr " Commander - %s"
 
-#: functions/product.php:971
+#: functions/product.php:972
 msgid "Displayed price is excluded VAT"
 msgstr "Le prix affiché ne comprend pas TVA"
 
-#: functions/product.php:971
+#: functions/product.php:972
 msgid "Displayed price is included VAT"
 msgstr "Le prix affiché comprend la TVA"
 
-#: functions/product.php:972
+#: functions/product.php:973
 #, php-format
 msgid "VAT rate of %s"
 msgstr "Taux de TVA de %s"
 
-#: functions/product.php:974
+#: functions/product.php:975
 #, php-format
 msgid "Initial sale price: %s"
 msgstr "Prix de vente initial : %s"
 
-#: functions/product.php:975
+#: functions/product.php:976
 #, php-format
 msgid "Your customer discount is %s percent"
 msgstr "Votre remise client est de %s pour cent"
 
-#: functions/product.php:977
+#: functions/product.php:978
 #, php-format
 msgid "Discounted price: %s"
 msgstr "Prix réduit : %s"
 
-#: functions/product.php:982
+#: functions/product.php:983
 msgid "About price"
 msgstr "A propos du prix"
 
-#: functions/product.php:995
+#: functions/product.php:996
 msgid "Novelty"
 msgstr "Nouveauté"
 
-#: functions/product.php:1155
+#: functions/product.php:1156
 msgid "Supplier:"
 msgid_plural "Supplier:"
 msgstr[0] "Fournisseur:"
 msgstr[1] "Fournisseurs:"
 
-#: functions/product.php:1214
+#: functions/product.php:1215
 msgid "Read more..."
 msgstr "Lire la suite…"
 
-#: functions/product.php:1226
+#: functions/product.php:1227
 msgid "Product not found"
 msgstr "Produit introuvable"
 
-#: functions/product.php:1277
+#: functions/product.php:1278
 msgid "Origin:"
 msgstr "Origine:"
 
-#: functions/product.php:1314
+#: functions/product.php:1315
 msgid "This item contains:"
 msgstr "Cet article contient :"
 
-#: functions/product.php:1331
+#: functions/product.php:1332
 msgid "Download documents"
 msgstr "Télécharger les documents"
 
-#: functions/product.php:1347
+#: functions/product.php:1348
 msgid "Oops! This item does not appear to exist"
 msgstr "Oups! Cet article ne semble pas exister"
 
@@ -2593,6 +2589,10 @@ msgid ""
 msgstr ""
 "Votre mot de passe doit faire entre 8 et 20 caractères, incluant au moins un "
 "chiffre, une lettre, une majuscule."
+
+#: functions/tools.php:1622
+msgid "Loading"
+msgstr "Chargement"
 
 #: functions/tools.php:1631
 msgid ""
