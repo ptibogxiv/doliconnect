@@ -1396,13 +1396,13 @@ global $current_user;
 				$query = is_string($_POST['value2']) ? ltrim($_POST['value2'], '?') : '';
 				$url = add_query_arg(wp_parse_args($query), $value['url']);
 			}
-			$modal['body'] .= "<a href='".esc_url($url)."' onclick='loadingDoliSelectlangModal()' class='list-group-item list-group-item-light list-group-item-action";
+			$modal['body'] .= "<a href='".esc_url($url)."' class='list-group-item list-group-item-light list-group-item-action";
 			if ( $value['current_lang'] == true ) { $modal['body'] .= ' active'; }
 			$modal['body'] .= "'><span class='fi fi-".strtolower(substr($value['slug'], -2))."'></span> ".$value['name'];
 			if ( $value['current_lang'] == true ) { $modal['body'] .= ' <i class="fas fa-language fa-fw"></i>'; }
 			$modal['body'] .= '</a>';
 		}      
-		$modal['body'] .= '</ul></div><div id="loadingSelectLang" style="display:none"><br><br><br><center><div class="align-middle"><div class="spinner-border" role="status"><span class="sr-only">Loading...</span></div><h4>'.__('Loading', 'doliconnect').'</h4></div></center><br><br><br></div>';	
+		$modal['body'] .= '</ul></div>';	
 		$modal['footer'] = null;
 		$response['js'] = null;
 		$response['modal'] = doliModalTemplate(sanitize_text_field($_POST['id']), $modal['header'], $modal['body'], $modal['footer']);
