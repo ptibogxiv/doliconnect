@@ -204,8 +204,8 @@ function doliLock_meta_box_callback($post) {
   echo '<label for="doliLock_dropdown_field">' . __('Select an option:', 'doliconnect') . '</label>';
   echo '<select id="doliLock_dropdown_field" name="doliLock_dropdown_field">';
   echo '<option value=""' . selected($dropdown_value, '', false) . '>' . __('Free access', 'doliconnect') . '</option>';
-  echo '<option value="user"' . selected($dropdown_value, 'user', false) . '>' . __('User only', 'doliconnect') . '</option>';
-  echo '<option value="member"' . selected($dropdown_value, 'member', false) . '>' . __('Member only', 'doliconnect') . '</option>';
+  echo '<option value="user"' . selected($dropdown_value, 'user', false) . '>' . __('Registered users only', 'doliconnect') . '</option>';
+  echo '<option value="member"' . selected($dropdown_value, 'member', false) . '>' . __('Validated members only', 'doliconnect') . '</option>';
   echo '</select>';
 }
 

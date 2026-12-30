@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Doliconnect\n"
-"POT-Creation-Date: 2026-12-29 22:57+0100\n"
-"PO-Revision-Date: 2026-12-29 22:58+0100\n"
+"POT-Creation-Date: 2026-12-30 14:43+0100\n"
+"PO-Revision-Date: 2026-12-30 14:43+0100\n"
 "Last-Translator: \n"
 "Language-Team: www.ptibogxiv.net\n"
 "Language: fr_FR\n"
@@ -2286,6 +2286,18 @@ msgstr "Accès restreint"
 #: functions/tools.php:204
 msgid "Select an option:"
 msgstr "Sélectionnez une option :"
+
+#: functions/tools.php:206
+msgid "Free access"
+msgstr "Accès gratuit"
+
+#: functions/tools.php:207
+msgid "Registered users only"
+msgstr "Uniquement pour les utilisateurs inscrits"
+
+#: functions/tools.php:208
+msgid "Validated members only"
+msgstr "Réservé aux membres validés"
 
 #: functions/tools.php:231
 #, php-format
