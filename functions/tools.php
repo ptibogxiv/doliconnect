@@ -178,7 +178,7 @@ function doliCheckModules($module, $refresh = false) {
 function doliLockPost_meta_box() {
   add_meta_box(
     'doliLock_meta_box_callback',
-    __('Restricted access', 'doliconnect'),
+    __('Restricted access content', 'doliconnect'),
     'doliLock_meta_box_callback',
     'post',
     'side',
@@ -190,7 +190,7 @@ add_action('add_meta_boxes', 'doliLockPost_meta_box');
 function doliLockPage_meta_box() {
   add_meta_box(
     'doliLock_meta_box_callback',
-    __('Restricted access', 'doliconnect'),
+    __('Restricted access content', 'doliconnect'),
     'doliLock_meta_box_callback',
     'page',
     'side',
@@ -203,9 +203,9 @@ function doliLock_meta_box_callback($post) {
   $dropdown_value = get_post_meta($post->ID, '_doliLock_dropdown_field', true);
   echo '<label for="doliLock_dropdown_field">' . __('Select an option:', 'doliconnect') . '</label>';
   echo '<select id="doliLock_dropdown_field" name="doliLock_dropdown_field">';
-  echo '<option value=""' . selected($dropdown_value, '', false) . '>' . __('Free access', 'doliconnect') . '</option>';
-  echo '<option value="user"' . selected($dropdown_value, 'user', false) . '>' . __('Registered users only', 'doliconnect') . '</option>';
-  echo '<option value="member"' . selected($dropdown_value, 'member', false) . '>' . __('Validated members only', 'doliconnect') . '</option>';
+  echo '<option value=""' . selected($dropdown_value, '', false) . '>' . __('All access', 'doliconnect') . '</option>';
+  echo '<option value="user"' . selected($dropdown_value, 'user', false) . '>' . __('Access to registered users', 'doliconnect') . '</option>';
+  echo '<option value="member"' . selected($dropdown_value, 'member', false) . '>' . __('Access for up-to-date members', 'doliconnect') . '</option>';
   echo '</select>';
 }
 
@@ -226,12 +226,50 @@ add_action('save_post', 'doliLock_meta_box_save');
 function doliLock_display( $content) {
 global $post;
   $dropdown_value = get_post_meta($post->ID, '_doliLock_dropdown_field', true);
-  if ( (is_singular( 'post' ) || is_singular( 'page' ) ) && in_the_loop() && is_main_query() && !empty($dropdown_value) ) {
+  if ( (is_singular( 'post' ) || is_singular( 'page' ) ) && in_the_loop() && is_main_query() && !empty($dropdown_value) && $dropdown_value == 'user' && !is_user_logged_in()) {
     $custom_field_value = get_post_meta( $post->ID, '_doliproduct_productid', true );
-    $custom_message = '<div class="doliproduct-message">' . sprintf( __( 'This is a doliproduct post. Item N°: %s', 'doliconnect' ), esc_html( $custom_field_value ) ) . '</div>';
-    return $custom_message;
+    $content = '<p class="card-text placeholder-pulse">
+      <span class="placeholder col-7"></span>
+      <span class="placeholder col-1"></span>
+      <span class="placeholder col-4"></span>
+      <span class="placeholder col-4"></span>
+      <span class="placeholder col-2"></span>
+      <span class="placeholder col-6"></span>
+      <span class="placeholder col-8"></span>
+    </p>';
+    $content .= '<div class="card text-center">
+      <div class="card-header">' . __('Restricted access content', 'doliconnect') . '</div>
+      <div class="card-body">
+      <h4 class="card-title">' . __('Access to registered users', 'doliconnect') . '</h4>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
+      </div>
+      <div class="card-footer">2 days ago</div>
+    </div>';
+  } elseif ( (is_singular( 'post' ) || is_singular( 'page' ) ) && in_the_loop() && is_main_query() && !empty($dropdown_value) && $dropdown_value == 'member' ) {
+    $custom_field_value = get_post_meta( $post->ID, '_doliproduct_productid', true );
+    $content = '<p class="card-text placeholder-pulse">
+      <span class="placeholder col-7"></span>
+      <span class="placeholder col-1"></span>
+      <span class="placeholder col-4"></span>
+      <span class="placeholder col-4"></span>
+      <span class="placeholder col-2"></span>
+      <span class="placeholder col-6"></span>
+      <span class="placeholder col-8"></span>
+    </p>';
+    $content .= '<div class="card text-center">
+      <div class="card-header">' . __('Restricted access content', 'doliconnect') . '</div>
+      <div class="card-body">
+      <h4 class="card-title">' . __('Access for up-to-date members', 'doliconnect') . '</h4>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
+      </div>
+      <div class="card-footer">2 days ago</div>
+    </div>';
+    return $content;
+  } else {
+    return $content;
   }
-return $content;
 }
 add_filter( 'the_content', 'doliLock_display', 10);
 
