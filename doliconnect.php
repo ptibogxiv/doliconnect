@@ -330,7 +330,6 @@ function doliconnect_custom_avatar( $avatar, $id_or_email, $size, $default, $alt
         switch_to_blog( 1 );
         $switched_blog = true;
     }
-
     if ( is_numeric( $id_or_email ) ) {
         $id = (int) $id_or_email;
         $user = get_user_by( 'id', $id );
@@ -342,18 +341,15 @@ function doliconnect_custom_avatar( $avatar, $id_or_email, $size, $default, $alt
     } else {
         $user = get_user_by( 'email', $id_or_email );
     }
-
     if ( $user && is_object( $user ) ) {
         if ( $size == 96 || $size === '96' ) {
             $taille = " class='avatar-img' ";
         } else {
             $taille = sprintf( ' class="%s" height="%d" width="%d" ', esc_attr( 'avatar-img' ), absint( $size ), absint( $size ) );
         }
-
         $entity = get_current_blog_id();
         $table_prefix = $wpdb->get_blog_prefix( $entity );
         $nam = $table_prefix . 'member_photo';
-
         if ( isset( $user->$nam ) && null !== $user->$nam ) {
             $upload_dir = wp_upload_dir();
             $filename = trailingslashit( $upload_dir['baseurl'] ) . 'doliconnect/' . $user->data->ID . '/' . $user->$nam;
