@@ -9,7 +9,7 @@ function doliconnect_product_block_render( $attributes, $content) {
 		$content .= doliproductcard($product, $attributes);
 	} else {
 		$product = null;
-		$content .= '<div class="card-header">'.__( 'Item', 'doliconnect').'</div><div class="card-body"><center>'.__( 'No item', 'doliconnect' ).'</center></div>';
+		$content .= '<div class="card-header">'.__( 'Item', 'doliconnect').'</div><div class="card-body"><center>'.__( 'No selected item', 'doliconnect' ).'</center></div>';
 	}
 	$content .= doliCardFooter($product, 'product');
 	$content .= "</div>";

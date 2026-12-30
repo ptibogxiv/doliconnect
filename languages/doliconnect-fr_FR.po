@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Doliconnect\n"
-"POT-Creation-Date: 2026-12-30 18:07+0100\n"
-"PO-Revision-Date: 2026-12-30 18:09+0100\n"
+"POT-Creation-Date: 2026-12-30 20:08+0100\n"
+"PO-Revision-Date: 2026-12-30 20:08+0100\n"
 "Last-Translator: \n"
 "Language-Team: www.ptibogxiv.net\n"
 "Language: fr_FR\n"
@@ -447,13 +447,15 @@ msgstr "Masquer la durée"
 msgid "Hide stock"
 msgstr "Masquer le stock"
 
-#: blocks/product/block.php:11
+#: blocks/product/block.php:12
 msgid "Item"
 msgstr "Article"
 
-#: blocks/product/block.php:11
-msgid "No item"
-msgstr "Aucun article"
+#: blocks/product/block.php:12
+#, fuzzy
+#| msgid "No discounted item"
+msgid "No selected item"
+msgstr "Aucun article en promotion"
 
 #: blocks/product/blockdiscount.js:11
 msgid "discountProduct"
@@ -1403,7 +1405,7 @@ msgstr "Docs"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: doliconnect.php:459
+#: doliconnect.php:455
 msgid "Every 15 minutes"
 msgstr "Toutes les 15 minutes"
 
@@ -2292,17 +2294,13 @@ msgstr "Sélectionnez une option :"
 msgid "All access"
 msgstr "Accès illimité"
 
-#: functions/tools.php:207
+#: functions/tools.php:207 functions/tools.php:243
 msgid "Access to registered users"
 msgstr "Accès réservé aux utilisateurs enregistrés"
 
-#: functions/tools.php:208
+#: functions/tools.php:208 functions/tools.php:263
 msgid "Access for up-to-date members"
 msgstr "Accès réservé aux membres à jour de leur cotisation"
-
-#: functions/tools.php:243 functions/tools.php:263
-msgid "Restricted access"
-msgstr "Accès restreint"
 
 #: functions/tools.php:302
 msgid "car"
