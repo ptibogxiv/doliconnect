@@ -204,7 +204,7 @@ function doliLock_meta_box_callback($post) {
   echo '<label for="doliLock_dropdown_field">' . __('Select an option:', 'doliconnect') . '</label>';
   echo '<select id="doliLock_dropdown_field" name="doliLock_dropdown_field">';
   echo '<option value=""' . selected($dropdown_value, '', false) . '>' . __('All access', 'doliconnect') . '</option>';
-  echo '<option value="user"' . selected($dropdown_value, 'user', false) . '>' . __('Access to connected users', 'doliconnect') . '</option>';
+  echo '<option value="user"' . selected($dropdown_value, 'user', false) . '>' . __('Access for connected users', 'doliconnect') . '</option>';
   echo '<option value="member"' . selected($dropdown_value, 'member', false) . '>' . __('Access for up-to-date members', 'doliconnect') . '</option>';
   echo '</select>';
 }
@@ -240,9 +240,9 @@ global $post;
     $content .= '<div class="card text-center">
       <div class="card-header">' . __('Restricted access content', 'doliconnect') . '</div>
       <div class="card-body">
-      <h4 class="card-title">' . __('Access to connected users', 'doliconnect') . '</h4>
+      <h4 class="card-title">' . __('Access for connected users', 'doliconnect') . '</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
+      <a href="' . wp_login_url( get_permalink() ) . '" class="btn-solid theme-primary mx-auto">' . __('Login to view content', 'doliconnect') . '</a>
       </div>
       <div class="card-footer text-start">2 days ago</div>
     </div>';

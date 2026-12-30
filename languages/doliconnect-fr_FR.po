@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Doliconnect\n"
-"POT-Creation-Date: 2026-12-30 20:08+0100\n"
-"PO-Revision-Date: 2026-12-30 20:13+0100\n"
+"POT-Creation-Date: 2026-12-30 20:17+0100\n"
+"PO-Revision-Date: 2026-12-30 20:17+0100\n"
 "Last-Translator: \n"
 "Language-Team: www.ptibogxiv.net\n"
 "Language: fr_FR\n"
@@ -216,19 +216,19 @@ msgstr "une adresse IP par ligne sans espace ni virgule"
 #: dashboard/dashboard.php:1809 dashboard/dashboard.php:1828
 #: dashboard/dashboard.php:1848 dashboard/dashboard.php:1866
 #: dashboard/templates.php:488 dashboard/templates.php:744
-#: functions/tools.php:752 functions/tools.php:1154 functions/tools.php:1268
+#: functions/tools.php:753 functions/tools.php:1155 functions/tools.php:1269
 msgid "- Select -"
 msgstr "- Sélectionner -"
 
-#: admin/admin.php:557 functions/tools.php:1085 functions/tools.php:1134
+#: admin/admin.php:557 functions/tools.php:1086 functions/tools.php:1135
 msgid "Customer"
 msgstr "Client"
 
-#: admin/admin.php:558 functions/tools.php:1089
+#: admin/admin.php:558 functions/tools.php:1090
 msgid "Prospect"
 msgstr "Prospect"
 
-#: admin/admin.php:559 functions/tools.php:1093
+#: admin/admin.php:559 functions/tools.php:1094
 msgid "Customer and Prospect"
 msgstr "Client et prospect"
 
@@ -383,7 +383,7 @@ msgstr "Adhésion / Abonnement"
 msgid "A block for displaying membership."
 msgstr "Un bloc pour afficher l'adhésion."
 
-#: blocks/membership.php:17 functions/tools.php:384
+#: blocks/membership.php:17 functions/tools.php:385
 msgid "Title"
 msgstr "Titre"
 
@@ -516,11 +516,11 @@ msgstr "Modifier mes informations"
 #: dashboard/dashboard.php:1629 dashboard/templates.php:835
 #: functions/data-request.php:1240 functions/data-request.php:1300
 #: functions/data-request.php:1337 functions/member.php:86
-#: functions/tools.php:1018
+#: functions/tools.php:1019
 msgid "Update"
 msgstr "Modifier"
 
-#: dashboard/dashboard.php:47 functions/tools.php:952
+#: dashboard/dashboard.php:47 functions/tools.php:953
 msgid "Edit my password"
 msgstr "Modifier mon mot de passe"
 
@@ -556,7 +556,7 @@ msgid "No proposal"
 msgstr "Aucune proposition"
 
 #: dashboard/dashboard.php:343 dashboard/dashboard.php:350
-#: functions/tools.php:2393
+#: functions/tools.php:2394
 msgid "Manage payment methods"
 msgstr "Gérer les modes de paiement"
 
@@ -564,16 +564,16 @@ msgstr "Gérer les modes de paiement"
 msgid "Available credit"
 msgstr "Crédit disponible"
 
-#: dashboard/dashboard.php:364 functions/tools.php:2424
-#: functions/tools.php:3136
+#: dashboard/dashboard.php:364 functions/tools.php:2425
+#: functions/tools.php:3137
 msgid "Account"
 msgstr "Compte"
 
-#: dashboard/dashboard.php:366 functions/tools.php:2426
+#: dashboard/dashboard.php:366 functions/tools.php:2427
 msgid "Card"
 msgstr "Carte"
 
-#: dashboard/dashboard.php:372 functions/tools.php:2478
+#: dashboard/dashboard.php:372 functions/tools.php:2479
 msgid "Expiration:"
 msgstr "Expiration:"
 
@@ -639,7 +639,7 @@ msgstr ""
 
 #: dashboard/dashboard.php:539 dashboard/dashboard.php:804
 #: dashboard/templates.php:858 dashboard/templates.php:976
-#: functions/tools.php:3132
+#: functions/tools.php:3133
 msgid "Bank"
 msgstr "Banque"
 
@@ -799,12 +799,12 @@ msgid "Job position %s"
 msgstr "Poste de travail %s"
 
 #: dashboard/dashboard.php:1389 dashboard/dashboard.php:1755
-#: functions/tools.php:385
+#: functions/tools.php:386
 msgid "Date of creation"
 msgstr "Date de création"
 
 #: dashboard/dashboard.php:1390 dashboard/templates.php:955
-#: functions/data-request.php:1024 functions/tools.php:389
+#: functions/data-request.php:1024 functions/tools.php:390
 msgid "Payment method"
 msgstr "Mode de paiement"
 
@@ -857,7 +857,7 @@ msgstr "Gérer mon abonnement"
 msgid "Your membership has been updated."
 msgstr "Votre adhésion a été mise à jour."
 
-#: dashboard/dashboard.php:1548 functions/tools.php:1079
+#: dashboard/dashboard.php:1548 functions/tools.php:1080
 msgid "Status"
 msgstr "Statut"
 
@@ -887,7 +887,7 @@ msgstr "Pas d'adhésion"
 
 #: dashboard/dashboard.php:1568 dashboard/templates.php:953
 #: dashboard/templates.php:962 functions/data-request.php:1024
-#: functions/tools.php:1139
+#: functions/tools.php:1140
 msgid "Reference"
 msgstr "Référence"
 
@@ -896,8 +896,8 @@ msgid "nothing"
 msgstr "aucun"
 
 #: dashboard/dashboard.php:1575 dashboard/dashboard.php:1807
-#: dashboard/templates.php:486 functions/tools.php:1177
-#: functions/tools.php:2028
+#: dashboard/templates.php:486 functions/tools.php:1178
+#: functions/tools.php:2029
 msgid "Type"
 msgstr "Type"
 
@@ -1064,7 +1064,7 @@ msgstr "Principal"
 msgid "Description"
 msgstr "Description"
 
-#: dashboard/dashboard.php:2029 functions/tools.php:3433
+#: dashboard/dashboard.php:2029 functions/tools.php:3434
 msgid "Privacy"
 msgstr "Confidentialité"
 
@@ -1163,8 +1163,8 @@ msgstr ""
 "compte."
 
 #: dashboard/templates.php:369 dashboard/templates.php:480
-#: functions/data-request.php:1163 functions/tools.php:1349
-#: functions/tools.php:3414
+#: functions/data-request.php:1163 functions/tools.php:1350
+#: functions/tools.php:3415
 msgid "Email"
 msgstr "Adresse électronique"
 
@@ -1177,8 +1177,8 @@ msgstr "Soumettre"
 msgid "Knowledge base"
 msgstr "Base de connaissances"
 
-#: dashboard/templates.php:452 functions/tools.php:1384
-#: functions/tools.php:1385 functions/tools.php:3178
+#: dashboard/templates.php:452 functions/tools.php:1385
+#: functions/tools.php:1386 functions/tools.php:3179
 msgid "Address"
 msgstr "Adresse"
 
@@ -1363,12 +1363,12 @@ msgstr ""
 "Votre compte est bloqué, cette commande ne peut pas être traitée. S’il vous "
 "plaît, contactez-nous pour régler les factures impayées en retard."
 
-#: dashboard/templates.php:1114 functions/tools.php:2061
+#: dashboard/templates.php:1114 functions/tools.php:2062
 msgid "Continue shopping"
 msgstr "Continuer vos achats"
 
 #: dashboard/templates.php:1118 functions/product.php:937
-#: functions/tools.php:2062
+#: functions/tools.php:2063
 msgid "Empty the basket"
 msgstr "Vider le panier"
 
@@ -1485,28 +1485,28 @@ msgstr ""
 "Impossible d'initier la demande de confirmation. S'il vous plaît contacter "
 "l'administrateur."
 
-#: functions/data-request.php:65 functions/tools.php:1399
+#: functions/data-request.php:65 functions/tools.php:1400
 msgid "- Select your state -"
 msgstr "- Sélectionnez votre département -"
 
-#: functions/data-request.php:65 functions/tools.php:1399
+#: functions/data-request.php:65 functions/tools.php:1400
 msgid "State"
 msgstr "Département"
 
-#: functions/data-request.php:66 functions/tools.php:1216
+#: functions/data-request.php:66 functions/tools.php:1217
 msgid "- Select your legal form -"
 msgstr "- Sélectionnez votre forme juridique -"
 
-#: functions/data-request.php:66 functions/tools.php:1216
+#: functions/data-request.php:66 functions/tools.php:1217
 msgid "Legal form"
 msgstr "Forme juridique"
 
-#: functions/data-request.php:67 functions/tools.php:1492
+#: functions/data-request.php:67 functions/tools.php:1493
 msgid "- Select your town -"
 msgstr "- Sélectionnez votre ville -"
 
-#: functions/data-request.php:67 functions/tools.php:852
-#: functions/tools.php:853 functions/tools.php:1492
+#: functions/data-request.php:67 functions/tools.php:853
+#: functions/tools.php:854 functions/tools.php:1493
 msgid "Town"
 msgstr "Ville"
 
@@ -1570,7 +1570,7 @@ msgstr ""
 "sur le lien suivant"
 
 #: functions/data-request.php:204 functions/data-request.php:613
-#: functions/tools.php:1684
+#: functions/tools.php:1685
 #, php-format
 msgid "Your %s's team"
 msgstr "L'équipe de %s"
@@ -1809,7 +1809,7 @@ msgstr "Bienvenue"
 msgid "Demo mode is activated"
 msgstr "Le mode démo est activé"
 
-#: functions/data-request.php:1169 functions/tools.php:1628
+#: functions/data-request.php:1169 functions/tools.php:1629
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -1830,7 +1830,7 @@ msgid "Edit my payment method"
 msgstr "Modifier mon mode de paiement"
 
 #: functions/data-request.php:1266 functions/data-request.php:1300
-#: functions/data-request.php:1337 functions/tools.php:2524
+#: functions/data-request.php:1337 functions/tools.php:2525
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -1842,7 +1842,7 @@ msgstr "Modifier le contact"
 msgid "Create contact"
 msgstr "Créer un contact"
 
-#: functions/data-request.php:1327 functions/tools.php:906
+#: functions/data-request.php:1327 functions/tools.php:907
 msgid "Create a ticket"
 msgstr "Créer un ticket"
 
@@ -2280,7 +2280,7 @@ msgid "Download Chrome"
 msgstr "Télécharger Chrome"
 
 #: functions/tools.php:181 functions/tools.php:193 functions/tools.php:241
-#: functions/tools.php:261
+#: functions/tools.php:262
 msgid "Restricted access content"
 msgstr "Contenu à accès restreint"
 
@@ -2293,141 +2293,141 @@ msgid "All access"
 msgstr "Accès illimité"
 
 #: functions/tools.php:207 functions/tools.php:243
-msgid "Access to registered users"
-msgstr "Accès réservé aux utilisateurs enregistrés"
+msgid "Access for connected users"
+msgstr "Accès pour les utilisateurs connectés"
 
-#: functions/tools.php:208 functions/tools.php:263
+#: functions/tools.php:208 functions/tools.php:264
 msgid "Access for up-to-date members"
 msgstr "Accès réservé aux membres à jour de leur cotisation"
 
-#: functions/tools.php:302
+#: functions/tools.php:303
 msgid "car"
 msgstr "voiture"
 
-#: functions/tools.php:303
+#: functions/tools.php:304
 msgid "plane"
 msgstr "avion"
 
-#: functions/tools.php:304
+#: functions/tools.php:305
 msgid "carrot"
 msgstr "carotte"
 
-#: functions/tools.php:305
+#: functions/tools.php:306
 msgid "male"
 msgstr "homme"
 
-#: functions/tools.php:306
+#: functions/tools.php:307
 msgid "laptop"
 msgstr "ordinateur portable"
 
-#: functions/tools.php:307
+#: functions/tools.php:308
 msgid "female"
 msgstr "femme"
 
-#: functions/tools.php:308
+#: functions/tools.php:309
 msgid "seedling"
 msgstr "semis"
 
-#: functions/tools.php:309
+#: functions/tools.php:310
 msgid "bacterium"
 msgstr "bactérie"
 
-#: functions/tools.php:310
+#: functions/tools.php:311
 msgid "fire"
 msgstr "feu"
 
-#: functions/tools.php:311
+#: functions/tools.php:312
 msgid "key"
 msgstr "clé"
 
-#: functions/tools.php:312
+#: functions/tools.php:313
 msgid "lemon"
 msgstr "citron"
 
-#: functions/tools.php:313
+#: functions/tools.php:314
 msgid "tooth"
 msgstr "dent"
 
-#: functions/tools.php:330
+#: functions/tools.php:331
 msgid "Please select the correct icon: "
 msgstr "Veuillez sélectionner l’icône correcte : "
 
-#: functions/tools.php:386
+#: functions/tools.php:387
 msgid "Date of end of validity"
 msgstr "Date de fin de validité"
 
-#: functions/tools.php:387
+#: functions/tools.php:388
 msgid "Date of validation"
 msgstr "Date de validation"
 
-#: functions/tools.php:390 functions/tools.php:2500 functions/tools.php:3149
-#: functions/tools.php:3183
+#: functions/tools.php:391 functions/tools.php:2501 functions/tools.php:3150
+#: functions/tools.php:3184
 msgid "Payment term"
 msgstr "Conditions de règlement"
 
-#: functions/tools.php:391
+#: functions/tools.php:392
 msgid "Shipment method"
 msgstr "Méthode d’expédition"
 
-#: functions/tools.php:406 functions/tools.php:437 functions/tools.php:438
+#: functions/tools.php:407 functions/tools.php:438 functions/tools.php:439
 msgid "Previous"
 msgstr "Précédent"
 
-#: functions/tools.php:419 functions/tools.php:453 functions/tools.php:454
+#: functions/tools.php:420 functions/tools.php:454 functions/tools.php:455
 msgid "Next"
 msgstr "Suivant"
 
-#: functions/tools.php:669
+#: functions/tools.php:670
 msgid "Category:"
 msgid_plural "Categories:"
 msgstr[0] "Catégorie:"
 msgstr[1] "Catégories:"
 
-#: functions/tools.php:704
+#: functions/tools.php:705
 msgid "Sign in with"
 msgstr "Se connecter avec"
 
-#: functions/tools.php:708
+#: functions/tools.php:709
 msgid "or"
 msgstr "ou"
 
-#: functions/tools.php:717 functions/tools.php:1856 functions/tools.php:1929
+#: functions/tools.php:718 functions/tools.php:1857 functions/tools.php:1930
 msgid "closed"
 msgstr "fermé"
 
-#: functions/tools.php:828
+#: functions/tools.php:829
 msgid "Not available for this country"
 msgstr "Non disponible pour ce pays"
 
-#: functions/tools.php:860
+#: functions/tools.php:861
 msgid "Zipcode"
 msgstr "Code postal"
 
-#: functions/tools.php:874 functions/tools.php:896
+#: functions/tools.php:875 functions/tools.php:897
 msgid "No contact"
 msgstr "Pas de contact"
 
-#: functions/tools.php:885
+#: functions/tools.php:886
 msgid "Create a contact"
 msgstr "Créer un contact"
 
-#: functions/tools.php:917
+#: functions/tools.php:918
 msgid "No ticket"
 msgstr "Aucun ticket"
 
-#: functions/tools.php:955
+#: functions/tools.php:956
 msgid "Your password will be synchronized with your Dolibarr account"
 msgstr "Votre mot de passe sera synchronisé avec votre compte Dolibarr"
 
-#: functions/tools.php:957
+#: functions/tools.php:958
 msgid "Password cannot be modified in demo mode"
 msgstr "Le mot de passe ne peut pas être modifié en mode démo"
 
-#: functions/tools.php:968 functions/tools.php:1631 functions/tools.php:1632
+#: functions/tools.php:969 functions/tools.php:1632 functions/tools.php:1633
 msgid "Confirm your password"
 msgstr "Confirmer votre mot de passe"
 
-#: functions/tools.php:991
+#: functions/tools.php:992
 #, php-format
 msgid ""
 "Your new password must be between %s and 40 characters, including at least "
@@ -2438,7 +2438,7 @@ msgstr ""
 "moins %s majuscule, %s chiffre, %s caractère spécial et pas plus de %s fois "
 "le même caractère"
 
-#: functions/tools.php:992
+#: functions/tools.php:993
 msgid ""
 "Your new password must be between 12 and 40 characters, including at least 1 "
 "uppercase, 1 lowercase and 1 digit."
@@ -2446,151 +2446,151 @@ msgstr ""
 "Votre nouveau mot de passe doit comporter entre 12 et 40 caractères, dont au "
 "moins 1 majuscule, 1 minuscule et 1 chiffre."
 
-#: functions/tools.php:995
+#: functions/tools.php:996
 msgid "Enter new password"
 msgstr "Saisir un nouveau mot de passe"
 
-#: functions/tools.php:1001
+#: functions/tools.php:1002
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: functions/tools.php:1009
+#: functions/tools.php:1010
 msgid "Confirm the password"
 msgstr "Confirmer le mot de passe"
 
-#: functions/tools.php:1107
+#: functions/tools.php:1108
 msgid "- Select your type -"
 msgstr "- Sélectionnez votre type -"
 
-#: functions/tools.php:1113
+#: functions/tools.php:1114
 msgid "Personnal account"
 msgstr "Compte personnel"
 
-#: functions/tools.php:1119
+#: functions/tools.php:1120
 msgid "Professional account"
 msgstr "Compte professionnel"
 
-#: functions/tools.php:1128
+#: functions/tools.php:1129
 msgid "- Select your entity -"
 msgstr "- Sélectionnez votre entité -"
 
-#: functions/tools.php:1128
+#: functions/tools.php:1129
 msgid "Entity"
 msgstr "Entité"
 
-#: functions/tools.php:1135
+#: functions/tools.php:1136
 msgid "Customer code"
 msgstr "Code Client"
 
-#: functions/tools.php:1138
+#: functions/tools.php:1139
 msgid "Order or Invoice"
 msgstr "Commande ou facture"
 
-#: functions/tools.php:1140
+#: functions/tools.php:1141
 msgid "Total incl. tax"
 msgstr "Total Taxes Comprises"
 
-#: functions/tools.php:1169
+#: functions/tools.php:1170
 msgid "then"
 msgstr "puis"
 
-#: functions/tools.php:1169 functions/tools.php:1172
+#: functions/tools.php:1170 functions/tools.php:1173
 msgid "yearly"
 msgstr "par an"
 
-#: functions/tools.php:1183 functions/tools.php:1184
+#: functions/tools.php:1184 functions/tools.php:1185
 msgid "Name of company"
 msgstr "Nom de la société"
 
-#: functions/tools.php:1192 functions/tools.php:1193
+#: functions/tools.php:1193 functions/tools.php:1194
 msgid "Commercial name / Brand"
 msgstr "Nom commercial / Marque"
 
-#: functions/tools.php:1207
+#: functions/tools.php:1208
 msgid "VAT number"
 msgstr "Numéro de TVA"
 
-#: functions/tools.php:1223 functions/tools.php:1224
+#: functions/tools.php:1224 functions/tools.php:1225
 msgid "Staff"
 msgstr "Effectif"
 
-#: functions/tools.php:1235
+#: functions/tools.php:1236
 msgid "- Select your staff -"
 msgstr "- Sélectionnez votre personnel -"
 
-#: functions/tools.php:1257 functions/tools.php:1258
+#: functions/tools.php:1258 functions/tools.php:1259
 msgid "Civility"
 msgstr "Civilité"
 
-#: functions/tools.php:1281
+#: functions/tools.php:1282
 msgid "Miss"
 msgstr "Madame"
 
-#: functions/tools.php:1286
+#: functions/tools.php:1287
 msgid "Mister"
 msgstr "Monsieur"
 
-#: functions/tools.php:1290 functions/tools.php:1291
+#: functions/tools.php:1291 functions/tools.php:1292
 msgid "Firstname"
 msgstr "Prénom"
 
-#: functions/tools.php:1299 functions/tools.php:1300
+#: functions/tools.php:1300 functions/tools.php:1301
 msgid "Lastname"
 msgstr "Nom"
 
-#: functions/tools.php:1314
+#: functions/tools.php:1315
 msgid "Birthday"
 msgstr "Date de naissance"
 
-#: functions/tools.php:1325
+#: functions/tools.php:1326
 msgid "Display name"
 msgstr "Nom d’affichage"
 
-#: functions/tools.php:1334 functions/tools.php:1335
+#: functions/tools.php:1335 functions/tools.php:1336
 msgid "Title / Job"
 msgstr "Titre / Emploi"
 
-#: functions/tools.php:1371
+#: functions/tools.php:1372
 msgid "Phone"
 msgstr "Téléphone"
 
-#: functions/tools.php:1394
+#: functions/tools.php:1395
 msgid "- Select your country -"
 msgstr "- Sélectionnez votre pays -"
 
-#: functions/tools.php:1394
+#: functions/tools.php:1395
 msgid "Country"
 msgstr "Pays"
 
-#: functions/tools.php:1499
+#: functions/tools.php:1500
 msgid "Default language"
 msgstr "Langue par défaut"
 
-#: functions/tools.php:1506 functions/tools.php:1515
+#: functions/tools.php:1507 functions/tools.php:1516
 msgid "Default / Browser language"
 msgstr "Langue par défaut / navigateur"
 
-#: functions/tools.php:1528 functions/tools.php:1541
+#: functions/tools.php:1529 functions/tools.php:1542
 msgid "Default currency"
 msgstr "Monnaie par défaut"
 
-#: functions/tools.php:1587
+#: functions/tools.php:1588
 msgid "Website"
 msgstr "Site web"
 
-#: functions/tools.php:1590
+#: functions/tools.php:1591
 msgid "About Yourself"
 msgstr "À propos de vous"
 
-#: functions/tools.php:1624
+#: functions/tools.php:1625
 msgid "I would like to receive the newsletter"
 msgstr "Je souhaite recevoir la newsletter"
 
-#: functions/tools.php:1629
+#: functions/tools.php:1630
 msgid "Choose your password"
 msgstr "Choisissez votre mot de passe"
 
-#: functions/tools.php:1630
+#: functions/tools.php:1631
 msgid ""
 "Your password must be between 8 and 20 characters, including at least 1 "
 "digit, 1 letter, 1 uppercase."
@@ -2598,11 +2598,11 @@ msgstr ""
 "Votre mot de passe doit faire entre 8 et 20 caractères, incluant au moins un "
 "chiffre, une lettre, une majuscule."
 
-#: functions/tools.php:1660
+#: functions/tools.php:1661
 msgid "Loading"
 msgstr "Chargement"
 
-#: functions/tools.php:1669
+#: functions/tools.php:1670
 msgid ""
 "Oops, our servers are unreachable.<br>Thank you for coming back in a few "
 "minutes."
@@ -2610,175 +2610,175 @@ msgstr ""
 "Oups, nos serveurs sont injoignables.<br>Merci de revenir dans quelques "
 "minutes."
 
-#: functions/tools.php:1672
+#: functions/tools.php:1673
 msgid "Error code"
 msgstr "Code d’erreur"
 
-#: functions/tools.php:1674
+#: functions/tools.php:1675
 msgid "Request"
 msgstr "Demande"
 
-#: functions/tools.php:1683
+#: functions/tools.php:1684
 msgid "Connection notification"
 msgstr "Notification de connexion"
 
-#: functions/tools.php:1684
+#: functions/tools.php:1685
 msgid ""
 "It appears that you have just logged on to our site the following IP address:"
 msgstr ""
 "Il semble que vous venez de vous connecter à notre site l'adresse IP "
 "suivante :"
 
-#: functions/tools.php:1684
+#: functions/tools.php:1685
 msgid ""
 "If you have not made this action, please change your password immediately."
 msgstr ""
 "Si vous n'avez pas fait cette action, s'il vous plaît changer votre mot de "
 "passe immédiatement."
 
-#: functions/tools.php:1723
+#: functions/tools.php:1724
 msgid "Help?"
 msgstr "Assistance?"
 
-#: functions/tools.php:1723
+#: functions/tools.php:1724
 msgid "Need help?"
 msgstr "Besoin d'aide?"
 
-#: functions/tools.php:1791 functions/tools.php:1797
+#: functions/tools.php:1792 functions/tools.php:1798
 msgid "No data"
 msgstr "Aucune donnée"
 
-#: functions/tools.php:1794
+#: functions/tools.php:1795
 msgid "Refresh datas"
 msgstr "Actualiser les données"
 
-#: functions/tools.php:1810 functions/tools.php:1840
+#: functions/tools.php:1811 functions/tools.php:1841
 msgid "billed"
 msgstr "facturé"
 
-#: functions/tools.php:1813
+#: functions/tools.php:1814
 msgid "not signed"
 msgstr "non signé"
 
-#: functions/tools.php:1816
+#: functions/tools.php:1817
 msgid "signed"
 msgstr "signé"
 
-#: functions/tools.php:1819
+#: functions/tools.php:1820
 msgid "to be signed"
 msgstr "à signer"
 
-#: functions/tools.php:1825
+#: functions/tools.php:1826
 msgid "shipped"
 msgstr "expédiée"
 
-#: functions/tools.php:1828 functions/tools.php:1851
+#: functions/tools.php:1829 functions/tools.php:1852
 msgid "processing"
 msgstr "traitement"
 
-#: functions/tools.php:1832 functions/tools.php:1848 functions/tools.php:1886
-#: functions/tools.php:1894
+#: functions/tools.php:1833 functions/tools.php:1849 functions/tools.php:1887
+#: functions/tools.php:1895
 msgid "validated"
 msgstr "validée"
 
-#: functions/tools.php:1837
+#: functions/tools.php:1838
 msgid "abandoned"
 msgstr "abandonné"
 
-#: functions/tools.php:1843
+#: functions/tools.php:1844
 msgid "to be paid"
 msgstr "à payé"
 
-#: functions/tools.php:1859
+#: functions/tools.php:1860
 msgid "open"
 msgstr "ouvrir"
 
-#: functions/tools.php:1862 functions/tools.php:1937
+#: functions/tools.php:1863 functions/tools.php:1938
 msgid "draft"
 msgstr "brouillon"
 
-#: functions/tools.php:1867
+#: functions/tools.php:1868
 msgid "done"
 msgstr "terminé"
 
-#: functions/tools.php:1870
+#: functions/tools.php:1871
 msgid "to do"
 msgstr "à faire"
 
-#: functions/tools.php:1875 functions/tools.php:1903
+#: functions/tools.php:1876 functions/tools.php:1904
 msgid "paid"
 msgstr "payé"
 
-#: functions/tools.php:1878
+#: functions/tools.php:1879
 msgid "submitted"
 msgstr "soumis"
 
-#: functions/tools.php:1883
+#: functions/tools.php:1884
 msgid "recruited"
 msgstr "recruté"
 
-#: functions/tools.php:1889 functions/tools.php:1897 functions/tools.php:1932
-#: functions/tools.php:1940
+#: functions/tools.php:1890 functions/tools.php:1898 functions/tools.php:1933
+#: functions/tools.php:1941
 msgid "canceled"
 msgstr "annulée"
 
-#: functions/tools.php:1900
+#: functions/tools.php:1901
 msgid "approved"
 msgstr "approuvé"
 
-#: functions/tools.php:1906
+#: functions/tools.php:1907
 msgid "refused"
 msgstr "refusé"
 
-#: functions/tools.php:1911
+#: functions/tools.php:1912
 msgid "unread"
 msgstr "non lu"
 
-#: functions/tools.php:1914
+#: functions/tools.php:1915
 msgid "read"
 msgstr "lu"
 
-#: functions/tools.php:1917
+#: functions/tools.php:1918
 msgid "assigned"
 msgstr "attribué"
 
-#: functions/tools.php:1920
+#: functions/tools.php:1921
 msgid "answered"
 msgstr "répondu"
 
-#: functions/tools.php:1923
+#: functions/tools.php:1924
 msgid "progress"
 msgstr "en cours"
 
-#: functions/tools.php:1926
+#: functions/tools.php:1927
 msgid "waiting"
 msgstr "en attente"
 
-#: functions/tools.php:1969
+#: functions/tools.php:1970
 msgid "Congratulations!"
 msgstr "Félicitations!"
 
-#: functions/tools.php:1972
+#: functions/tools.php:1973
 msgid "Be carefull"
 msgstr "Attention"
 
-#: functions/tools.php:1975
+#: functions/tools.php:1976
 msgid "Informations"
 msgstr "Informations"
 
-#: functions/tools.php:1978
+#: functions/tools.php:1979
 msgid "Oops"
 msgstr "Oups"
 
-#: functions/tools.php:2062
+#: functions/tools.php:2063
 msgid "Finalize the order"
 msgstr "Finaliser la commande"
 
-#: functions/tools.php:2168
+#: functions/tools.php:2169
 msgid "Shipping informations"
 msgstr "Informations sur l'expédition"
 
-#: functions/tools.php:2171
+#: functions/tools.php:2172
 msgid ""
 "Sorry, this product is no longer available. Please, delete it to finalize "
 "your order"
@@ -2786,7 +2786,7 @@ msgstr ""
 "Désolé, ce produit n’est plus disponible. S’il vous plaît, supprimez-le pour "
 "finaliser votre commande"
 
-#: functions/tools.php:2173
+#: functions/tools.php:2174
 msgid ""
 "Sorry, this product is not available with this quantity. Please, change it "
 "to finalize your order"
@@ -2794,157 +2794,157 @@ msgstr ""
 "Désolé, ce produit n’est pas disponible avec cette quantité. S’il vous "
 "plaît, le changer pour finaliser votre commande"
 
-#: functions/tools.php:2200
+#: functions/tools.php:2201
 msgid "Total"
 msgstr "Total"
 
-#: functions/tools.php:2201
+#: functions/tools.php:2202
 msgid "of which VAT"
 msgstr "dont TVA"
 
-#: functions/tools.php:2204
+#: functions/tools.php:2205
 msgid "Your basket is empty"
 msgstr "Votre panier est vide"
 
-#: functions/tools.php:2206
+#: functions/tools.php:2207
 msgid "If you already have an account,"
 msgstr "Si vous disposez déjà d'un compte,"
 
-#: functions/tools.php:2207
+#: functions/tools.php:2208
 msgid "sign in"
 msgstr "se connecter"
 
-#: functions/tools.php:2208
+#: functions/tools.php:2209
 msgid "to see your basket."
 msgstr "pour voir votre panier."
 
-#: functions/tools.php:2224
+#: functions/tools.php:2225
 msgid "years"
 msgstr "ans"
 
-#: functions/tools.php:2225
+#: functions/tools.php:2226
 msgid "months"
 msgstr "mois"
 
-#: functions/tools.php:2226
+#: functions/tools.php:2227
 msgid "weeks"
 msgstr "semaines"
 
-#: functions/tools.php:2227
+#: functions/tools.php:2228
 msgid "days"
 msgstr "jours"
 
-#: functions/tools.php:2228
+#: functions/tools.php:2229
 msgid "hours"
 msgstr "heures"
 
-#: functions/tools.php:2229
+#: functions/tools.php:2230
 msgid "minutes"
 msgstr "minutes"
 
-#: functions/tools.php:2231
+#: functions/tools.php:2232
 msgid "year"
 msgstr "an"
 
-#: functions/tools.php:2232
+#: functions/tools.php:2233
 msgid "month"
 msgstr "mois"
 
-#: functions/tools.php:2233
+#: functions/tools.php:2234
 msgid "week"
 msgstr "semaine"
 
-#: functions/tools.php:2234
+#: functions/tools.php:2235
 msgid "day"
 msgstr "jour"
 
-#: functions/tools.php:2235
+#: functions/tools.php:2236
 msgid "hour"
 msgstr "heure"
 
-#: functions/tools.php:2236
+#: functions/tools.php:2237
 msgid "minute"
 msgstr "minute"
 
-#: functions/tools.php:2252 functions/tools.php:2255 functions/tools.php:2258
+#: functions/tools.php:2253 functions/tools.php:2256 functions/tools.php:2259
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s jour"
 msgstr[1] "%s jours"
 
-#: functions/tools.php:2253
+#: functions/tools.php:2254
 msgid "end of month"
 msgstr "fin de mois"
 
-#: functions/tools.php:2256
+#: functions/tools.php:2257
 #, php-format
 msgid "the %s of month"
 msgstr "le %s du mois"
 
-#: functions/tools.php:2272
+#: functions/tools.php:2273
 msgid "Transporter by default"
 msgstr "Transporteur par défaut"
 
-#: functions/tools.php:2394
+#: functions/tools.php:2395
 msgid "Choose payment method"
 msgstr "Choisir un moyen de paiement"
 
-#: functions/tools.php:2472
+#: functions/tools.php:2473
 msgid "Debtor"
 msgstr "Débiteur"
 
-#: functions/tools.php:2473
+#: functions/tools.php:2474
 msgid "Holder:"
 msgstr "Titulaire:"
 
-#: functions/tools.php:2475
+#: functions/tools.php:2476
 msgid "Creation:"
 msgstr "Création:"
 
-#: functions/tools.php:2485
+#: functions/tools.php:2486
 msgid "Mandate"
 msgstr "Mandat"
 
-#: functions/tools.php:2486
+#: functions/tools.php:2487
 msgid "Reference:"
 msgstr "Référence:"
 
-#: functions/tools.php:2490
+#: functions/tools.php:2491
 msgid "Type:"
 msgstr "Type:"
 
-#: functions/tools.php:2492
+#: functions/tools.php:2493
 msgid "Recurring"
 msgstr "Récurrent"
 
-#: functions/tools.php:2494
+#: functions/tools.php:2495
 msgid "Unique"
 msgstr "Unique"
 
-#: functions/tools.php:2504 functions/tools.php:3153 functions/tools.php:3187
+#: functions/tools.php:2505 functions/tools.php:3154 functions/tools.php:3188
 msgid "immediately"
 msgstr "immédiatement"
 
-#: functions/tools.php:2510 functions/tools.php:2512 functions/tools.php:2514
-#: functions/tools.php:2736 functions/tools.php:2939 functions/tools.php:3107
-#: functions/tools.php:3158 functions/tools.php:3192
+#: functions/tools.php:2511 functions/tools.php:2513 functions/tools.php:2515
+#: functions/tools.php:2737 functions/tools.php:2940 functions/tools.php:3108
+#: functions/tools.php:3159 functions/tools.php:3193
 msgid "I order"
 msgstr "Je commande"
 
-#: functions/tools.php:2520
+#: functions/tools.php:2521
 msgid "Favourite"
 msgstr "Favori"
 
-#: functions/tools.php:2536
+#: functions/tools.php:2537
 msgid "Pay by bank card"
 msgstr "Payer par carte bancaire"
 
-#: functions/tools.php:2538
+#: functions/tools.php:2539
 msgid "Add a bank card"
 msgstr "Ajouter une carte bancaire"
 
-#: functions/tools.php:2542 functions/tools.php:2756
+#: functions/tools.php:2543 functions/tools.php:2757
 msgid ""
 "You have reached limit of payment methods. Please delete a payment method "
 "for add a new one."
@@ -2952,31 +2952,31 @@ msgstr ""
 "Vous avez atteint la limite de modes de paiement. Veuillez supprimer un mode "
 "de paiement pour en ajouter un nouveau."
 
-#: functions/tools.php:2545 functions/tools.php:2759 functions/tools.php:2955
+#: functions/tools.php:2546 functions/tools.php:2760 functions/tools.php:2956
 msgid "Stripe's in sandbox mode"
 msgstr "Stripe est en mode bac à sable"
 
-#: functions/tools.php:2545
+#: functions/tools.php:2546
 msgid "Link to test card numbers"
 msgstr "Lien pour tester les numéros de carte"
 
-#: functions/tools.php:2547
+#: functions/tools.php:2548
 msgid "Full name on the card"
 msgstr "Nom complet sur la carte"
 
-#: functions/tools.php:2552
+#: functions/tools.php:2553
 msgid "Not save"
 msgstr "Pas d'enregistrement"
 
-#: functions/tools.php:2561
+#: functions/tools.php:2562
 msgid "Save"
 msgstr "Enregistrer"
 
-#: functions/tools.php:2567
+#: functions/tools.php:2568
 msgid "Save as favourite"
 msgstr "Enregistrer comme favori"
 
-#: functions/tools.php:2570
+#: functions/tools.php:2571
 #, php-format
 msgid ""
 "By providing your card and confirming this form, you are authorizing %s and "
@@ -2995,27 +2995,27 @@ msgstr ""
 "conditions de votre accord avec elle. Un remboursement doit être demandé "
 "dans les 90 jours à compter de la date à laquelle votre carte a été débitée."
 
-#: functions/tools.php:2738 functions/tools.php:2941
+#: functions/tools.php:2739 functions/tools.php:2942
 msgid "Add"
 msgstr "Ajouter"
 
-#: functions/tools.php:2750
+#: functions/tools.php:2751
 msgid "Pay by SEPA bank debit"
 msgstr "Paiement par débit bancaire SEPA"
 
-#: functions/tools.php:2752
+#: functions/tools.php:2753
 msgid "Add a SEPA bank account"
 msgstr "Ajouter un compte bancaire SEPA"
 
-#: functions/tools.php:2759
+#: functions/tools.php:2760
 msgid "Link to test SEPA account numbers"
 msgstr "Lien pour tester les numéros de compte SEPA"
 
-#: functions/tools.php:2761
+#: functions/tools.php:2762
 msgid "Full name of the owner"
 msgstr "Nom complet du propriétaire"
 
-#: functions/tools.php:2766 functions/tools.php:2959
+#: functions/tools.php:2767 functions/tools.php:2960
 #, php-format
 msgid ""
 "By providing your IBAN and confirming this form, you are authorizing %s and "
@@ -3033,19 +3033,19 @@ msgstr ""
 "elle. Un remboursement doit être demandé dans les 8 semaines à partir de la "
 "date à laquelle votre compte a été débité."
 
-#: functions/tools.php:2952
+#: functions/tools.php:2953
 msgid "Buy now or pay later with Klarna"
 msgstr "Acheter maintenant ou payer plus tard avec Klarna"
 
-#: functions/tools.php:2955
+#: functions/tools.php:2956
 msgid "Link to test Klarna"
 msgstr "Lien pour tester Klarna"
 
-#: functions/tools.php:3120
+#: functions/tools.php:3121
 msgid "Pay by bank transfert"
 msgstr "Payer par virement bancaire"
 
-#: functions/tools.php:3126
+#: functions/tools.php:3127
 #, php-format
 msgid ""
 "Please send your bank transfert in the amount of <b>%1$s</b> at the "
@@ -3054,15 +3054,15 @@ msgstr ""
 "Veuillez envoyer votre virement bancaire au montant de <b>%1$s</b> au compte "
 "suivant:"
 
-#: functions/tools.php:3128
+#: functions/tools.php:3129
 msgid "Please send your bank transfert at the following account:"
 msgstr "Veuillez envoyer votre virement au compte suivant :"
 
-#: functions/tools.php:3168
+#: functions/tools.php:3169
 msgid "Pay by bank check"
 msgstr "Payer par chèque bancaire"
 
-#: functions/tools.php:3173
+#: functions/tools.php:3174
 #, php-format
 msgid ""
 "Please send your money check in the amount of <b>%1$s</b> to <b>%2$s</b> at "
@@ -3071,70 +3071,70 @@ msgstr ""
 "Veuillez envoyer votre chèque d'un montant de <b>%1$s</b> à <b>%2$s</b> à "
 "l’adresse suivante:"
 
-#: functions/tools.php:3175
+#: functions/tools.php:3176
 #, php-format
 msgid "Please send your money check to <b>%s</b> at the following address:"
 msgstr ""
 "Veuillez envoyer votre chèque à l'ordre de <b>%s</b> à l’adresse suivante:"
 
-#: functions/tools.php:3199
+#: functions/tools.php:3200
 msgid "Pay at front desk"
 msgstr "Payer à la réception"
 
-#: functions/tools.php:3411
+#: functions/tools.php:3412
 msgid "Select your request:"
 msgstr "Sélectionnez votre demande :"
 
-#: functions/tools.php:3412
+#: functions/tools.php:3413
 msgid "Export Personal Data"
 msgstr "Exporter vos données personnelles"
 
-#: functions/tools.php:3413
+#: functions/tools.php:3414
 msgid "Remove Personal Data"
 msgstr "Supprimer vos données personnelles"
 
-#: functions/tools.php:3415
+#: functions/tools.php:3416
 msgid "Human verification:"
 msgstr "Vérification humaine :"
 
-#: functions/tools.php:3416
+#: functions/tools.php:3417
 msgid "Send Request"
 msgstr "Envoyer la demande"
 
-#: functions/tools.php:3447
+#: functions/tools.php:3448
 msgid "Export your data"
 msgstr "Exportez vos données"
 
-#: functions/tools.php:3447
+#: functions/tools.php:3448
 msgid "You will receive an email with a secure link to your data"
 msgstr "Vous recevrez un e-mail avec un lien sécurisé vers vos données"
 
-#: functions/tools.php:3457
+#: functions/tools.php:3458
 msgid "Erase your data"
 msgstr "Effacer vos données"
 
-#: functions/tools.php:3457
+#: functions/tools.php:3458
 msgid "You will receive an email with a secure link to confirm the deletion"
 msgstr ""
 "Vous recevrez un e-mail avec un lien sécurisé pour confirmer la suppression"
 
-#: functions/tools.php:3468
+#: functions/tools.php:3469
 msgid "Delete your account"
 msgstr "Supprimer votre compte"
 
-#: functions/tools.php:3468
+#: functions/tools.php:3469
 msgid "Soon, you will be able to delete your account"
 msgstr "Bientôt, vous pourrez supprimer votre compte"
 
-#: functions/tools.php:3490
+#: functions/tools.php:3491
 msgid "Validate the request"
 msgstr "Valider la demande"
 
-#: functions/tools.php:3498
+#: functions/tools.php:3499
 msgid "This plugin requires WordPress 4.9.6."
 msgstr "Ce plugin nécessite WordPress 4.9.6."
 
-#: functions/tools.php:3593
+#: functions/tools.php:3594
 msgid "Shopping cart"
 msgstr "Panier"
 
