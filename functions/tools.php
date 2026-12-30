@@ -244,7 +244,7 @@ global $post;
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
       <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
       </div>
-      <div class="card-footer">2 days ago</div>
+      <div class="card-footer card text-start">2 days ago</div>
     </div>';
   } elseif ( (is_singular( 'post' ) || is_singular( 'page' ) ) && in_the_loop() && is_main_query() && !empty($dropdown_value) && $dropdown_value == 'member' ) {
     $custom_field_value = get_post_meta( $post->ID, '_doliproduct_productid', true );
@@ -264,7 +264,7 @@ global $post;
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
       <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
       </div>
-      <div class="card-footer">2 days ago</div>
+      <div class="card-footer card text-start">2 days ago</div>
     </div>';
     return $content;
   } else {
