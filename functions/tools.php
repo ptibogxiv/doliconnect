@@ -246,6 +246,7 @@ global $post;
       </div>
       <div class="card-footer text-start">2 days ago</div>
     </div>';
+    return $content;
   } elseif ( (is_singular( 'post' ) || is_singular( 'page' ) ) && in_the_loop() && is_main_query() && !empty($dropdown_value) && $dropdown_value == 'member' ) {
     $custom_field_value = get_post_meta( $post->ID, '_doliproduct_productid', true );
     $content = '<p class="card-text placeholder-pulse">
