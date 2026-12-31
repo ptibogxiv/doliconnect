@@ -773,6 +773,7 @@ if (is_plugin_active( 'doliconnect-classifieds/doliconnect-classifieds.php' ) ) 
            wp_dropdown_pages($args); ?></td>
             </tr>
 <?php } ?> 
+        <?php if ( is_multisite() ) { ?>
             <tr><?php $cronjob = ! empty( get_site_option( 'doliconnect_cronjob_multisite' ) ) ? get_site_option( 'doliconnect_cronjob_multisite' ) : get_option( 'doliconnect_cronjob' ); ?>
                 <th style="width:150px;"><label for="doliconnect_cronjob"><?php _e('Cronjobs', 'doliconnect') ?></label></th>
                 <td ><select name="doliconnect_cronjob" id="doliconnect_cronjob" <?php if ( ! empty( get_site_option( 'doliconnect_cronjob_multisite' ) ) ) { ?> disabled <?php } ?>>
@@ -782,6 +783,7 @@ if (is_plugin_active( 'doliconnect-classifieds/doliconnect-classifieds.php' ) ) 
                 </select>
                 </td>
             </tr>
+        <?php } ?>
         <tr>
             <th style="width:100px;"><label for="doliconnect_sociallogin">Social login</label></th>
             <td><input name="doliconnect_facebook" type="checkbox" id="doliconnect_facebook" value="1" <?php checked('1', get_option('doliconnect_facebook')); ?> /> Facebook<br>
