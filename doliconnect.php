@@ -108,29 +108,38 @@ function doliconnect_plugin_row_meta( $links, $file ) {
 }
 
 // ********************************************************
-
 function doliconnecturl($page) {
-    if (empty($page)) {
+    $post_id = doliconnectid($page);
+    if (empty($post_id)) {
         return null;
-    } elseif ( function_exists('pll_get_post') ) { 
-        return esc_url(get_permalink(pll_get_post(get_option($page))));
-    } elseif ( function_exists('wpml_object_id') ) {
-        return esc_url(get_permalink(apply_filters( 'wpml_object_id', get_option($page), 'page', true)));
-    } else {
-        return esc_url(get_permalink(get_option($page)));
-    }  
+    }
+
+    $url = get_permalink($post_id);
+    return !empty($url) ? esc_url($url) : null;
 }
 
 function doliconnectid($page) {
     if (empty($page)) {
         return null;
-    } elseif (function_exists('pll_get_post')) { 
-        return pll_get_post(get_option($page));
-    } elseif ( function_exists('wpml_object_id') ) {
-        return apply_filters( 'wpml_object_id', get_option($page), 'page', true);
+    }
+
+    $post_id = absint(get_option($page));
+    if ($post_id < 1) {
+        return null;
+    }
+
+    if (function_exists('pll_get_post')) {
+        $translated_id = pll_get_post($post_id);
+    } elseif (function_exists('wpml_object_id')) {
+        $translated_id = wpml_object_id($post_id, 'page', true);
+    } elseif (has_filter('wpml_object_id')) {
+        $translated_id = apply_filters('wpml_object_id', $post_id, 'page', true);
     } else {
-        return get_option($page);
-    }  
+        $translated_id = $post_id;
+    }
+
+    $translated_id = absint($translated_id);
+    return $translated_id > 0 ? $translated_id : $post_id;
 }
 // ********************************************************
 add_action('init', 'app_output_buffer');
