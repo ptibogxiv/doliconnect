@@ -78,22 +78,21 @@ function doliproduct_update_action($post_ID, $post, $update) {
     }
 
     // Only run on updates, not on first creation
-    if ($update) {
-        // Your custom logic here
-        error_log("doliproduct Type '{$post->post_type}' with ID {$post_ID} was updated.");
+  if ($update) {
+    // Your custom logic here
+    error_log("doliproduct Type '{$post->post_type}' with ID {$post_ID} was updated.");
         
-        // Example: Send an email
-        update_post_meta($post_ID, 'doliproduct_productid', sanitize_text_field($_POST['doliproduct_productid']));
+    // Example: Send an email
+    update_post_meta($post_ID, 'doliproduct_productid', sanitize_text_field($_POST['doliproduct_productid']));
     
-        $uln = [
-          'label' => $post->post_title,
-          'description' => $post->post_content,
-          'url' => $post->guid,
-          //'array_options' => $array_options
-	      ];                  
-        $updateproduct = callDoliApi("PUT", "/products/".sanitize_text_field($_POST['doliproduct_productid']), $uln, 0);
-        
-    }
+    $uln = [
+      'label' => $post->post_title,
+      'description' => $post->post_content,
+      'url' => $post->guid,
+      //'array_options' => $array_options
+	    ];                  
+    $updateproduct = callDoliApi("PUT", "/products/".sanitize_text_field($_POST['doliproduct_productid']), $uln, 0);  
+  }
 }
 
   add_action( 'init', 'doliproduct_taxonomies', 0 );  
