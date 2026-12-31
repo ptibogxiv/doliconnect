@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Doliconnect\n"
-"POT-Creation-Date: 2026-12-30 20:17+0100\n"
-"PO-Revision-Date: 2026-12-30 20:17+0100\n"
+"POT-Creation-Date: 2026-12-31 23:56+0100\n"
+"PO-Revision-Date: 2026-12-31 23:56+0100\n"
 "Last-Translator: \n"
 "Language-Team: www.ptibogxiv.net\n"
 "Language: fr_FR\n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Settings"
 msgstr "Réglages"
 
-#: admin/admin.php:38 admin/admin.php:39 admin/admin.php:250
+#: admin/admin.php:38 admin/admin.php:39 admin/admin.php:253
 msgid "Sync with Dolibarr"
 msgstr "Synchronisation avec Dolibarr"
 
@@ -63,7 +63,7 @@ msgstr "Assistance"
 msgid "Management"
 msgstr "Direction"
 
-#: admin/admin.php:74 admin/admin.php:386
+#: admin/admin.php:74 admin/admin.php:394
 msgid "Doliconnect settings"
 msgstr "Paramètres de Doliconnect"
 
@@ -79,37 +79,45 @@ msgstr "Il y a"
 msgid "total users"
 msgstr "nombre total d'utilisateurs"
 
-#: admin/admin.php:166
+#: admin/admin.php:169
 msgid "Admin settings saved."
 msgstr "Les paramètres d'administration ont été enregistrés."
 
-#: admin/admin.php:200
+#: admin/admin.php:203
 msgid "admin"
 msgstr "admin"
 
-#: admin/admin.php:210
+#: admin/admin.php:213
 msgid "editeur"
 msgstr "éditeur"
 
-#: admin/admin.php:224
+#: admin/admin.php:227
 msgid "no one"
 msgstr "personne"
 
-#: admin/admin.php:236
+#: admin/admin.php:239
 msgid "Fonction"
 msgstr "Fonction"
 
-#: admin/admin.php:237
+#: admin/admin.php:240
 msgid "Email de fonction"
 msgstr "Adresse e-mail professionnelle"
 
-#: admin/admin.php:240
+#: admin/admin.php:243
 msgid "Mettre à jour"
 msgstr "Mettre à jour"
 
-#: admin/admin.php:284 admin/admin.php:467
+#: admin/admin.php:268
+msgid "The Dolibarr URL is invalid."
+msgstr "L'URL Dolibarr n'est pas valide."
+
+#: admin/admin.php:289 admin/admin.php:494
 msgid "Settings saved."
 msgstr "Les paramètres ont été enregistrés."
+
+#: admin/admin.php:298
+msgid "unknown"
+msgstr "inconnu"
 
 #: admin/admin.php:312
 msgid "Status Dolibarr"
@@ -119,39 +127,43 @@ msgstr "État Dolibarr"
 msgid "Personalize entity"
 msgstr "Personnaliser l’entité"
 
-#: admin/admin.php:328 admin/admin.php:742
+#: admin/admin.php:328 admin/admin.php:778
 msgid "Cronjobs"
 msgstr "Tâches planifiées Cron"
 
-#: admin/admin.php:330
+#: admin/admin.php:331
 msgid "By blog"
 msgstr "Par blog"
 
-#: admin/admin.php:331 admin/admin.php:745
+#: admin/admin.php:333 admin/admin.php:781
 msgid "Soft refresh"
 msgstr "Actualisation douce"
 
-#: admin/admin.php:332 admin/admin.php:746
+#: admin/admin.php:334 admin/admin.php:782
 msgid "Full refresh"
 msgstr "Actualisation complète"
 
-#: admin/admin.php:355
+#: admin/admin.php:351
+msgid "You do not have permission to access this page."
+msgstr "Vous n’avez pas la permission d'accéder à cette page."
+
+#: admin/admin.php:363
 msgid "Settings of Doliconnect"
 msgstr "Paramètres de Doliconnect"
 
-#: admin/admin.php:474
+#: admin/admin.php:501
 msgid "Beta mode"
 msgstr "Mode bêta"
 
-#: admin/admin.php:475
+#: admin/admin.php:502
 msgid "Active beta functions, can be unstable"
 msgstr "Fonctions bêta actives, peut être instable"
 
-#: admin/admin.php:478
+#: admin/admin.php:505
 msgid "Restricted mode"
 msgstr "Mode restreint"
 
-#: admin/admin.php:479
+#: admin/admin.php:506
 msgid ""
 "Roles to be assigned for existing users. If none, the connection will not be "
 "allowed."
@@ -159,140 +171,140 @@ msgstr ""
 "Rôles à attribuer aux utilisateurs existants. Si aucun, la connexion ne sera "
 "pas autorisée."
 
-#: admin/admin.php:481 admin/admin.php:593
+#: admin/admin.php:508 admin/admin.php:628
 msgid "None"
 msgstr "Aucun"
 
-#: admin/admin.php:499
+#: admin/admin.php:526
 msgid "Dolibarr's entity"
 msgstr "Entité de Dolibarr"
 
-#: admin/admin.php:521
+#: admin/admin.php:551
 msgid "Anyone can register"
 msgstr "Tout le monde peut enregistrer"
 
-#: admin/admin.php:522
+#: admin/admin.php:552
 msgid "Existing Customer/Supplier on Dolibarr can register"
 msgstr "Le client/fournisseur existant sur Dolibarr peut s’inscrire"
 
-#: admin/admin.php:525
+#: admin/admin.php:555
 msgid "B2B mode"
 msgstr "Mode B2B"
 
-#: admin/admin.php:526
+#: admin/admin.php:556
 msgid "Display all prices excluding VAT"
 msgstr "Afficher tous les prix hors TVA"
 
-#: admin/admin.php:529
+#: admin/admin.php:559
 msgid "Enable displaying invoices in menu"
 msgstr "Activer l’affichage des factures dans le menu"
 
-#: admin/admin.php:533
+#: admin/admin.php:563
 msgid "Personnal / Enterprise mode"
 msgstr "Mode particulier / Entreprise"
 
-#: admin/admin.php:535 admin/admin.php:557 admin/admin.php:578
-#: admin/admin.php:590 admin/admin.php:596 admin/admin.php:600
-#: admin/admin.php:633
+#: admin/admin.php:565 admin/admin.php:592 admin/admin.php:613
+#: admin/admin.php:625 admin/admin.php:631 admin/admin.php:635
+#: admin/admin.php:668
 msgid "by default"
 msgstr "par défaut"
 
-#: admin/admin.php:542
+#: admin/admin.php:572
 msgid "Kiosk mode"
 msgstr "Mode kiosque"
 
-#: admin/admin.php:543
+#: admin/admin.php:578
 msgid "IP address"
 msgstr "Adresse IP"
 
-#: admin/admin.php:543
+#: admin/admin.php:578
 msgid "one IP per line without space or comma"
 msgstr "une adresse IP par ligne sans espace ni virgule"
 
-#: admin/admin.php:550 admin/admin.php:570 admin/admin.php:613
-#: admin/admin.php:626 admin/admin.php:644 admin/admin.php:657
-#: admin/admin.php:670 admin/admin.php:684 admin/admin.php:696
-#: admin/admin.php:708 admin/admin.php:720 admin/admin.php:733
+#: admin/admin.php:585 admin/admin.php:605 admin/admin.php:648
+#: admin/admin.php:661 admin/admin.php:679 admin/admin.php:692
+#: admin/admin.php:705 admin/admin.php:719 admin/admin.php:731
+#: admin/admin.php:743 admin/admin.php:755 admin/admin.php:768
 #: dashboard/dashboard.php:1809 dashboard/dashboard.php:1828
 #: dashboard/dashboard.php:1848 dashboard/dashboard.php:1866
 #: dashboard/templates.php:488 dashboard/templates.php:744
-#: functions/tools.php:753 functions/tools.php:1155 functions/tools.php:1269
+#: functions/tools.php:763 functions/tools.php:1155 functions/tools.php:1269
 msgid "- Select -"
 msgstr "- Sélectionner -"
 
-#: admin/admin.php:557 functions/tools.php:1086 functions/tools.php:1135
+#: admin/admin.php:592 functions/tools.php:1086 functions/tools.php:1135
 msgid "Customer"
 msgstr "Client"
 
-#: admin/admin.php:558 functions/tools.php:1090
+#: admin/admin.php:593 functions/tools.php:1090
 msgid "Prospect"
 msgstr "Prospect"
 
-#: admin/admin.php:559 functions/tools.php:1094
+#: admin/admin.php:594 functions/tools.php:1094
 msgid "Customer and Prospect"
 msgstr "Client et prospect"
 
-#: admin/admin.php:561
+#: admin/admin.php:596
 msgid "Message on login page"
 msgstr "Message sur la page de connexion"
 
-#: admin/admin.php:587
+#: admin/admin.php:622
 msgid "choices of the amount of product"
 msgstr "choix de la quantité de produit"
 
-#: admin/admin.php:590
+#: admin/admin.php:625
 msgid "Last month"
 msgstr "Dernier mois"
 
-#: admin/admin.php:591
+#: admin/admin.php:626
 msgid "Last week"
 msgstr "Dernière semaine"
 
-#: admin/admin.php:592
+#: admin/admin.php:627
 msgid "Last day"
 msgstr "Dernier jour"
 
-#: admin/admin.php:594
+#: admin/admin.php:629
 msgid "Duration of new product"
 msgstr "Durée du nouveau produit"
 
-#: admin/admin.php:596 admin/admin.php:633
+#: admin/admin.php:631 admin/admin.php:668
 msgid "List"
 msgstr "Liste"
 
-#: admin/admin.php:597 admin/admin.php:634
+#: admin/admin.php:632 admin/admin.php:669
 msgid "Grid"
 msgstr "Grille"
 
-#: admin/admin.php:600
+#: admin/admin.php:635
 msgid "Everybody"
 msgstr "Tout le monde"
 
-#: admin/admin.php:601
+#: admin/admin.php:636
 msgid "Only for customer"
 msgstr "Uniquement pour client"
 
-#: admin/admin.php:602
+#: admin/admin.php:637
 msgid "Only for Prospect"
 msgstr "Uniquement pour prospect"
 
-#: admin/admin.php:603
+#: admin/admin.php:638
 msgid "Customer or Prospect"
 msgstr "Client ou prospect"
 
-#: admin/admin.php:662
+#: admin/admin.php:697
 msgid "(Display your knowledge base)"
 msgstr "(Afficher votre base de connaissances)"
 
-#: admin/admin.php:701
+#: admin/admin.php:736
 msgid "(set your default wordpress legacy page)"
 msgstr "(Définir votre page de confidentialité wordpress par défaut)"
 
-#: admin/admin.php:713
+#: admin/admin.php:748
 msgid "(Terms of service)"
 msgstr "(Conditions de service)"
 
-#: admin/admin.php:744
+#: admin/admin.php:780
 msgid "Disabled"
 msgstr "Désactivé"
 
@@ -594,7 +606,7 @@ msgstr "Proposition %s"
 #: dashboard/dashboard.php:1800 dashboard/templates.php:220
 #: dashboard/templates.php:732 dashboard/templates.php:736
 #: dashboard/templates.php:740 dashboard/templates.php:1447
-#: functions/product.php:1247
+#: functions/product.php:1250
 msgid "Back"
 msgstr "Retour"
 
@@ -1060,7 +1072,7 @@ msgstr "Activé"
 msgid "Primary"
 msgstr "Principal"
 
-#: dashboard/dashboard.php:1993 functions/product.php:1295
+#: dashboard/dashboard.php:1993 functions/product.php:1298
 msgid "Description"
 msgstr "Description"
 
@@ -1069,7 +1081,7 @@ msgid "Privacy"
 msgstr "Confidentialité"
 
 #: dashboard/templates.php:26 dashboard/templates.php:782
-#: functions/product.php:1349
+#: functions/product.php:1352
 msgid "Return"
 msgstr "Retour"
 
@@ -1367,7 +1379,7 @@ msgstr ""
 msgid "Continue shopping"
 msgstr "Continuer vos achats"
 
-#: dashboard/templates.php:1118 functions/product.php:937
+#: dashboard/templates.php:1118 functions/product.php:940
 #: functions/tools.php:2063
 msgid "Empty the basket"
 msgstr "Vider le panier"
@@ -1403,7 +1415,7 @@ msgstr "Docs"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: doliconnect.php:455
+#: doliconnect.php:470
 msgid "Every 15 minutes"
 msgstr "Toutes les 15 minutes"
 
@@ -1745,7 +1757,7 @@ msgid "Related products"
 msgstr "Produits associés"
 
 #: functions/data-request.php:886 functions/data-request.php:914
-#: functions/product.php:929
+#: functions/product.php:932
 msgid "Close"
 msgstr "Fermer"
 
@@ -1817,7 +1829,7 @@ msgstr "Mot de passe"
 msgid "Remember me"
 msgstr "Se souvenir de moi"
 
-#: functions/data-request.php:1191 functions/product.php:907
+#: functions/data-request.php:1191 functions/product.php:910
 msgid "Sign in"
 msgstr "Connexion"
 
@@ -2025,52 +2037,52 @@ msgstr "Liste des recettes"
 msgid "Item custom post type."
 msgstr "Type de publication personnalisé."
 
-#: functions/product.php:101
+#: functions/product.php:100
 msgid "category"
 msgstr "catégorie"
 
-#: functions/product.php:107
+#: functions/product.php:106
 msgid "Categories of items"
 msgstr "Catégories d'articles"
 
-#: functions/product.php:108
+#: functions/product.php:107
 msgid "Categories of items for Dolibarr"
 msgstr "Catégories d'articles pour Dolibarr"
 
-#: functions/product.php:126
+#: functions/product.php:125
 msgid "Category ID"
 msgstr "ID de catégorie"
 
-#: functions/product.php:130
+#: functions/product.php:129
 msgid "Enter a custom value for this category."
 msgstr "Entrez une valeur personnalisée pour cette catégorie."
 
-#: functions/product.php:142
+#: functions/product.php:141
 msgid "N° of item"
 msgstr "Numéro d'article"
 
-#: functions/product.php:154
+#: functions/product.php:153
 msgid "Enter value:"
 msgstr "Entrez la valeur :"
 
-#: functions/product.php:453
+#: functions/product.php:452
 msgid "Free"
 msgstr "Offert"
 
-#: functions/product.php:493
+#: functions/product.php:496
 msgid "Shipping"
 msgstr "Expédition"
 
-#: functions/product.php:582 functions/product.php:587
-#: functions/product.php:599 functions/product.php:601
+#: functions/product.php:585 functions/product.php:590
+#: functions/product.php:602 functions/product.php:604
 msgid "Available"
 msgstr "Disponible"
 
-#: functions/product.php:582
+#: functions/product.php:585
 msgid "This item is available and can be order"
 msgstr "Cet article est disponible et peut être commandé"
 
-#: functions/product.php:587
+#: functions/product.php:590
 msgid ""
 "This item is available and can be order but it can sometimes be briefly "
 "unavailable"
@@ -2078,22 +2090,22 @@ msgstr ""
 "Cet article est disponible et peut être commandé, mais il peut parfois être "
 "brièvement indisponible"
 
-#: functions/product.php:594
+#: functions/product.php:597
 msgid "Not available"
 msgstr "Non disponible"
 
-#: functions/product.php:594
+#: functions/product.php:597
 #, php-format
 msgid "This item is out of stock and can not be ordered or shipped. %s"
 msgstr ""
 "Cet article est en rupture de stock et ne peut pas être commandé ou expédié. "
 "%s"
 
-#: functions/product.php:597
+#: functions/product.php:600
 msgid "Available soon"
 msgstr "Disponible prochainement"
 
-#: functions/product.php:597
+#: functions/product.php:600
 #, php-format
 msgid ""
 "This item is not in stock but should be available soon within %s days. %s %s"
@@ -2101,11 +2113,11 @@ msgstr ""
 "Cet article n’est pas en stock, mais devrait être disponible prochainement "
 "sous %s jours. %s %s"
 
-#: functions/product.php:599
+#: functions/product.php:602
 msgid "Limited availability"
 msgstr "Disponibilité limitée"
 
-#: functions/product.php:599
+#: functions/product.php:602
 #, php-format
 msgid ""
 "This item is in stock and can be shipped immediately but only in limited "
@@ -2114,147 +2126,147 @@ msgstr ""
 "Cet article est en stock et peut être expédié immédiatement mais seulement "
 "en quantités limitées. %s"
 
-#: functions/product.php:601
+#: functions/product.php:604
 msgid "Available immediately"
 msgstr "Disponible immédiatement"
 
-#: functions/product.php:601
+#: functions/product.php:604
 #, php-format
 msgid "This item is in stock and can be shipped immediately. %s"
 msgstr "Cet article est en stock et peut être expédié immédiatement. %s"
 
-#: functions/product.php:675 functions/product.php:728
+#: functions/product.php:678 functions/product.php:731
 msgid "This item has been deleted to basket"
 msgstr "Cet article a été supprimé du panier"
 
-#: functions/product.php:714
+#: functions/product.php:717
 msgid "This item has been added to basket"
 msgstr "Cet article a été ajouté au panier"
 
-#: functions/product.php:764 functions/product.php:777
+#: functions/product.php:767 functions/product.php:780
 msgid "Quantities have been changed"
 msgstr "Les quantités ont été modifiées"
 
-#: functions/product.php:836
+#: functions/product.php:839
 msgid "Qty :"
 msgstr "Qté :"
 
-#: functions/product.php:856 functions/product.php:1323
+#: functions/product.php:859 functions/product.php:1326
 msgid "Item not in sale"
 msgstr "Article non en vente"
 
-#: functions/product.php:866
+#: functions/product.php:869
 msgid "Contact us"
 msgstr "Contactez-nous"
 
-#: functions/product.php:868
+#: functions/product.php:871
 msgid "Account closed"
 msgstr "Compte fermé"
 
-#: functions/product.php:870
+#: functions/product.php:873
 msgid "Only for our customers"
 msgstr "Uniquement pour nos clients"
 
-#: functions/product.php:872
+#: functions/product.php:875
 msgid "Please contact us"
 msgstr "Veuillez nous contacter"
 
-#: functions/product.php:875
+#: functions/product.php:878
 msgid "Linked item"
 msgstr "Produit lié"
 
-#: functions/product.php:877
+#: functions/product.php:880
 msgid "Unavailable"
 msgstr "Indisponible"
 
-#: functions/product.php:884
+#: functions/product.php:887
 msgid "Pay my subscription"
 msgstr "Payer mon adhésion"
 
-#: functions/product.php:886
+#: functions/product.php:889
 msgid "Subscribe"
 msgstr "Souscrire"
 
-#: functions/product.php:902
+#: functions/product.php:905
 #, php-format
 msgid "Sold by %s"
 msgstr "Vendu par %s"
 
-#: functions/product.php:928
+#: functions/product.php:931
 #, php-format
 msgid "My cart (%s item)"
 msgid_plural "My cart (%s items)"
 msgstr[0] "Mon panier (%s article)"
 msgstr[1] "Mon panier (%s articles)"
 
-#: functions/product.php:940
+#: functions/product.php:943
 #, php-format
 msgid " Order - %s"
 msgstr " Commander - %s"
 
-#: functions/product.php:972
+#: functions/product.php:975
 msgid "Displayed price is excluded VAT"
 msgstr "Le prix affiché ne comprend pas TVA"
 
-#: functions/product.php:972
+#: functions/product.php:975
 msgid "Displayed price is included VAT"
 msgstr "Le prix affiché comprend la TVA"
 
-#: functions/product.php:973
+#: functions/product.php:976
 #, php-format
 msgid "VAT rate of %s"
 msgstr "Taux de TVA de %s"
 
-#: functions/product.php:975
+#: functions/product.php:978
 #, php-format
 msgid "Initial sale price: %s"
 msgstr "Prix de vente initial : %s"
 
-#: functions/product.php:976
+#: functions/product.php:979
 #, php-format
 msgid "Your customer discount is %s percent"
 msgstr "Votre remise client est de %s pour cent"
 
-#: functions/product.php:978
+#: functions/product.php:981
 #, php-format
 msgid "Discounted price: %s"
 msgstr "Prix réduit : %s"
 
-#: functions/product.php:983
+#: functions/product.php:986
 msgid "About price"
 msgstr "A propos du prix"
 
-#: functions/product.php:996
+#: functions/product.php:999
 msgid "Novelty"
 msgstr "Nouveauté"
 
-#: functions/product.php:1156
+#: functions/product.php:1159
 msgid "Supplier:"
 msgid_plural "Supplier:"
 msgstr[0] "Fournisseur:"
 msgstr[1] "Fournisseurs:"
 
-#: functions/product.php:1215
+#: functions/product.php:1218
 msgid "Read more..."
 msgstr "Lire la suite…"
 
-#: functions/product.php:1227
+#: functions/product.php:1230
 msgid "Product not found"
 msgstr "Produit introuvable"
 
-#: functions/product.php:1278
+#: functions/product.php:1281
 msgid "Origin:"
 msgstr "Origine:"
 
-#: functions/product.php:1315
+#: functions/product.php:1318
 msgid "This item contains:"
 msgstr "Cet article contient :"
 
-#: functions/product.php:1332
+#: functions/product.php:1335
 msgid "Download documents"
 msgstr "Télécharger les documents"
 
-#: functions/product.php:1348
+#: functions/product.php:1351
 msgid "Oops! This item does not appear to exist"
 msgstr "Oups! Cet article ne semble pas exister"
 
@@ -2299,6 +2311,10 @@ msgstr "Accès pour les utilisateurs connectés"
 #: functions/tools.php:208 functions/tools.php:264
 msgid "Access for up-to-date members"
 msgstr "Accès réservé aux membres à jour de leur cotisation"
+
+#: functions/tools.php:245
+msgid "Login to view content"
+msgstr "Se connecter pour voir le contenu"
 
 #: functions/tools.php:303
 msgid "car"
@@ -2423,7 +2439,7 @@ msgstr "Votre mot de passe sera synchronisé avec votre compte Dolibarr"
 msgid "Password cannot be modified in demo mode"
 msgstr "Le mot de passe ne peut pas être modifié en mode démo"
 
-#: functions/tools.php:969 functions/tools.php:1632 functions/tools.php:1633
+#: functions/tools.php:963 functions/tools.php:1632 functions/tools.php:1633
 msgid "Confirm your password"
 msgstr "Confirmer votre mot de passe"
 
@@ -2447,14 +2463,14 @@ msgstr ""
 "moins 1 majuscule, 1 minuscule et 1 chiffre."
 
 #: functions/tools.php:996
-msgid "Enter new password"
-msgstr "Saisir un nouveau mot de passe"
-
-#: functions/tools.php:1002
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: functions/tools.php:1010
+#: functions/tools.php:996
+msgid "Enter new password"
+msgstr "Saisir un nouveau mot de passe"
+
+#: functions/tools.php:1004
 msgid "Confirm the password"
 msgstr "Confirmer le mot de passe"
 
