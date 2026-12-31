@@ -123,7 +123,7 @@ function doliconnect_admin_page() {
     $result = count_users();
     echo '<p>' . esc_html__( 'There are', 'doliconnect' ) . ' ' . absint( $result['total_users'] ) . ' ' . esc_html__( 'total users', 'doliconnect' ) . '</p>';
 
-    if ( isset( $_POST['doliboard'] ) ) {
+    if ( isset( $_POST['doliboard'] ) && is_array( $_POST['doliboard'] ) ) {
         check_admin_referer( 'doliconnect_admin_page_nonce', 'doliconnect_admin_page_nonce' );
 
         $doliboard = array_map( 'sanitize_text_field', wp_unslash( $_POST['doliboard'] ) );
@@ -159,7 +159,10 @@ function doliconnect_admin_page() {
 
             $email_key = 'doliboard_email_' . $position;
             if ( isset( $_POST[ $email_key ] ) ) {
-                update_option( $email_key, sanitize_text_field( wp_unslash( $_POST[ $email_key ] ) ) );
+                $email = sanitize_email( wp_unslash( $_POST[ $email_key ] ) );
+                if ( '' === $email || is_email( $email ) ) {
+                    update_option( $email_key, $email );
+                }
             }
         }
 
@@ -242,7 +245,7 @@ function doliconnect_admin_page() {
 }
 
 function doliconnect_network_page() {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! is_super_admin() ) {
         return;
     }
 
@@ -254,13 +257,15 @@ function doliconnect_network_page() {
 
         $dolibarr_public_url  = isset( $_POST['dolibarr_public_url'] ) ? esc_url_raw( wp_unslash( $_POST['dolibarr_public_url'] ) ) : '';
         $dolibarr_private_key = isset( $_POST['dolibarr_private_key'] ) ? sanitize_text_field( wp_unslash( $_POST['dolibarr_private_key'] ) ) : '';
-        $dolibarr_entity      = isset( $_POST['dolibarr_entity'] ) ? sanitize_text_field( wp_unslash( $_POST['dolibarr_entity'] ) ) : '';
-        $cronjob_multisite    = isset( $_POST['doliconnect_cronjob_multisite'] ) ? sanitize_text_field( wp_unslash( $_POST['doliconnect_cronjob_multisite'] ) ) : '';
+        $dolibarr_entity      = isset( $_POST['dolibarr_entity'] ) ? absint( wp_unslash( $_POST['dolibarr_entity'] ) ) : 0;
+        $cronjob_multisite    = isset( $_POST['doliconnect_cronjob_multisite'] ) ? sanitize_key( wp_unslash( $_POST['doliconnect_cronjob_multisite'] ) ) : '';
 
-        if ( '' !== $dolibarr_public_url ) {
+        if ( '' !== $dolibarr_public_url && wp_http_validate_url( $dolibarr_public_url ) ) {
             if ( ! add_site_option( 'dolibarr_public_url', $dolibarr_public_url ) ) {
                 update_site_option( 'dolibarr_public_url', $dolibarr_public_url );
             }
+        } elseif ( '' !== $dolibarr_public_url ) {
+            echo '<div id="message" class="notice notice-error"><p>' . esc_html__( 'The Dolibarr URL is invalid.', 'doliconnect' ) . '</p></div>';
         }
 
         if ( '' !== $dolibarr_private_key ) {
@@ -269,13 +274,13 @@ function doliconnect_network_page() {
             }
         }
 
-        if ( '' !== $dolibarr_entity ) {
+        if ( $dolibarr_entity > 0 ) {
             update_site_option( 'dolibarr_entity', $dolibarr_entity );
         } else {
             delete_site_option( 'dolibarr_entity' );
         }
 
-        if ( '' !== $cronjob_multisite ) {
+        if ( in_array( $cronjob_multisite, array( '0', '1', '2' ), true ) ) {
             update_site_option( 'doliconnect_cronjob_multisite', $cronjob_multisite );
         } else {
             delete_site_option( 'doliconnect_cronjob_multisite' );
@@ -288,14 +293,9 @@ function doliconnect_network_page() {
 <div class="inside">
 
 <?php
-$link='https://www.ptibogxiv.net/?update_action=get_metadata&slug=doliconnect&license='.get_site_option('license_key_doliconnect-pro');
-?> 
-
-<?php
 $dolibarr = callDoliApi("GET", "/status", null, -5 * MINUTE_IN_SECONDS);
 ?>
-
-    <p>Version Dolibarr <a href='https://sourceforge.net/projects/dolibarr/files/Dolibarr%20ERP-CRM/<?php echo constant("DOLIBARR_MINIMUM_VERSION"); ?>/' target='_blank'><?php echo constant("DOLIBARR_MINIMUM_VERSION"); ?></a> minimum - <a href='https://sourceforge.net/projects/dolibarr/files/Dolibarr%20ERP-CRM/<?php echo constant("DOLIBARR_LEGAL_VERSION"); ?>/' target='_blank'><?php echo constant("DOLIBARR_LEGAL_VERSION"); ?></a> recommandée - votre version est <?php echo $dolibarr->success->dolibarr_version; ?></p>
+    <p>Version Dolibarr <a href='https://sourceforge.net/projects/dolibarr/files/Dolibarr%20ERP-CRM/<?php echo constant("DOLIBARR_MINIMUM_VERSION"); ?>/' target='_blank'><?php echo esc_html( constant("DOLIBARR_MINIMUM_VERSION") ); ?></a> minimum - <a href='https://sourceforge.net/projects/dolibarr/files/Dolibarr%20ERP-CRM/<?php echo constant("DOLIBARR_LEGAL_VERSION"); ?>/' target='_blank'><?php echo esc_html( constant("DOLIBARR_LEGAL_VERSION") ); ?></a> recommandée - votre version est <?php echo isset( $dolibarr->success->dolibarr_version ) ? esc_html( $dolibarr->success->dolibarr_version ) : esc_html__( 'unknown', 'doliconnect' ); ?></p>
     <p>Doliconnector <?php echo constant("DOLIBARR_LEGAL_VERSION"); ?> minimum requis à <a href='https://github.com/ptibogxiv/doliconnector/releases' target='_blank'>télécharger ici</a> pour lier WordPress à Dolibarr</p>
     <form action="" method="post">
         <?php wp_nonce_field('doliconnect_network_page_nonce', 'doliconnect_network_page_nonce'); ?>
@@ -306,16 +306,16 @@ $dolibarr = callDoliApi("GET", "/status", null, -5 * MINUTE_IN_SECONDS);
             </tr>
             <tr>
                 <th style="width:150px;"><label for="dolibarr_private_key">DOLIBARR REST API USER KEY</label></th>
-                <td ><input class="regular-text" type="text" id="dolibarr_private_key" name="dolibarr_private_key"  value="<?php echo esc_attr(get_site_option('dolibarr_private_key')); ?>" required></td>
+                <td ><input class="regular-text" type="password" id="dolibarr_private_key" name="dolibarr_private_key"  value="<?php echo esc_attr(get_site_option('dolibarr_private_key')); ?>" autocomplete="new-password" required></td>
             </tr>
             <tr>          
                 <th style="width:150px;"><label for="status"><?php _e('Status Dolibarr', 'doliconnect') ?></label></th>
                 <td>
-<?php if ( is_object($dolibarr) ) { ?>                 
-                <p class="text-success">Status: <?php echo $dolibarr->success->code; ?></p>
-                <p class="text-success">Version: <?php echo $dolibarr->success->dolibarr_version; ?></p>
-                <p class="text-success">Access Locked: <?php echo $dolibarr->success->access_locked; ?></p>
-                <p class="text-success">Environment: <?php echo (isset($dolibarr->success->environment)?$dolibarr->success->environment:' -- '); ?></p>
+<?php if ( is_object($dolibarr) && isset( $dolibarr->success ) && is_object( $dolibarr->success ) ) { ?>                 
+                <p class="text-success">Status: <?php echo isset( $dolibarr->success->code ) ? esc_html( $dolibarr->success->code ) : '--'; ?></p>
+                <p class="text-success">Version: <?php echo isset( $dolibarr->success->dolibarr_version ) ? esc_html( $dolibarr->success->dolibarr_version ) : '--'; ?></p>
+                <p class="text-success">Access Locked: <?php echo isset( $dolibarr->success->access_locked ) ? esc_html( $dolibarr->success->access_locked ) : '--'; ?></p>
+                <p class="text-success">Environment: <?php echo isset( $dolibarr->success->environment ) ? esc_html( $dolibarr->success->environment ) : '--'; ?></p>
 <?php } else { ?><p class="text-danger">Offline</p><?php } ?></td>
             </tr>
 <?php if ( is_multisite() ) { ?>       
@@ -345,21 +345,27 @@ $dolibarr = callDoliApi("GET", "/status", null, -5 * MINUTE_IN_SECONDS);
 
 
 function doliconnect_settings() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'You do not have permission to access this page.', 'doliconnect' ) );
+    }
+
     ?>
 <div class='wrap'>
 	<?php
 	$default_tab = 'dolibarr';
-	$tab = isset($_GET['tab']) ? $_GET['tab'] : $default_tab;
+	$allowed_tabs = array( 'dolibarr', 'general', 'tab3', 'tab4' );
+	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : $default_tab;
+	$tab = in_array( $tab, $allowed_tabs, true ) ? $tab : $default_tab;
 	?>
 
 	<h2><?php _e( 'Settings of Doliconnect', 'doliconnect' ); ?></h2>
 	<br>
 
 	<h2 class="nav-tab-wrapper">
-			<a href="?page=doliconnect_settings&tab=dolibarr" class="nav-tab <?php echo $tab === 'dolibarr' ? 'nav-tab-active' : ''; ?>">Dolibarr</a>
-			<a href="?page=doliconnect_settings&tab=general" class="nav-tab <?php echo $tab === 'general' ? 'nav-tab-active' : ''; ?>">General</a>
-            <a href="?page=doliconnect_settings&tab=tab3" class="nav-tab <?php echo $tab === 'tab3' ? 'nav-tab-active' : ''; ?>">Tab 3</a>
-            <a href="?page=doliconnect_settings&tab=tab4" class="nav-tab <?php echo $tab === 'tab4' ? 'nav-tab-active' : ''; ?>">Tab 4</a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=doliconnect_settings&tab=dolibarr' ) ); ?>" class="nav-tab <?php echo $tab === 'dolibarr' ? 'nav-tab-active' : ''; ?>">Dolibarr</a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=doliconnect_settings&tab=general' ) ); ?>" class="nav-tab <?php echo $tab === 'general' ? 'nav-tab-active' : ''; ?>">General</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=doliconnect_settings&tab=tab3' ) ); ?>" class="nav-tab <?php echo $tab === 'tab3' ? 'nav-tab-active' : ''; ?>">Tab 3</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=doliconnect_settings&tab=tab4' ) ); ?>" class="nav-tab <?php echo $tab === 'tab4' ? 'nav-tab-active' : ''; ?>">Tab 4</a>
 	</h2>
 
 	<div class="tab-content">
@@ -392,7 +398,7 @@ $dolibarr = callDoliApi("GET", "/multicompany/".dolibarr_entity(), null, -5 * MI
 	<div class="inside">
 <?php                                                    
 
-if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['doliconnect_settings'] ) ) {
+if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['doliconnect_settings'] ) ) {
     check_admin_referer( 'doliconnect_management_page_nonce', 'doliconnect_management_page_nonce' );
 
     $post = wp_unslash( $_POST );
@@ -421,15 +427,8 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['doliconnect_setting
         }
     }
 
-    $text_fields = array(
+    $page_fields = array(
         'doliaccount',
-        'doliDefaultclient',
-        'doliProductclient',
-        'doliaccountinfo',
-        'doliconnect_disablepro',
-        'doliconnect_cronjob',
-        'doliconnectrestrict_role',
-        'dolibarr_entity',
         'dolicart',
         'dolitos',
         'dolidonation',
@@ -442,6 +441,19 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['doliconnect_setting
         'dolicartlist',
         'dolisupplier',
         'dolicontact',
+    );
+
+    foreach ( $page_fields as $field ) {
+        if ( isset( $post[ $field ] ) ) {
+            update_option( $field, absint( $post[ $field ] ) );
+        }
+    }
+
+    $text_fields = array(
+        'doliaccountinfo',
+        'doliconnect_disablepro',
+        'doliconnect_cronjob',
+        'doliconnectrestrict_role',
         'doliconnect_facebook_key',
         'doliconnect_facebook_secret',
         'doliconnect_google_key',
@@ -458,10 +470,23 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['doliconnect_setting
         }
     }
 
+    $integer_fields = array( 'doliDefaultclient', 'doliProductclient', 'dolibarr_entity' );
+    foreach ( $integer_fields as $field ) {
+        if ( isset( $post[ $field ] ) ) {
+            update_option( $field, absint( $post[ $field ] ) );
+        }
+    }
+
     if ( isset( $post['doliconnect_ipkiosk'] ) ) {
         $ip_lines = array_filter( array_map( 'trim', explode( PHP_EOL, $post['doliconnect_ipkiosk'] ) ) );
-        $ip_lines = array_map( 'sanitize_text_field', $ip_lines );
-        update_option( 'doliconnect_ipkiosk', array_values( $ip_lines ) );
+        $valid_ips = array();
+        foreach ( $ip_lines as $ip_line ) {
+            $ip = sanitize_text_field( $ip_line );
+            if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+                $valid_ips[] = $ip;
+            }
+        }
+        update_option( 'doliconnect_ipkiosk', array_values( array_unique( $valid_ips ) ) );
     }
 
     echo '<div id="message" class="updated notice is-dismissible"><p>' . esc_html__( 'Settings saved.', 'doliconnect' ) . '</p></div>';
@@ -483,11 +508,11 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['doliconnect_setting
     $roles = $wp_roles->get_names();
     $roles = array_map( 'translate_user_role', $roles );
 foreach ( $roles as $role => $label ) {
-echo "<option value='".$role."' ";
+echo '<option value="' . esc_attr( $role ) . '" ';
 if ( get_option('doliconnectrestrict_role') == $role ) {
 echo "selected ";
 }
-echo ">".$label."</option>";
+echo '>' . esc_html( $label ) . '</option>';
 } 
 ?></select>
                 </td>
@@ -502,15 +527,18 @@ $multicompany = callDoliApi("GET", "/multicompany?sortfield=t.rowid&sortorder=AS
 <select class='custom-select' id='dolibarr_entity'  name='dolibarr_entity' <?php if (empty(get_site_option('dolibarr_entity')) || !is_super_admin()) { echo 'disabled'; } ?> >
 <?php
 foreach ( $multicompany as $company ) {
-echo "<option value='".$company->id."' ";
+if ( ! is_object( $company ) || ! isset( $company->id ) ) {
+    continue;
+}
+echo '<option value="' . esc_attr( $company->id ) . '" ';
 if ( get_option('dolibarr_entity') == $company->id ) {
 echo "selected ";
 } elseif ( $company->id == (!empty(get_option('dolibarr_entity'))?get_option('dolibarr_entity'):get_current_blog_id()) ) {
 echo "selected ";}
-echo ">".$company->label."</option>";
+echo '>' . esc_html( isset( $company->label ) ? $company->label : $company->id ) . '</option>';
 } 
 } elseif ( !empty(get_site_option('dolibarr_entity')) ) {
-echo "<input id='dolibarr_entity'  name='dolibarr_entity' type='text' value='".(!empty(get_option('dolibarr_entity'))?get_option('dolibarr_entity'):get_current_blog_id())."'> Il semble que n'avez pas le module multicompany ";
+echo "<input id='dolibarr_entity' name='dolibarr_entity' type='text' value='" . esc_attr( !empty(get_option('dolibarr_entity')) ? get_option('dolibarr_entity') : get_current_blog_id() ) . "'> Il semble que n'avez pas le module multicompany ";
 } ?>
 </select>
                 </td>
@@ -540,7 +568,12 @@ echo "<input id='dolibarr_entity'  name='dolibarr_entity' type='text' value='".(
             </tr>
             <tr>
                 <th style="width:150px;"><label for="doliconnect_ipkiosk"><?php _e('Kiosk mode', 'doliconnect') ?></label></th>
-                <td ><textarea rows="6" cols="75" name="doliconnect_ipkiosk" type="text" id="doliconnect_ipkiosk"><?php if ( ! empty(get_option('doliconnect_ipkiosk')) ) { echo implode("\n",get_option('doliconnect_ipkiosk'));} ?></textarea><br><?php _e('IP address', 'doliconnect') ?>: <?php echo $_SERVER['REMOTE_ADDR']; ?><br><?php _e('one IP per line without space or comma', 'doliconnect') ?></td>
+                <td ><textarea rows="6" cols="75" name="doliconnect_ipkiosk" id="doliconnect_ipkiosk"><?php
+$ip_kiosk = get_option( 'doliconnect_ipkiosk' );
+if ( is_array( $ip_kiosk ) ) {
+    echo esc_textarea( implode( "\n", $ip_kiosk ) );
+}
+?></textarea><br><?php _e('IP address', 'doliconnect') ?>: <?php echo isset( $_SERVER['REMOTE_ADDR'] ) ? esc_html( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : '--'; ?><br><?php _e('one IP per line without space or comma', 'doliconnect') ?></td>
             </tr>
             <tr>
                 <th style="width:150px;"><label for="dolibarr_account">dolibarr_account</label></th>
@@ -558,7 +591,7 @@ echo "<input id='dolibarr_entity'  name='dolibarr_entity' type='text' value='".(
                 <option value="2" <?php selected('2', get_option('doliDefaultclient'));?>><?php _e('Prospect', 'doliconnect') ?></option>
                 <option value="3" <?php selected('3', get_option('doliDefaultclient'));?>><?php _e('Customer and Prospect', 'doliconnect') ?></option>
                 </select>
-<br><br><textarea name="doliaccountinfo" placeholder="<?php _e('Message on login page', 'doliconnect') ?>" class="form-control" id="exampleFormControlTextarea1" rows="3" cols="75"><?php echo esc_attr(get_option('doliaccountinfo')); ?></textarea>   
+<br><br><textarea name="doliaccountinfo" placeholder="<?php echo esc_attr__( 'Message on login page', 'doliconnect' ); ?>" class="form-control" id="exampleFormControlTextarea1" rows="3" cols="75"><?php echo esc_textarea( get_option('doliaccountinfo') ); ?></textarea>   
            </td>
             </tr>
             <tr>
@@ -623,7 +656,7 @@ echo "<input id='dolibarr_entity'  name='dolibarr_entity' type='text' value='".(
 <?php 
            $args = array(
     'name' => 'dolisupplier', 
-    'show_option_none' => __( '- Select -', 'doliconnect' ), 
+    'show_option_none' => __( '- Select -', 'doliconnect' ).'r'.doliUserLang(wp_get_current_user(), 'locale'), 
     'option_none_value' => '0',
     'lang' => doliUserLang(wp_get_current_user(), 'slug'),
     'selected' => get_option('dolisupplier') 
