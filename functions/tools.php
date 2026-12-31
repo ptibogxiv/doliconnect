@@ -721,13 +721,23 @@ function doliopeninghours($constante){
 
 function doliUserLang($user, $type = 'locale') {
   if ( function_exists('pll_current_language') ) { 
-      $lang = pll_current_language($type);
+    $lang = pll_current_language($type);
+  } elseif ( function_exists('wpml_object_id') ) {
+    // to do
+  } elseif (isset($user->locale) && !empty($user->locale)) {
+    $lang = $user->locale;
+  } else {
+    $lang = get_locale();
+  }
+  return $lang;
+}
+
+function doliListLang($array = array()) {
+  $lang = array();
+  if ( function_exists('pll_the_languages') ) { 
+      $lang = pll_the_languages($array);
     } elseif ( function_exists('wpml_object_id') ) {
-      $lang = get_locale(); // to do
-    } elseif (isset($user->locale) && !empty($user->locale)) {
-      $lang = $user->locale;
-    } else {
-      $lang = get_locale();
+      //$lang =  get_locale(); // to do
     }
   return $lang;
 }
@@ -781,16 +791,6 @@ function doliExtrafields($object, $type, $rights, $refresh = false) {
   } else {
     return null;
   }
-}
-
-function doliListLang($array = array()) {
-  $lang = array();
-  if ( function_exists('pll_the_languages') ) { 
-      $lang = pll_the_languages($array);
-    } elseif ( function_exists('wpml_object_id') ) {
-      //$lang =  get_locale(); // to do
-    }
-  return $lang;
 }
 
 function doliCompanyCard($company) {
