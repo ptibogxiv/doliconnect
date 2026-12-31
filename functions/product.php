@@ -456,7 +456,11 @@ global $current_user;
       $currency = strtoupper(doliconst("MAIN_MONNAIE"));
     }
     $fmt = numfmt_create( doliUserLang($current_user, 'locale'), NumberFormatter::CURRENCY );
-    return numfmt_format_currency($fmt, $montant, $currency).'<sup> '.$mode.'</sup>';
+    $return = numfmt_format_currency($fmt, $montant, $currency);
+    if (!empty($mode)) {
+      $return .= ' <sup>'.$mode.'</sup>';
+    }
+    return $return;
   }
 }
 
