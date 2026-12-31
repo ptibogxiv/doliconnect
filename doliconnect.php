@@ -179,17 +179,23 @@ function doliconst( $constante, $refresh = null ) {
 // ********************************************************
 add_action( 'wp_head', 'doliconnect_run', 10, 0 );
 function doliconnect_run() {
-$array=array();
-if ( !empty(doliconnectid('doliaccount')) ) { $array[]=doliconnectid('doliaccount'); }
-if ( !empty(doliconnectid('dolicart')) ) { $array[]=doliconnectid('dolicart'); }
-if ( !empty(doliconnectid('dolicontact')) ) { $array[]=doliconnectid('dolicontact'); }
-if ( !empty($array) && is_page( $array ) ) {
-if ( !defined ('DONOTCACHEPAGE') ) {
-define( 'DONOTCACHEPAGE', 1);
-}
-} elseif (!is_user_logged_in() && !empty(get_option('doliconnectrestrict')) ) { 
-define( 'DONOTCACHEPAGE', 1);
-}
+    $array=array();
+    if ( !empty(doliconnectid('doliaccount')) ) {
+        $array[]=doliconnectid('doliaccount');
+    }
+    if ( !empty(doliconnectid('dolicart')) ) { 
+        $array[]=doliconnectid('dolicart');
+    }
+    if ( !empty(doliconnectid('dolicontact')) ) { 
+        $array[]=doliconnectid('dolicontact');
+    }
+    if ( !empty($array) && is_page( $array ) ) {
+        if ( !defined ('DONOTCACHEPAGE') ) {
+            define( 'DONOTCACHEPAGE', 1);
+        }
+    } elseif (!is_user_logged_in() && !empty(get_option('doliconnectrestrict')) ) { 
+        define( 'DONOTCACHEPAGE', 1);
+    }
 }
 // ********************************************************
 // Add the Dolibarr API call function
