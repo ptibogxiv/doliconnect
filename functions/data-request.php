@@ -17,7 +17,9 @@ function doli_gdrf_data_request() {
 	$gdrf_nonce     = esc_html( filter_input( INPUT_POST, 'gdrf_data_nonce', FILTER_SANITIZE_STRING ) );
 
 	if ( ! function_exists( 'wp_create_user_request' ) ) {
-		wp_send_json_success( esc_html__( 'The request can’t be processed on this website. This feature requires WordPress 4.9.6 at least.', 'doliconnect') );
+		wp_send_json_error( array(
+			'message' => dolialert( 'danger', esc_html__( 'The request can’t be processed on this website. This feature requires WordPress 4.9.6 at least.', 'doliconnect') ),
+		) );
 		die();
 	}
 
@@ -41,15 +43,23 @@ function doli_gdrf_data_request() {
 	if ( empty( $gdrf_error ) ) {
 		$request_id = wp_create_user_request( $gdrf_email, $gdrf_type );
 		if ( is_wp_error( $request_id ) ) {
-			wp_send_json_error( $request_id->get_error_message() );
+			wp_send_json_error( array(
+				'message' => dolialert( 'danger', $request_id->get_error_message() ),
+			) );
 		} elseif ( ! $request_id ) {
-			wp_send_json_error( esc_html__( 'Unable to initiate confirmation request. Please contact the administrator.', 'doliconnect') );
+			wp_send_json_error( array(
+				'message' => dolialert( 'danger', esc_html__( 'Unable to initiate confirmation request. Please contact the administrator.', 'doliconnect') ),
+			) );
 		} else {
 			$send_request = wp_send_user_request( $request_id );
-			wp_send_json_success( 'success' );
+			wp_send_json_success( array(
+				'message' => dolialert( 'success', __( 'Your enquiry have been submitted. Check your email to validate your data request.', 'doliconnect') ),
+			) );
 		}
 	} else {
-		wp_send_json_error( join( '<br />', $gdrf_error ) );
+		wp_send_json_error( array(
+			'message' => dolialert( 'danger', join( '<br />', $gdrf_error ) ),
+		) );
 	}
 	die();
 }

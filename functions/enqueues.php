@@ -1,16 +1,5 @@
 <?php
 
-add_action( 'wp_enqueue_scripts', 'enqueue_scripts_doli_gdrf_public' );
-function enqueue_scripts_doli_gdrf_public() {
-	wp_register_script( 'gdrf-public-scripts', plugins_url( 'doliconnect/includes/custom/js/gdrf-public.js'), array( 'jquery' ), '', false );
-	$translations = array(
-		'gdrf_ajax_url' => esc_url( admin_url( 'admin-ajax.php' ) ),
-		'gdrf_success'  => __( 'Your enquiry have been submitted. Check your email to validate your data request.', 'doliconnect'),
-		'gdrf_errors'   => __( 'Some errors occurred:', 'doliconnect'),
-	);
-	wp_localize_script( 'gdrf-public-scripts', 'gdrf_localize', $translations );
-}
-
 add_action( 'wp_enqueue_scripts', 'enqueue_scripts_dolidialog' );
 function enqueue_scripts_dolidialog() {
 	wp_register_script( 'dolidialog', plugins_url( 'doliconnect/includes/custom/js/dolidialog.js'), array( 'jquery' ), '', true );

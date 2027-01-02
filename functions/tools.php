@@ -3406,7 +3406,9 @@ return $paymentmethods;
 function doli_gdrf_data_request_form( $args = array() ) {
 global $current_user;
 
-	wp_enqueue_script( 'gdrf-public-scripts');
+	wp_enqueue_script( 'dolidialogaction' );
+	$ajax_url = esc_url( admin_url( 'admin-ajax.php' ) );
+	$submit_action = "doliModalAction(this.form, 'create', '" . esc_js( $ajax_url ) . "')";
  
 	// Captcha
 	$number_one = wp_rand( 1, 9 );
@@ -3427,82 +3429,61 @@ global $current_user;
 	$args = wp_parse_args( $args, array_merge( $defaults, apply_filters( 'privacy_data_request_form_defaults', $defaults ) ) );
 
 	// Check is 4.9.6 Core function wp_create_user_request() exists
+	$content = '';
 	if ( function_exists( 'wp_create_user_request' ) ) {
+		$content .= '<div id="gdrf-alert"></div>';
+		$content .= '<form action="' . $ajax_url . '" method="post" id="gdrf-form" data-bs-validate data-response-target="gdrf-alert">';
+		$content .= '<input type="hidden" name="action" value="doli_gdrf_data_request" />';
+		$content .= '<input type="hidden" name="gdrf_data_human_key" id="gdrf_data_human_key" value="' . esc_attr( $number_one . '000' . $number_two ) . '" />';
+		$content .= '<input type="hidden" name="gdrf_data_nonce" id="gdrf_data_nonce" value="' . esc_attr( wp_create_nonce( 'gdrf_nonce' ) ) . '" />';
+		$content .= '<div class="card shadow-sm"><div class="card-header">' . esc_html__( 'Privacy', 'doliconnect' ) . '</div><ul class="list-group list-group-flush">';
 
-		// Display the form
-		ob_start();
-		?>
-		<form action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" method="post" id="gdrf-form" data-bs-validate >
-			<input type="hidden" name="action" value="doli_gdrf_data_request" />
-			<input type="hidden" name="gdrf_data_human_key" id="gdrf_data_human_key" value="<?php echo $number_one . '000' . $number_two; ?>" />
-			<input type="hidden" name="gdrf_data_nonce" id="gdrf_data_nonce" value="<?php echo wp_create_nonce( 'gdrf_nonce'); ?>" />
-    <div class="card shadow-sm"><div class="card-header"><?php _e( 'Privacy', 'doliconnect'); ?></div><ul class="list-group list-group-flush">
-		<?php if ( 'export' === $args['request_type'] ) : ?>
-			<input type="hidden" name="gdrf_data_type" value="export_personal_data" id="gdrf-data-type-export" />
-		<?php elseif ( 'remove' === $args['request_type'] ) : ?>
-			<input type="hidden" name="gdrf_data_type" value="remove_personal_data" id="gdrf-data-type-remove" />
-		<?php else : ?>
-<li class='list-group-item bg-1 list-group-item-action'><div class='form-field'>
-<input id='gdrf-data-type-export' class='radio' type='radio' name='gdrf_data_type' value='export_personal_data' checked>
-<label class='w-100' for='gdrf-data-type-export'><div class='row'>
-		<?php if ( !isset($args['widget']) ) : ?>
-<div class='d-none sm:d-block sm:col-3 md:col-2 align-middle'>
-<center><i class='fas fa-download fa-3x fa-fw'></i></center>
-</div>
-		<?php endif; ?>
-<div class='col-auto align-middle'><h6 class='my-0'><?php _e( 'Export your data', 'doliconnect'); ?></h6><small class='fg-secondary'><?php _e( 'You will receive an email with a secure link to your data', 'doliconnect'); ?></small>
-</div></div></label></div></li>
-<li class='list-group-item bg-1 list-group-item-action'><div class='form-field'>
-<input id='gdrf-data-type-remove' class='radio' type='radio' name='gdrf_data_type' value='remove_personal_data'>
-<label class='w-100' for='gdrf-data-type-remove'><div class='row'>
-		<?php if ( !isset($args['widget']) ) : ?>
-<div class='d-none sm:d-block sm:col-3 md:col-2 align-middle'>
-<center><i class='fas fa-eraser fa-3x fa-fw'></i></center>
-</div>
-		<?php endif; ?>
-<div class='col-auto align-middle'><h6 class='my-0'><?php _e( 'Erase your data', 'doliconnect'); ?></h6><small class='fg-secondary'><?php _e( 'You will receive an email with a secure link to confirm the deletion', 'doliconnect'); ?></small>
-</div></div></label></div></li>
-<?php if (!empty(get_option('doliconnectbeta'))) { ?>
-<li class='list-group-item bg-1 list-group-item-action'><div class='form-field'>
-<input id='gdrf-data-type-delete' class='radio' type='radio' name='gdrf_data_type' value='delete_personal_data' disabled>
-<label class='w-100' for='gdrf-data-type-delete'><div class='row'>
-		<?php if ( !isset($args['widget']) ) : ?>
-<div class='d-none sm:d-block sm:col-3 md:col-2 align-middle'>
-<center><i class='fas fa-trash fa-3x fa-fw'></i></center>
-</div>
-		<?php endif; ?>
-<div class='col-auto align-middle'><h6 class='my-0'><?php _e( 'Delete your account', 'doliconnect'); ?></h6><small class='fg-secondary'><?php _e( 'Soon, you will be able to delete your account', 'doliconnect'); ?></small>
-</div></div></label></div></li>
-		<?php } endif; ?>
-      <li class='list-group-item bg-1 list-group-item-action'>
-    <?php if ( empty($current_user->user_email) ) : ?>
-      <div class="form-floating mb-5">
-          <input type="email" class="form-control" id="gdrf_data_email" name="gdrf_data_email" placeholder="name@example.com" value="" required>
-          <label for="gdrf_data_email"><i class="fas fa-at fa-fw"></i> <?php echo esc_html( $args['label_input_email'] ); ?></label>
-      </div>
-		<?php else : ?>
-      <div class="form-floating mb-5">
-          <label for="gdrf_data_email"><i class="fas fa-at fa-fw"></i> <?php echo esc_html( $args['label_input_email'] ); ?></label>
-          <input type="email" class="form-control" id="gdrf_data_email" name="gdrf_data_email" placeholder="name@example.com" value="<?php echo $current_user->user_email; ?>" readonly>
-          </div>
-		<?php endif; ?> 
-      <div class="form-floating">
-          <label for="gdrf_data_human"><i class="fas fa-shield-alt fa-fw"></i> <?php echo esc_html( $args['label_input_captcha'] ); ?> <?php echo $number_one . ' + ' . $number_two . ' = ?'; ?></label>
-          <input type="text" class="form-control" id="gdrf_data_human" name="gdrf_data_human" placeholder="number" value="" required>
-          </div>
-      </li>
-      </ul>
-			<div class="card-body">
-          <div class="d-grid gap-3"><button class="btn-outline theme-secondary" id="gdrf-submit-button" type="submit"><?php _e('Validate the request', 'doliconnect'); ?></button></div>
-      </div>
-  </div> 
-</form>
-		<?php
-		return ob_get_clean();
+		if ( 'export' === $args['request_type'] ) {
+			$content .= '<input type="hidden" name="gdrf_data_type" value="export_personal_data" id="gdrf-data-type-export" />';
+		} elseif ( 'remove' === $args['request_type'] ) {
+			$content .= '<input type="hidden" name="gdrf_data_type" value="remove_personal_data" id="gdrf-data-type-remove" />';
+		} else {
+			$content .= '<li class="list-group-item bg-1 list-group-item-action"><div class="form-field">';
+			$content .= '<input id="gdrf-data-type-export" class="radio" type="radio" name="gdrf_data_type" value="export_personal_data" checked>';
+			$content .= '<label class="w-100" for="gdrf-data-type-export"><div class="row">';
+			if ( ! isset( $args['widget'] ) ) {
+				$content .= '<div class="d-none sm:d-block sm:col-3 md:col-2 align-middle"><center><i class="fas fa-download fa-3x fa-fw"></i></center></div>';
+			}
+			$content .= '<div class="col-auto align-middle"><h6 class="my-0">' . esc_html__( 'Export your data', 'doliconnect' ) . '</h6><small class="fg-secondary">' . esc_html__( 'You will receive an email with a secure link to your data', 'doliconnect' ) . '</small></div></div></label></div></li>';
+			$content .= '<li class="list-group-item bg-1 list-group-item-action"><div class="form-field">';
+			$content .= '<input id="gdrf-data-type-remove" class="radio" type="radio" name="gdrf_data_type" value="remove_personal_data">';
+			$content .= '<label class="w-100" for="gdrf-data-type-remove"><div class="row">';
+			if ( ! isset( $args['widget'] ) ) {
+				$content .= '<div class="d-none sm:d-block sm:col-3 md:col-2 align-middle"><center><i class="fas fa-eraser fa-3x fa-fw"></i></center></div>';
+			}
+			$content .= '<div class="col-auto align-middle"><h6 class="my-0">' . esc_html__( 'Erase your data', 'doliconnect' ) . '</h6><small class="fg-secondary">' . esc_html__( 'You will receive an email with a secure link to confirm the deletion', 'doliconnect' ) . '</small></div></div></label></div></li>';
+
+			if ( ! empty( get_option( 'doliconnectbeta' ) ) ) {
+				$content .= '<li class="list-group-item bg-1 list-group-item-action"><div class="form-field">';
+				$content .= '<input id="gdrf-data-type-delete" class="radio" type="radio" name="gdrf_data_type" value="delete_personal_data" disabled>';
+				$content .= '<label class="w-100" for="gdrf-data-type-delete"><div class="row">';
+				if ( ! isset( $args['widget'] ) ) {
+					$content .= '<div class="d-none sm:d-block sm:col-3 md:col-2 align-middle"><center><i class="fas fa-trash fa-3x fa-fw"></i></center></div>';
+				}
+				$content .= '<div class="col-auto align-middle"><h6 class="my-0">' . esc_html__( 'Delete your account', 'doliconnect' ) . '</h6><small class="fg-secondary">' . esc_html__( 'Soon, you will be able to delete your account', 'doliconnect' ) . '</small></div></div></label></div></li>';
+			}
+		}
+
+		$content .= '<li class="list-group-item bg-1 list-group-item-action">';
+		if ( empty( $current_user->user_email ) ) {
+			$content .= '<div class="form-floating mb-5"><input type="email" class="form-control" id="gdrf_data_email" name="gdrf_data_email" placeholder="name@example.com" value="" required>';
+			$content .= '<label for="gdrf_data_email"><i class="fas fa-at fa-fw"></i> ' . esc_html( $args['label_input_email'] ) . '</label></div>';
+		} else {
+			$content .= '<div class="form-floating mb-5"><label for="gdrf_data_email"><i class="fas fa-at fa-fw"></i> ' . esc_html( $args['label_input_email'] ) . '</label>';
+			$content .= '<input type="email" class="form-control" id="gdrf_data_email" name="gdrf_data_email" placeholder="name@example.com" value="' . esc_attr( $current_user->user_email ) . '" readonly></div>';
+		}
+		$content .= '<div class="form-floating"><label for="gdrf_data_human"><i class="fas fa-shield-alt fa-fw"></i> ' . esc_html( $args['label_input_captcha'] ) . ' ' . $number_one . ' + ' . $number_two . ' = ?</label>';
+		$content .= '<input type="text" class="form-control" id="gdrf_data_human" name="gdrf_data_human" placeholder="number" value="" required></div></li>';
+		$content .= '</ul><div class="card-body"><div class="d-grid gap-3"><button class="btn-outline theme-secondary" id="gdrf-submit-button" type="button" onclick="' . esc_attr( $submit_action ) . '">' . esc_html__( 'Validate the request', 'doliconnect' ) . '</button></div></div></div></form>';
 	} else {
-		// Display error message
-		return esc_html__( 'This plugin requires WordPress 4.9.6.', 'doliconnect');
+		$content .= esc_html__( 'This plugin requires WordPress 4.9.6.', 'doliconnect');
 	}
+	return $content;
 }
 
 function doliAjax($id, $url = null, $case = null){
