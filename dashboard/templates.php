@@ -449,6 +449,9 @@ global $current_user;
 
   if ( in_the_loop() && is_main_query() && is_page(doliconnectid('dolicontact')) && !empty(doliconnectid('dolicontact')) ) {
     doliconnect_enqueues();
+    wp_enqueue_script( 'dolidialogaction' );
+    $ajax_url = esc_url( admin_url( 'admin-ajax.php' ) );
+    $submit_action = "doliModalAction(this.form, 'create', '" . esc_js( $ajax_url ) . "')";
     $content = "<div class='row mw-100'><div class='md:col-4'><h4>".__( 'Address', 'doliconnect')."</h4>";
     $company = callDoliApi("GET", "/setup/company", null, dolidelay('constante', esc_attr(isset($_GET["refresh"]) ? $_GET["refresh"] : null)));
     $content .= doliCompanyCard($company);
@@ -462,9 +465,10 @@ global $current_user;
     $content .= __( 'Sunday', 'doliconnect').": ".doliopeninghours('MAIN_INFO_OPENINGHOURS_SUNDAY');
 
     $content .= "</div><div class='md:col-8'><div id='content'>";
-    $content .= "<div id='dolicontact-alert'></div><form id='dolicontact-form' method='post' class='was-validated' action='".admin_url('admin-ajax.php')."'>";
+    $content .= "<div id='dolicontact-alert'></div><form id='dolicontact-form' data-response-target='dolicontact-alert' method='post' class='was-validated' action='".$ajax_url."'>";
 
-    $content .= doliAjax('dolicontact');
+    $content .= '<input type="hidden" name="action" value="dolicontact_request">';
+    $content .= wp_nonce_field( 'dolicontact', 'dolicontact-nonce', false, false );
 
     $content .= "<div class='card shadow-sm'><ul class='list-group list-group-flush'>
     <li class='list-group-item'>";
@@ -506,7 +510,7 @@ global $current_user;
       $content .=  '</li><li class="list-group-item"><div class="form-check"><input id="rgpdinfo" class="form-check-input form-check-sm" type="checkbox" name="rgpdinfo" value="ok"><label class="form-check-label w-100" for="rgpdinfo"><small class="form-text text-muted"> '.__( 'I agree to save my personnal informations in order to contact me', 'doliconnect').'</small></label></div>';  
     }
     $content .= "</li></ul>";
-    $content .= "<div class='card-body'><div class='d-grid gap-2'><button id='dolicontact-button' class='btn btn-outline-secondary' type='submit'>".__( 'Send', 'doliconnect')."</button></div></div></div></div></div></form>";
+    $content .= "<div class='card-body'><div class='d-grid gap-2'><button id='dolicontact-button' class='btn btn-outline-secondary' type='button' onclick='".esc_attr( $submit_action )."'>".__( 'Send', 'doliconnect')."</button></div></div></div></div></div></form>";
     $content .= "</div>";
     return $content;
   } else {

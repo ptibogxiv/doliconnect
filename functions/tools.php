@@ -943,13 +943,18 @@ global $current_user;
 }
 
 function doliPasswordForm($user, $url, $return = null){
+  wp_enqueue_script( 'dolidialogaction' );
   wp_enqueue_script( 'dolipassword');
   if ( isset(doliConnect('user', $user)->id) && doliConnect('user', $user)->id > 0 ) $request = "/users/".doliConnect('user', $user)->id;
-  $doliPassword = "<div id='dolirpw-alert'></div><form id='dolirpw-form' method='post' data-bs-validate action='".admin_url('admin-ajax.php')."'>";
+  $ajax_url = esc_url( admin_url( 'admin-ajax.php' ) );
+  $update_action = "doliModalAction(this.form, 'update', '" . esc_js( $ajax_url ) . "')";
+  $redirect_attribute = ! empty( $return ) ? ' data-success-redirect="' . esc_attr( $return ) . '"' : '';
+  $doliPassword = "<div id='dolirpw-alert'></div><form id='dolirpw-form' data-response-target='dolirpw-alert' method='post' data-bs-validate action='".$ajax_url."'".$redirect_attribute.">";
   if (isset($_GET["key"]) && isset($_GET["login"])) {
     $doliPassword .= "<input type='hidden' name='key' value='".esc_attr($_GET["key"])."'><input type='hidden' name='login' value='".esc_attr($_GET["login"])."'>";
   }
-  $doliPassword .= doliAjax('dolirpw', $return);
+  $doliPassword .= '<input type="hidden" name="action" value="dolirpw_request">';
+  $doliPassword .= wp_nonce_field( 'dolirpw', 'dolirpw-nonce', false, false );
   $doliPassword .= '<div class="card shadow-sm"><div class="card-header">'.__( 'Edit my password', 'doliconnect').'</div><ul class="list-group list-group-flush">';
 
   if ( isset(doliConnect('user', $user)->id) && doliConnect('user', $user)->id > 0 ) {
@@ -1011,7 +1016,7 @@ function doliPasswordForm($user, $url, $return = null){
   $doliPassword .= '</div></div>';
   $doliPassword .= '</li>';
   $doliPassword .= "</ul><div class='card-body'>";
-  $doliPassword .= '<div class="d-grid gap-3"><button id="dolirpw-button" class="btn-outline theme-secondary" type="submit"';
+  $doliPassword .= '<div class="d-grid gap-3"><button id="dolirpw-button" class="btn-outline theme-secondary" type="button" onclick="' . esc_attr( $update_action ) . '"';
   if ( defined("DOLICONNECT_DEMO") && ''.constant("DOLICONNECT_DEMO").'' == $user->ID ) {
     $doliPassword .= ' disabled';
   }

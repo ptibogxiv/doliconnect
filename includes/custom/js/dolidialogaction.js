@@ -73,6 +73,10 @@
 		form.appendChild(caseInput);
 
 		const modalId = form.elements.namedItem('modalid');
+		const responseTarget = form.dataset.responseTarget || 'dolicontact-alert';
+		const listTarget = form.dataset.listTarget || 'dolicontact-list';
+		const formId = form.id.replace(/-form$/, '');
+		const captchaTarget = form.dataset.captchaTarget || `${formId}-captcha`;
 		showLoading();
 
 		fetch(endpoint, {
@@ -93,10 +97,21 @@
 				if (!payload || typeof payload !== 'object') throw new Error('Invalid response');
 
 				const data = payload.data && typeof payload.data === 'object' ? payload.data : {};
-				setResponseContent('dolicontact-alert', data.message);
-				setResponseContent('dolicontact-list', data.list);
+				setResponseContent(responseTarget, data.message);
+				setResponseContent(listTarget, data.list);
+				setResponseContent(captchaTarget, data.captcha);
 
 				if (payload.success) {
+					const redirect = form.dataset.successRedirect;
+					if (redirect) {
+						const safeRedirect = safeEndpoint(redirect);
+						if (safeRedirect) {
+							window.location.assign(safeRedirect);
+							return;
+						}
+						console.error('Ignoring an unsafe password form redirect URL.');
+					}
+
 					const dialog = form.closest('dialog');
 					if (dialog && typeof dialog.close === 'function' && dialog.open) {
 						dialog.close();
@@ -109,7 +124,7 @@
 				}
 			})
 			.catch(function () {
-				setResponseContent('dolicontact-alert',
+				setResponseContent(responseTarget,
 					'<div class="alert theme-danger" role="alert">The action could not be completed.</div>');
 			})
 			.finally(function () {
