@@ -220,15 +220,35 @@ add_action('doliproduct_category_add_form_fields', 'doliproduct_category_add_cus
   //add_filter('single_template', 'doliproduct_single_template');
 
   /**
-   * Callback to add the custom post type to search results.
+   * Include Dolibarr products in the main frontend search query.
    *
    * @param WP_Query $query The current query object.
+   * @return void
    */
-  
+
   function doliproduct_include_in_search_results( $query ) {
-    if ( $query->is_main_query() && $query->is_search() && ! is_admin() ) {
-        $query->set( 'post_type', array( 'post', 'page', 'doliproduct' ) );
+    if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+        return;
     }
+
+    $post_types = $query->get( 'post_type' );
+
+    // "any" already includes public post types not excluded from search.
+    if ( 'any' === $post_types ) {
+        return;
+    }
+
+    if ( empty( $post_types ) ) {
+        $post_types = array( 'post', 'page' );
+    } elseif ( ! is_array( $post_types ) ) {
+        $post_types = array( $post_types );
+    }
+
+    if ( ! in_array( 'doliproduct', $post_types, true ) ) {
+        $post_types[] = 'doliproduct';
+    }
+
+    $query->set( 'post_type', $post_types );
   }
   add_action( 'pre_get_posts', 'doliproduct_include_in_search_results' );
 
